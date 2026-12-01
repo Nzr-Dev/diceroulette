@@ -11,6 +11,8 @@ import { getDb } from './context'
 export const useLibraryStore = defineStore('library', () => {
   const tables = ref<GameTable[]>([])
   const trash = ref<GameTable[]>([])
+  /** Sync state of each table: has it reached the account, and is there a change waiting to go. */
+  const meta = ref<Record<string, { serverRevision: number | null; dirty: boolean }>>({})
   /** The table deleted last, so the «Undo» button knows what to bring back. */
   const lastDeletedId = ref<string | null>(null)
 
@@ -19,6 +21,7 @@ export const useLibraryStore = defineStore('library', () => {
     await purgeDeletedTables(db)
     tables.value = await listTables(db)
     trash.value = await listDeletedTables(db)
+    meta.value = Object.fromEntries((await db.tableMeta.toArray()).map((m) => [m.id, { serverRevision: m.serverRevision, dirty: m.dirty }]))
   }
 
   async function run(action: () => Promise<SaveResult>): Promise<SaveResult> {
@@ -49,5 +52,5 @@ export const useLibraryStore = defineStore('library', () => {
     return done
   }
 
-  return { tables, trash, lastDeletedId, load, create, duplicate, importFromText, rename, exportJson, remove, undoRemove }
+  return { tables, trash, meta, lastDeletedId, load, create, duplicate, importFromText, rename, exportJson, remove, undoRemove }
 })

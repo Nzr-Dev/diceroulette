@@ -165,7 +165,8 @@
     "octagon": "Ośmiokąt"
   },
   "nav": {
-    "library": "Biblioteka"
+    "library": "Biblioteka",
+    "help": "Pomoc"
   },
   "library": {
     "new": "Nowy stół",
@@ -197,7 +198,13 @@
     "back": "Wróć do biblioteki",
     "saveToLibrary": "Zapisz w bibliotece",
     "saved": "Zapisano w Twojej bibliotece",
-    "notFound": "Ten stół nie istnieje na tym urządzeniu."
+    "notFound": "Ten stół nie istnieje na tym urządzeniu.",
+    "quickTitle": "Szybki stół",
+    "quickHelp": "Tymczasowy. Tylko na tym urządzeniu, nie należy do biblioteki.",
+    "localTitle": "Twoja biblioteka · zapisana tylko na tym urządzeniu",
+    "syncedTitle": "Twoja biblioteka · zsynchronizowana z kontem",
+    "syncedIcon": "Zsynchronizowano",
+    "pendingIcon": "Oczekuje na synchronizację"
   },
   "import": {
     "title": "Importuj stół",
@@ -273,7 +280,9 @@
     "deleteAccount": "Usuń konto",
     "deleteConfirm": "Usunąć konto i wszystkie stoły w chmurze? Stoły na tym urządzeniu zostaną. Tego nie można cofnąć.",
     "deleted": "Konto usunięte",
-    "deleteFailed": "Nie udało się usunąć konta. Zaloguj się ponownie i spróbuj jeszcze raz."
+    "deleteFailed": "Nie udało się usunąć konta. Zaloguj się ponownie i spróbuj jeszcze raz.",
+    "menu": "Konto",
+    "modalLinks": "Więcej informacji:"
   },
   "legal": {
     "updated": "Ostatnia aktualizacja: {date}",

@@ -165,7 +165,8 @@
     "octagon": "Octógono"
   },
   "nav": {
-    "library": "Biblioteca"
+    "library": "Biblioteca",
+    "help": "Ajuda"
   },
   "library": {
     "new": "Nova mesa",
@@ -197,7 +198,13 @@
     "back": "Voltar à biblioteca",
     "saveToLibrary": "Salvar na biblioteca",
     "saved": "Salva na sua biblioteca",
-    "notFound": "Esta mesa não existe neste dispositivo."
+    "notFound": "Esta mesa não existe neste dispositivo.",
+    "quickTitle": "Mesa rápida",
+    "quickHelp": "Temporária. Só neste dispositivo, não faz parte da sua biblioteca.",
+    "localTitle": "Sua biblioteca · salva só neste dispositivo",
+    "syncedTitle": "Sua biblioteca · sincronizada com sua conta",
+    "syncedIcon": "Sincronizada",
+    "pendingIcon": "Aguardando sincronização"
   },
   "import": {
     "title": "Importar mesa",
@@ -273,7 +280,9 @@
     "deleteAccount": "Excluir conta",
     "deleteConfirm": "Excluir sua conta e todas as suas mesas na nuvem? As mesas deste dispositivo são mantidas. Isso não pode ser desfeito.",
     "deleted": "Conta excluída",
-    "deleteFailed": "Não foi possível excluir a conta. Entre de novo e tente outra vez."
+    "deleteFailed": "Não foi possível excluir a conta. Entre de novo e tente outra vez.",
+    "menu": "Conta",
+    "modalLinks": "Mais informações:"
   },
   "legal": {
     "updated": "Última revisão: {date}",

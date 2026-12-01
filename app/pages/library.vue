@@ -5,6 +5,7 @@ import { encodeShare, exportFileName, MAX_SHARE_LINK_LENGTH } from '#shared/shar
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const library = useLibraryStore()
+const { user } = useAccount()
 const settings = useSettingsStore()
 const toast = useToast()
 
@@ -90,6 +91,14 @@ async function onFile(event: Event) {
 
 const date = (iso: string) => new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }).format(new Date(iso))
 const trashOpen = ref(false)
+
+/** Per-table sync icon. Only with an account: without one, the section title already says «this device». */
+function syncInfo(id: string): { icon: string; label: string } | null {
+  if (!user.value) return null
+  const m = library.meta[id]
+  if (m && m.serverRevision !== null && !m.dirty) return { icon: 'i-lucide-cloud-check', label: t('library.syncedIcon') }
+  return { icon: 'i-lucide-cloud-upload', label: t('library.pendingIcon') }
+}
 </script>
 
 <template>
@@ -104,6 +113,22 @@ const trashOpen = ref(false)
 
       <AccountPanel />
 
+      <UCard :ui="{ body: 'p-3 sm:p-4' }">
+        <NuxtLink :to="localePath('/')" class="flex items-center gap-3">
+          <UIcon name="i-lucide-zap" class="size-5 shrink-0" />
+          <span class="min-w-0 flex-1">
+            <span class="block font-medium">{{ t('library.quickTitle') }}</span>
+            <span class="block text-sm text-muted">{{ t('library.quickHelp') }}</span>
+          </span>
+          <UIcon name="i-lucide-chevron-right" class="size-5 shrink-0 text-muted" />
+        </NuxtLink>
+      </UCard>
+
+      <h2 class="flex items-center gap-2 text-lg font-semibold pt-2">
+        <UIcon :name="user ? 'i-lucide-cloud' : 'i-lucide-hard-drive'" class="size-5" />
+        {{ user ? t('library.syncedTitle') : t('library.localTitle') }}
+      </h2>
+
       <div v-if="library.tables.length === 0" class="text-center text-muted py-12 space-y-3">
         <UIcon name="i-lucide-library" class="size-10 mx-auto" />
         <p>{{ t('library.empty') }}</p>
@@ -115,6 +140,7 @@ const trashOpen = ref(false)
             <p class="font-medium truncate">{{ table.name }}</p>
             <p class="text-sm text-muted">{{ t('library.elements', { n: table.elements.length }, table.elements.length) }} · {{ date(table.updatedAt) }}</p>
           </NuxtLink>
+          <UIcon v-if="syncInfo(table.id)" :name="syncInfo(table.id)!.icon" class="size-5 shrink-0 text-muted" :title="syncInfo(table.id)!.label" role="img" :aria-label="syncInfo(table.id)!.label" />
           <UButton :to="localePath(`/table/${table.id}`)" icon="i-lucide-play" :aria-label="t('library.open')" />
           <UDropdownMenu
             :items="[

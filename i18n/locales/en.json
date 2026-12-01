@@ -165,7 +165,8 @@
     "octagon": "Octagon"
   },
   "nav": {
-    "library": "Library"
+    "library": "Library",
+    "help": "Help"
   },
   "library": {
     "new": "New table",
@@ -197,7 +198,13 @@
     "back": "Back to the library",
     "saveToLibrary": "Save to library",
     "saved": "Saved to your library",
-    "notFound": "This table does not exist on this device."
+    "notFound": "This table does not exist on this device.",
+    "quickTitle": "Quick table",
+    "quickHelp": "Temporary. Only on this device, not part of your library.",
+    "localTitle": "Your library · saved only on this device",
+    "syncedTitle": "Your library · synced with your account",
+    "syncedIcon": "Synced",
+    "pendingIcon": "Waiting to sync"
   },
   "import": {
     "title": "Import table",
@@ -273,7 +280,9 @@
     "deleteAccount": "Delete account",
     "deleteConfirm": "Delete your account and all your tables in the cloud? The tables on this device are kept. This cannot be undone.",
     "deleted": "Account deleted",
-    "deleteFailed": "Could not delete the account. Sign in again and retry."
+    "deleteFailed": "Could not delete the account. Sign in again and retry.",
+    "menu": "Account",
+    "modalLinks": "More information:"
   },
   "legal": {
     "updated": "Last updated: {date}",

@@ -1,44 +1,7 @@
 <script setup lang="ts">
-import { authClient } from '~/utils/authClient'
-
 const { t, locale } = useI18n()
-const toast = useToast()
-const { state, session, syncNow } = useSync()
-
-const user = computed(() => session.value.data?.user ?? null)
-const busy = ref(false)
-const confirmingDelete = ref(false)
-
-async function signIn() {
-  busy.value = true
-  // Google takes the person away and brings them back to this same page.
-  await authClient.signIn.social({ provider: 'google', callbackURL: window.location.href })
-  busy.value = false
-}
-
-async function signOut() {
-  busy.value = true
-  await authClient.signOut()
-  busy.value = false
-}
-
-async function deleteAccount() {
-  busy.value = true
-  const { error } = await authClient.deleteUser()
-  busy.value = false
-  confirmingDelete.value = false
-  if (error) {
-    toast.add({ title: t('account.deleteFailed'), color: 'error', icon: 'i-lucide-circle-alert' })
-    return
-  }
-  // The tables stay on this device, but they no longer belong to any account.
-  const db = getDb()
-  await db.transaction('rw', db.tableMeta, db.syncState, async () => {
-    await db.syncState.clear()
-    await db.tableMeta.toCollection().modify({ serverRevision: null, dirty: false })
-  })
-  toast.add({ title: t('account.deleted'), color: 'success', icon: 'i-lucide-circle-check' })
-}
+const { state, syncNow } = useSync()
+const { session, user, busy, deleteOpen, signIn, signOut } = useAccount()
 
 const lastSynced = computed(() =>
   state.lastSyncedAt ? new Intl.DateTimeFormat(locale.value, { timeStyle: 'short' }).format(new Date(state.lastSyncedAt)) : null,
@@ -81,17 +44,9 @@ const lastSynced = computed(() =>
 
       <div class="flex flex-wrap gap-2">
         <UButton size="sm" color="neutral" variant="outline" icon="i-lucide-log-out" :loading="busy" :label="t('account.signOut')" @click="signOut" />
-        <UButton size="sm" color="error" variant="ghost" icon="i-lucide-user-x" :label="t('account.deleteAccount')" @click="confirmingDelete = true" />
+        <UButton size="sm" color="error" variant="ghost" icon="i-lucide-user-x" :label="t('account.deleteAccount')" @click="deleteOpen = true" />
       </div>
     </div>
 
-    <UModal v-model:open="confirmingDelete" :title="t('account.deleteAccount')" :description="t('account.deleteConfirm')">
-      <template #footer>
-        <div class="flex justify-end gap-2 w-full">
-          <UButton color="neutral" variant="outline" :label="t('play.cancel')" @click="confirmingDelete = false" />
-          <UButton color="error" icon="i-lucide-user-x" :loading="busy" :label="t('account.deleteAccount')" @click="deleteAccount" />
-        </div>
-      </template>
-    </UModal>
   </UCard>
 </template>

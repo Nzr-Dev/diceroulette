@@ -165,7 +165,8 @@
     "octagon": "Ottagono"
   },
   "nav": {
-    "library": "Libreria"
+    "library": "Libreria",
+    "help": "Aiuto"
   },
   "library": {
     "new": "Nuovo tavolo",
@@ -197,7 +198,13 @@
     "back": "Torna alla libreria",
     "saveToLibrary": "Salva nella libreria",
     "saved": "Salvato nella tua libreria",
-    "notFound": "Questo tavolo non esiste su questo dispositivo."
+    "notFound": "Questo tavolo non esiste su questo dispositivo.",
+    "quickTitle": "Tavolo rapido",
+    "quickHelp": "Temporaneo. Solo su questo dispositivo, non fa parte della tua libreria.",
+    "localTitle": "La tua libreria · salvata solo su questo dispositivo",
+    "syncedTitle": "La tua libreria · sincronizzata con il tuo account",
+    "syncedIcon": "Sincronizzato",
+    "pendingIcon": "In attesa di sincronizzazione"
   },
   "import": {
     "title": "Importa tavolo",
@@ -273,7 +280,9 @@
     "deleteAccount": "Elimina account",
     "deleteConfirm": "Eliminare il tuo account e tutti i tuoi tavoli nel cloud? I tavoli su questo dispositivo restano. Non si può annullare.",
     "deleted": "Account eliminato",
-    "deleteFailed": "Impossibile eliminare l'account. Accedi di nuovo e riprova."
+    "deleteFailed": "Impossibile eliminare l'account. Accedi di nuovo e riprova.",
+    "menu": "Account",
+    "modalLinks": "Maggiori informazioni:"
   },
   "legal": {
     "updated": "Ultima revisione: {date}",

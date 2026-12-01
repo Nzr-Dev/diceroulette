@@ -165,7 +165,8 @@
     "octagon": "Octàgon"
   },
   "nav": {
-    "library": "Biblioteca"
+    "library": "Biblioteca",
+    "help": "Ajuda"
   },
   "library": {
     "new": "Nova taula",
@@ -197,7 +198,13 @@
     "back": "Tornar a la biblioteca",
     "saveToLibrary": "Desar a la biblioteca",
     "saved": "Desada a la teva biblioteca",
-    "notFound": "Aquesta taula no existeix en aquest dispositiu."
+    "notFound": "Aquesta taula no existeix en aquest dispositiu.",
+    "quickTitle": "Taula ràpida",
+    "quickHelp": "Temporal. Només en aquest dispositiu, no forma part de la teva biblioteca.",
+    "localTitle": "La teva biblioteca · desada només en aquest dispositiu",
+    "syncedTitle": "La teva biblioteca · sincronitzada amb el teu compte",
+    "syncedIcon": "Sincronitzada",
+    "pendingIcon": "Pendent de sincronitzar"
   },
   "import": {
     "title": "Importar taula",
@@ -273,7 +280,9 @@
     "deleteAccount": "Elimina el compte",
     "deleteConfirm": "Vols eliminar el teu compte i totes les teves taules del núvol? Les taules d'aquest dispositiu es conserven. No es pot desfer.",
     "deleted": "Compte eliminat",
-    "deleteFailed": "No s'ha pogut eliminar el compte. Inicia la sessió de nou i torna-ho a provar."
+    "deleteFailed": "No s'ha pogut eliminar el compte. Inicia la sessió de nou i torna-ho a provar.",
+    "menu": "Compte",
+    "modalLinks": "Més informació:"
   },
   "legal": {
     "updated": "Darrera revisió: {date}",

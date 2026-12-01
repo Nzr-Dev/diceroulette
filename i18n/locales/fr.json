@@ -165,7 +165,8 @@
     "octagon": "Octogone"
   },
   "nav": {
-    "library": "Bibliothèque"
+    "library": "Bibliothèque",
+    "help": "Aide"
   },
   "library": {
     "new": "Nouvelle table",
@@ -197,7 +198,13 @@
     "back": "Retour à la bibliothèque",
     "saveToLibrary": "Enregistrer dans la bibliothèque",
     "saved": "Enregistrée dans votre bibliothèque",
-    "notFound": "Cette table n'existe pas sur cet appareil."
+    "notFound": "Cette table n'existe pas sur cet appareil.",
+    "quickTitle": "Table rapide",
+    "quickHelp": "Temporaire. Seulement sur cet appareil, hors de votre bibliothèque.",
+    "localTitle": "Votre bibliothèque · enregistrée uniquement sur cet appareil",
+    "syncedTitle": "Votre bibliothèque · synchronisée avec votre compte",
+    "syncedIcon": "Synchronisée",
+    "pendingIcon": "En attente de synchronisation"
   },
   "import": {
     "title": "Importer une table",
@@ -273,7 +280,9 @@
     "deleteAccount": "Supprimer le compte",
     "deleteConfirm": "Supprimer votre compte et toutes vos tables dans le cloud ? Les tables de cet appareil sont conservées. Cette action est irréversible.",
     "deleted": "Compte supprimé",
-    "deleteFailed": "Impossible de supprimer le compte. Reconnectez-vous et réessayez."
+    "deleteFailed": "Impossible de supprimer le compte. Reconnectez-vous et réessayez.",
+    "menu": "Compte",
+    "modalLinks": "Plus d'informations :"
   },
   "legal": {
     "updated": "Dernière révision : {date}",
