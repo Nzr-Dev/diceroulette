@@ -290,5 +290,24 @@
   },
   "seo": {
     "description": "Dés, roues, compteurs et minuteurs gratuits pour jeux de société, jeux de rôle et jeux de cartes. Tout se personnalise, fonctionne hors ligne sur mobile."
+  },
+  "emoji": {
+    "title": "Choisir un emoji",
+    "description": "Recherchez ou parcourez par catégorie.",
+    "search": "Rechercher un emoji",
+    "recent": "Récents",
+    "categories": "Catégories",
+    "loading": "Chargement…",
+    "none": "Aucun emoji trouvé",
+    "open": "Ajouter un emoji",
+    "group0": "Visages et émotions",
+    "group1": "Personnes et corps",
+    "group2": "Animaux et nature",
+    "group3": "Nourriture et boissons",
+    "group4": "Voyages et lieux",
+    "group5": "Activités",
+    "group6": "Objets",
+    "group7": "Symboles",
+    "group8": "Drapeaux"
   }
 }

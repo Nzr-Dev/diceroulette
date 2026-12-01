@@ -42,7 +42,9 @@ function remove(i: number) {
           :aria-label="t('editor.color')"
           @input="sector.color = ($event.target as HTMLInputElement).value"
         />
-        <UInput v-model="sector.label" :placeholder="t('editor.sectorLabel')" :aria-label="t('editor.sectorLabel')" maxlength="100" class="flex-1 min-w-0" />
+        <UInput v-model="sector.label" :placeholder="t('editor.sectorLabel')" :aria-label="t('editor.sectorLabel')" maxlength="100" class="flex-1 min-w-0">
+          <template #trailing><EmojiButton @select="(e: string) => (sector.label = (sector.label + e).slice(0, 100))" /></template>
+        </UInput>
         <UInputNumber v-model="sector.weight" :min="0.1" :max="1000" :step="1" class="w-28" :aria-label="t('editor.weight')" />
         <UButton icon="i-lucide-x" color="neutral" variant="ghost" :disabled="draft.sectors.length <= 1" :aria-label="t('editor.removeSector')" @click="remove(i)" />
       </div>

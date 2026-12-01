@@ -290,5 +290,24 @@
   },
   "seo": {
     "description": "Daus, ruletes, comptadors i temporitzadors gratuïts per a jocs de taula, rol i cartes. Personalitza-ho tot i funciona sense connexió al mòbil."
+  },
+  "emoji": {
+    "title": "Tria un emoji",
+    "description": "Cerca o explora per categories.",
+    "search": "Cercar emoji",
+    "recent": "Recents",
+    "categories": "Categories",
+    "loading": "S'està carregant…",
+    "none": "No s'ha trobat cap emoji",
+    "open": "Afegir emoji",
+    "group0": "Cares i emocions",
+    "group1": "Persones i cos",
+    "group2": "Animals i natura",
+    "group3": "Menjar i beure",
+    "group4": "Viatges i llocs",
+    "group5": "Activitats",
+    "group6": "Objectes",
+    "group7": "Símbols",
+    "group8": "Banderes"
   }
 }

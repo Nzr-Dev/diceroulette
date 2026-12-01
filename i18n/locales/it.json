@@ -290,5 +290,24 @@
   },
   "seo": {
     "description": "Dadi, ruote, contatori e timer gratuiti per giochi da tavolo, di ruolo e di carte. Tutto personalizzabile, funziona offline sul telefono."
+  },
+  "emoji": {
+    "title": "Scegli un'emoji",
+    "description": "Cerca o sfoglia per categoria.",
+    "search": "Cerca emoji",
+    "recent": "Recenti",
+    "categories": "Categorie",
+    "loading": "Caricamento…",
+    "none": "Nessuna emoji trovata",
+    "open": "Aggiungi emoji",
+    "group0": "Facce ed emozioni",
+    "group1": "Persone e corpo",
+    "group2": "Animali e natura",
+    "group3": "Cibo e bevande",
+    "group4": "Viaggi e luoghi",
+    "group5": "Attività",
+    "group6": "Oggetti",
+    "group7": "Simboli",
+    "group8": "Bandiere"
   }
 }

@@ -290,5 +290,24 @@
   },
   "seo": {
     "description": "Kostenlose Würfel, Glücksräder, Zähler und Timer für Brettspiele, Rollenspiele und Kartenspiele. Alles anpassbar, funktioniert offline auf dem Handy."
+  },
+  "emoji": {
+    "title": "Emoji auswählen",
+    "description": "Suche oder stöbere nach Kategorie.",
+    "search": "Emoji suchen",
+    "recent": "Zuletzt verwendet",
+    "categories": "Kategorien",
+    "loading": "Wird geladen…",
+    "none": "Kein Emoji gefunden",
+    "open": "Emoji hinzufügen",
+    "group0": "Gesichter und Emotionen",
+    "group1": "Personen und Körper",
+    "group2": "Tiere und Natur",
+    "group3": "Essen und Trinken",
+    "group4": "Reisen und Orte",
+    "group5": "Aktivitäten",
+    "group6": "Objekte",
+    "group7": "Symbole",
+    "group8": "Flaggen"
   }
 }

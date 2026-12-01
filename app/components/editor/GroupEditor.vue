@@ -45,7 +45,9 @@ function fill() {
 
     <div class="space-y-2">
       <div v-for="(face, i) in group.faces.slice(0, shown)" :key="face.id" class="flex items-center gap-2">
-        <UInput v-model="face.label" :placeholder="t('editor.faceLabel')" :aria-label="t('editor.faceLabel')" maxlength="100" class="flex-1 min-w-0" />
+        <UInput v-model="face.label" :placeholder="t('editor.faceLabel')" :aria-label="t('editor.faceLabel')" maxlength="100" class="flex-1 min-w-0">
+          <template #trailing><EmojiButton @select="(e: string) => (face.label = (face.label + e).slice(0, 100))" /></template>
+        </UInput>
         <UInputNumber
           :model-value="face.value ?? undefined"
           :placeholder="t('editor.faceValue')"

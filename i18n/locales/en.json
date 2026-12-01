@@ -290,5 +290,24 @@
   },
   "seo": {
     "description": "Free dice, wheels, counters and timers for board games, role-playing and card games. Customize everything, works offline on your phone."
+  },
+  "emoji": {
+    "title": "Choose an emoji",
+    "description": "Search, or browse by category.",
+    "search": "Search emoji",
+    "recent": "Recent",
+    "categories": "Categories",
+    "loading": "Loading…",
+    "none": "No emoji found",
+    "open": "Add emoji",
+    "group0": "Faces & emotions",
+    "group1": "People & body",
+    "group2": "Animals & nature",
+    "group3": "Food & drink",
+    "group4": "Travel & places",
+    "group5": "Activities",
+    "group6": "Objects",
+    "group7": "Symbols",
+    "group8": "Flags"
   }
 }

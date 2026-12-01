@@ -67,7 +67,9 @@ async function saveToLibrary() {
     <div v-if="store.table" class="space-y-4">
       <div v-if="!store.table.isQuick" class="flex items-center gap-2">
         <UButton :to="localePath('/library')" icon="i-lucide-arrow-left" color="neutral" variant="ghost" :aria-label="t('library.back')" />
-        <UInput v-if="editing" :model-value="store.table.name" maxlength="100" class="flex-1" :aria-label="t('editor.name')" @update:model-value="(v: string) => store.rename(v)" />
+        <UInput v-if="editing" :model-value="store.table.name" maxlength="100" class="flex-1" :aria-label="t('editor.name')" @update:model-value="(v: string) => store.rename(v)">
+          <template #trailing><EmojiButton @select="(e: string) => store.rename(((store.table?.name ?? '') + e).slice(0, 100))" /></template>
+        </UInput>
         <h1 v-else class="text-xl font-semibold truncate">{{ store.table.name }}</h1>
       </div>
       <!-- Every page needs a heading for screen readers; the quick table and the edit-mode name field have none visible. -->

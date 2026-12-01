@@ -290,5 +290,24 @@
   },
   "seo": {
     "description": "Darmowe kości, koła, liczniki i timery do gier planszowych, fabularnych i karcianych. Wszystko możesz dostosować, działa offline na telefonie."
+  },
+  "emoji": {
+    "title": "Wybierz emoji",
+    "description": "Szukaj lub przeglądaj kategorie.",
+    "search": "Szukaj emoji",
+    "recent": "Ostatnie",
+    "categories": "Kategorie",
+    "loading": "Ładowanie…",
+    "none": "Nie znaleziono emoji",
+    "open": "Dodaj emoji",
+    "group0": "Buźki i emocje",
+    "group1": "Ludzie i ciało",
+    "group2": "Zwierzęta i przyroda",
+    "group3": "Jedzenie i napoje",
+    "group4": "Podróże i miejsca",
+    "group5": "Aktywności",
+    "group6": "Przedmioty",
+    "group7": "Symbole",
+    "group8": "Flagi"
   }
 }

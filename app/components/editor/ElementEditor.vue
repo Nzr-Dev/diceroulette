@@ -49,10 +49,14 @@ function save() {
       <div v-if="draft" class="space-y-6">
         <div class="grid grid-cols-[1fr_6rem] gap-3">
           <UFormField :label="t('editor.name')">
-            <UInput v-model="draft.name" maxlength="100" class="w-full" />
+            <UInput v-model="draft.name" maxlength="100" class="w-full">
+              <template #trailing><EmojiButton @select="(e: string) => (draft!.name = (draft!.name + e).slice(0, 100))" /></template>
+            </UInput>
           </UFormField>
           <UFormField :label="t('editor.emoji')">
-            <UInput v-model="draft.emoji" maxlength="16" class="w-full" />
+            <UInput v-model="draft.emoji" maxlength="16" class="w-full">
+              <template #trailing><EmojiButton @select="(e: string) => (draft!.emoji = e)" /></template>
+            </UInput>
           </UFormField>
         </div>
         <EditorDiceFields v-if="draft.type === 'dice'" v-model="draft" />

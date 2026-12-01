@@ -290,5 +290,24 @@
   },
   "seo": {
     "description": "Dados, roletas, contadores e temporizadores grátis para jogos de tabuleiro, RPG e cartas. Personalize tudo e use offline no celular."
+  },
+  "emoji": {
+    "title": "Escolher um emoji",
+    "description": "Pesquise ou explore por categorias.",
+    "search": "Pesquisar emoji",
+    "recent": "Recentes",
+    "categories": "Categorias",
+    "loading": "Carregando…",
+    "none": "Nenhum emoji encontrado",
+    "open": "Adicionar emoji",
+    "group0": "Rostos e emoções",
+    "group1": "Pessoas e corpo",
+    "group2": "Animais e natureza",
+    "group3": "Comidas e bebidas",
+    "group4": "Viagens e lugares",
+    "group5": "Atividades",
+    "group6": "Objetos",
+    "group7": "Símbolos",
+    "group8": "Bandeiras"
   }
 }
