@@ -74,7 +74,6 @@ export default defineNuxtConfig({
     strategy: 'prefix_except_default',
     langDir: 'locales',
     vueI18n: 'i18n.config.ts',
-    lazy: true,
     locales: [
       { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
       { code: 'es', language: 'es-ES', name: 'Español', file: 'es.json' },
@@ -88,6 +87,13 @@ export default defineNuxtConfig({
       { code: 'ru', language: 'ru-RU', name: 'Русский', file: 'ru.json' },
       { code: 'uk', language: 'uk-UA', name: 'Українська', file: 'uk.json' },
       { code: 'el', language: 'el-GR', name: 'Ελληνικά', file: 'el.json' },
+      { code: 'tr', language: 'tr-TR', name: 'Türkçe', file: 'tr.json' },
+      { code: 'sv', language: 'sv-SE', name: 'Svenska', file: 'sv.json' },
+      { code: 'da', language: 'da-DK', name: 'Dansk', file: 'da.json' },
+      { code: 'nb', language: 'nb-NO', name: 'Norsk bokmål', file: 'nb.json' },
+      { code: 'fi', language: 'fi-FI', name: 'Suomi', file: 'fi.json' },
+      { code: 'is', language: 'is-IS', name: 'Íslenska', file: 'is.json' },
+      { code: 'ko', language: 'ko-KR', name: '한국어', file: 'ko.json' },
     ],
     detectBrowserLanguage: {
       useCookie: true,
@@ -95,5 +101,9 @@ export default defineNuxtConfig({
       redirectOn: 'root',
       fallbackLocale: 'en',
     },
+  },
+
+  vite: {
+    optimizeDeps: { include: ['better-auth/vue', 'dexie', 'zod'] },
   },
 })

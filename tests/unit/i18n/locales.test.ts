@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
+const NEW = ['tr', 'sv', 'da', 'nb', 'fi', 'is', 'ko']
 const read = (code: string) => JSON.parse(readFileSync(`i18n/locales/${code}.json`, 'utf8')) as Record<string, unknown>
 
 function flatten(obj: Record<string, unknown>, prefix = ''): string[] {
@@ -38,7 +39,7 @@ describe('locale files', () => {
   })
 
   it('no language has keys that English does not have, and none is empty', () => {
-    for (const code of ['es', 'ca', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ru', 'uk', 'el']) {
+    for (const code of ['es', 'ca', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ru', 'uk', 'el', ...NEW]) {
       const keys = flatten(read(code))
       expect(keys.filter((k) => !en.has(k)), code).toEqual([])
       const json = JSON.stringify(read(code))
@@ -47,7 +48,7 @@ describe('locale files', () => {
   })
 
   it('the translated languages are complete', () => {
-    for (const code of ['es', 'ca', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ru', 'uk', 'el']) {
+    for (const code of ['es', 'ca', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ru', 'uk', 'el', ...NEW]) {
       const have = new Set(flatten(read(code)))
       expect([...en].filter((k) => !have.has(k)), code).toEqual([])
     }
@@ -67,7 +68,7 @@ describe('locale files', () => {
     }
     const names = (text: string) => [...new Set(text.match(/\{\w+\}/g) ?? [])].sort()
     const base = flat('en')
-    for (const code of ['es', 'ca', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ru', 'uk', 'el']) {
+    for (const code of ['es', 'ca', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ru', 'uk', 'el', ...NEW]) {
       const other = flat(code)
       for (const [key, text] of Object.entries(base)) {
         expect(names(other[key] ?? ''), `${code} ${key}`).toEqual(names(text))
