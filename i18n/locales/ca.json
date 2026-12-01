@@ -38,7 +38,10 @@
   "history": {
     "title": "Historial",
     "clear": "Esborrar",
-    "empty": "Encara no hi ha tirades"
+    "empty": "Encara no hi ha tirades",
+    "rollAll": "Tirar-ho tot",
+    "results": "Resultats: {n}",
+    "details": "Veure el detall"
   },
   "play": {
     "critical": "Crític",
@@ -56,7 +59,8 @@
     "rotate": "Girar cap per avall",
     "more": "+{n} més",
     "remaining": "En queden {n}",
-    "keepAwake": "Mantenir la pantalla encesa"
+    "keepAwake": "Mantenir la pantalla encesa",
+    "finalResult": "Resultat final"
   },
   "add": {
     "wheel": "Ruleta",

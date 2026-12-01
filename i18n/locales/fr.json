@@ -38,7 +38,10 @@
   "history": {
     "title": "Historique",
     "clear": "Effacer",
-    "empty": "Aucun lancer pour le moment"
+    "empty": "Aucun lancer pour le moment",
+    "rollAll": "Tout lancer",
+    "results": "Résultats : {n}",
+    "details": "Voir le détail"
   },
   "play": {
     "critical": "Critique",
@@ -56,7 +59,8 @@
     "rotate": "Retourner",
     "more": "+{n} de plus",
     "remaining": "{n} restant(s)",
-    "keepAwake": "Garder l'écran allumé"
+    "keepAwake": "Garder l'écran allumé",
+    "finalResult": "Résultat final"
   },
   "add": {
     "wheel": "Roue",

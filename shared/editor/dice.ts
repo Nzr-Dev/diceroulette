@@ -43,7 +43,7 @@ export function formulaOf(element: DiceElement): string {
   if (op === 'max' || op === 'min') text = `${op}(${parts.join(', ')})`
   else if (op === 'average') text = `avg(${parts.join(', ')})`
   else text = parts.join(SYMBOLS[op])
-  const bonus = element.modifiers.reduce((sum, m) => sum + m.value, 0)
+  const bonus = element.modifiers.reduce((sum, m) => sum + (m.enabled ? m.value : 0), 0)
   if (bonus !== 0) text += ` ${bonus > 0 ? '+' : '−'}${Math.abs(bonus)}`
   return text
 }

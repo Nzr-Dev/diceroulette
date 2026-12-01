@@ -6,7 +6,7 @@ import {
   spinWheel, startTimer, stepCounter, tickTimer,
 } from '#shared/engine'
 import {
-  elementSchema, LIMITS, type Element, type GameTable, type HistoryEntry,
+  elementSchema, LIMITS, type Element, type GameTable, type HistoryEntry, type RolledItem,
 } from '#shared/schemas'
 import { addHistory, clearHistory, getQuickTable, getTable, listHistory, saveTable, type HistoryRow } from '../db'
 import { getDb, plain } from './context'
@@ -187,6 +187,14 @@ export const useTableStore = defineStore('table', () => {
     return change(id, (e) => ({ ...e, enabled: !e.enabled }))
   }
 
+  /** Turns a modifier of a dice element on or off (it counts from the next roll). */
+  function toggleModifier(elementId: string, modifierId: string): boolean {
+    return change(elementId, (e) => {
+      if (e.type !== 'dice') return e
+      return { ...e, modifiers: e.modifiers.map((m) => (m.id === modifierId ? { ...m, enabled: !m.enabled } : m)) }
+    })
+  }
+
   /** Copies elements (one or several) to another table of the library, clean. */
   async function copyElementsTo(ids: string[], targetTableId: string): Promise<Result> {
     const sources = ids.flatMap((id) => {
@@ -242,15 +250,17 @@ export const useTableStore = defineStore('table', () => {
     table.value.elements = result.elements
     scheduleSave()
     const player = options.player?.trim() || undefined
+    // ONE history line for the whole «roll all», with the player's name and every result inside.
+    const items: RolledItem[] = []
     for (const entry of result.rolled) {
       const element = find(entry.elementId)
-      if (!element || !table.value) continue
-      const base = { tableId: table.value.id, elementId: element.id, elementName: element.name, ...(player && { player }) }
-      if (entry.type === 'dice') {
-        await record({ ...base, kind: 'dice', at: entry.outcome.roll.at, roll: entry.outcome.roll })
-      } else {
-        await record({ ...base, kind: 'wheel', at: entry.outcome.result.at, result: entry.outcome.result })
-      }
+      if (!element) continue
+      const info = { elementId: element.id, elementName: element.name }
+      if (entry.type === 'dice') items.push({ ...info, kind: 'dice', roll: entry.outcome.roll })
+      else items.push({ ...info, kind: 'wheel', result: entry.outcome.result })
+    }
+    if (items.length > 0 && table.value) {
+      await record({ tableId: table.value.id, kind: 'rollAll', at: new Date().toISOString(), ...(player && { player }), items })
     }
     return { rolled: result.rolled.length, skipped: result.skipped }
   }
@@ -320,7 +330,7 @@ export const useTableStore = defineStore('table', () => {
     table, mode, history, saveError, dirty, removed,
     load, loadQuick, close, flush,
     rename, setMode,
-    addElement, updateElement, removeElement, undoRemoveElement, moveElement, toggleEnabled, copyElementsTo,
+    addElement, updateElement, removeElement, undoRemoveElement, moveElement, toggleEnabled, toggleModifier, copyElementsTo,
     roll, rollEverything, resetElement, resetAll,
     step, setCounter, start, pause, tick,
     clearTableHistory,

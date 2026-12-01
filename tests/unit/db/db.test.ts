@@ -159,7 +159,7 @@ describe('history', () => {
     const b = uuid()
     for (let i = 1; i <= 5; i++) await addHistory(db, entry(a, i), 3)
     await addHistory(db, entry(b, 1), 3)
-    expect((await listHistory(db, a)).map((h) => h.elementName)).toEqual(['W5', 'W4', 'W3'])
+    expect((await listHistory(db, a)).map((h) => (h.kind === 'rollAll' ? '' : h.elementName))).toEqual(['W5', 'W4', 'W3'])
     expect(await listHistory(db, b)).toHaveLength(1)
   })
   it('clears one table only', async () => {

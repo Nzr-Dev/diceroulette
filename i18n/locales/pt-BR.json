@@ -38,7 +38,10 @@
   "history": {
     "title": "Histórico",
     "clear": "Limpar",
-    "empty": "Ainda não há rolagens"
+    "empty": "Ainda não há rolagens",
+    "rollAll": "Jogar tudo",
+    "results": "Resultados: {n}",
+    "details": "Ver detalhes"
   },
   "play": {
     "critical": "Crítico",
@@ -56,7 +59,8 @@
     "rotate": "Virar de cabeça para baixo",
     "more": "+{n} mais",
     "remaining": "Restam {n}",
-    "keepAwake": "Manter a tela ligada"
+    "keepAwake": "Manter a tela ligada",
+    "finalResult": "Resultado final"
   },
   "add": {
     "wheel": "Roleta",

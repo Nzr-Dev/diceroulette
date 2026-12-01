@@ -200,6 +200,31 @@ describe('table store: play', () => {
     expect(res.rolled).toBe(1)
     expect(res.skipped).toEqual([{ elementId: b.id, reason: 'disabled' }])
     expect(store.history).toHaveLength(1)
+    expect(store.history[0]?.kind).toBe('rollAll')
+  })
+  it('roll all makes ONE history line with the player and every result', async () => {
+    const { store } = await openNew()
+    store.addElement(createStandardDie(6))
+    store.addElement(createStandardDie(20))
+    await store.rollEverything({ player: 'Ana' })
+    expect(store.history).toHaveLength(1)
+    const row = store.history[0]
+    expect(row?.kind === 'rollAll' && row.player).toBe('Ana')
+    expect(row?.kind === 'rollAll' && row.items.length).toBe(2)
+  })
+  it('a modifier turned off is not added, and toggling is remembered', async () => {
+    const { store } = await openNew()
+    const die = { ...createStandardDie(1), modifiers: [{ id: crypto.randomUUID(), label: 'Bless', value: 5, enabled: true }] }
+    store.addElement(die)
+    const m = die.modifiers[0]!
+    await store.roll(die.id)
+    const withIt = store.table!.elements[0]
+    expect(withIt?.type === 'dice' && withIt.lastRoll?.total).toBe(6)
+    expect(store.toggleModifier(die.id, m.id)).toBe(true)
+    await store.roll(die.id)
+    const without = store.table!.elements[0]
+    expect(without?.type === 'dice' && without.modifiers[0]?.enabled).toBe(false)
+    expect(without?.type === 'dice' && without.lastRoll?.total).toBe(1)
   })
   it('resetAll cleans every element but keeps the history', async () => {
     const { store } = await openNew()

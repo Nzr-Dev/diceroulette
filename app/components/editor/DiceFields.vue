@@ -24,7 +24,7 @@ function removeGroupHere(id: string) {
   if (draft.value.groups.length > 1) draft.value.groups = draft.value.groups.filter((g) => g.id !== id)
 }
 function addModifier() {
-  if (draft.value.modifiers.length < LIMITS.maxModifiersPerElement) draft.value.modifiers.push({ id: crypto.randomUUID(), label: '', value: 1 })
+  if (draft.value.modifiers.length < LIMITS.maxModifiersPerElement) draft.value.modifiers.push({ id: crypto.randomUUID(), label: '', value: 1, enabled: true })
 }
 const optional = (v: number | null | undefined) => v ?? undefined
 </script>

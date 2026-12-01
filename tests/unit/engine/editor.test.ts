@@ -9,10 +9,11 @@ describe('formulaOf', () => {
     expect(formulaOf(d)).toBe('1d20')
     d = addGroup(d, 6, 2)
     expect(formulaOf(d)).toBe('1d20 + 2d6')
-    d = { ...d, modifiers: [{ id: crypto.randomUUID(), label: '', value: 3 }, { id: crypto.randomUUID(), label: '', value: -1 }] }
+    d = { ...d, modifiers: [{ id: crypto.randomUUID(), label: '', value: 3, enabled: true }, { id: crypto.randomUUID(), label: '', value: -1, enabled: true }] }
     expect(formulaOf(d)).toBe('1d20 + 2d6 +2')
+    expect(formulaOf({ ...d, modifiers: d.modifiers.map((m) => ({ ...m, enabled: false })) })).toBe('1d20 + 2d6')
     expect(formulaOf({ ...d, operation: 'max', modifiers: [] })).toBe('max(1d20, 2d6)')
-    expect(formulaOf({ ...d, operation: 'subtract', modifiers: [{ id: crypto.randomUUID(), label: '', value: -4 }] })).toBe('1d20 − 2d6 −4')
+    expect(formulaOf({ ...d, operation: 'subtract', modifiers: [{ id: crypto.randomUUID(), label: '', value: -4, enabled: true }] })).toBe('1d20 − 2d6 −4')
   })
 })
 

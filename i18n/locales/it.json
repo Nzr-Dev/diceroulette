@@ -38,7 +38,10 @@
   "history": {
     "title": "Cronologia",
     "clear": "Cancella",
-    "empty": "Ancora nessun lancio"
+    "empty": "Ancora nessun lancio",
+    "rollAll": "Tira tutto",
+    "results": "Risultati: {n}",
+    "details": "Mostra dettagli"
   },
   "play": {
     "critical": "Critico",
@@ -56,7 +59,8 @@
     "rotate": "Capovolgi",
     "more": "+{n} altri",
     "remaining": "Ne restano {n}",
-    "keepAwake": "Tieni lo schermo acceso"
+    "keepAwake": "Tieni lo schermo acceso",
+    "finalResult": "Risultato finale"
   },
   "add": {
     "wheel": "Ruota",

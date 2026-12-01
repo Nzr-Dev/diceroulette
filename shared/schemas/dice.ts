@@ -29,11 +29,13 @@ export const diceGroupSchema = z.object({
   faces: z.array(faceSchema).min(1).max(LIMITS.maxFacesPerDie),
 })
 
-/** Fixed modifier, added and removed by hand by the user. */
+/** Fixed modifier. The user turns it on and off by hand, also while playing. */
 export const modifierSchema = z.object({
   id: idSchema,
   label: labelSchema.default(''),
   value: z.number(),
+  /** A modifier that is off is shown but not added to the next rolls. */
+  enabled: z.boolean().default(true),
 })
 
 export const OPERATIONS = ['sum', 'subtract', 'multiply', 'divide', 'max', 'min', 'average'] as const

@@ -8,15 +8,27 @@ const store = useTableStore()
 const player = usePlayer()
 
 const MAX_FACES_SHOWN = 60
+/** Dice that start rolling one after another, so they do not all move in sync. */
+const STAGGER_MS = 35
+const MAX_STAGGERED = 12
+const ROLL_MS = 700
+
 const rolling = ref(false)
 let timer: ReturnType<typeof setTimeout> | undefined
 onBeforeUnmount(() => clearTimeout(timer))
 
 const status = computed(() => exclusionStatus(props.element))
 const roll = computed(() => props.element.lastRoll)
-const visible = computed(() => roll.value?.results.slice(0, MAX_FACES_SHOWN) ?? [])
-const hidden = computed(() => (roll.value?.results.length ?? 0) - visible.value.length)
+/** How many dice the element throws. It comes from the element, not from the last roll, so the card never changes size. */
+const diceCount = computed(() => props.element.groups.reduce((sum, g) => sum + g.count, 0))
+const shownCount = computed(() => Math.min(diceCount.value, MAX_FACES_SHOWN))
+const hiddenCount = computed(() => diceCount.value - shownCount.value)
 const hasModifiers = computed(() => props.element.modifiers.length > 0)
+
+function modifierText(value: number, label: string): string {
+  const number = `${value >= 0 ? '+' : '−'}${Math.abs(value)}`
+  return label ? `${number} ${label}` : number
+}
 
 async function doRoll() {
   if (rolling.value) return
@@ -24,7 +36,7 @@ async function doRoll() {
   if (!result.ok) return
   if (prefersReducedMotion()) return
   rolling.value = true
-  timer = setTimeout(() => (rolling.value = false), 450)
+  timer = setTimeout(() => (rolling.value = false), ROLL_MS + Math.min(shownCount.value, MAX_STAGGERED) * STAGGER_MS)
 }
 </script>
 
@@ -42,6 +54,22 @@ async function doRoll() {
       <UBadge v-if="status.remaining !== null" color="neutral" variant="subtle" :label="t('play.remaining', { n: status.remaining })" />
     </div>
 
+    <!-- Modifiers are always visible, with the name the user gave them. A tap turns them on or off. -->
+    <ul v-if="hasModifiers" class="flex flex-wrap gap-2" role="group" :aria-label="t('editor.modifiers')">
+      <li v-for="m in element.modifiers" :key="m.id">
+        <UButton
+          size="sm"
+          color="neutral"
+          :variant="m.enabled ? 'solid' : 'outline'"
+          :icon="m.enabled ? 'i-lucide-check' : 'i-lucide-minus'"
+          :class="{ 'line-through opacity-70': !m.enabled }"
+          :label="modifierText(m.value, m.label)"
+          :aria-pressed="m.enabled"
+          @click="store.toggleModifier(element.id, m.id)"
+        />
+      </li>
+    </ul>
+
     <UAlert
       v-if="status.exhausted"
       color="warning"
@@ -51,37 +79,52 @@ async function doRoll() {
       :actions="[{ label: t('element.reset'), icon: 'i-lucide-rotate-ccw', color: 'neutral', variant: 'outline', onClick: () => store.resetElement(element.id) }]"
     />
 
-    <div v-if="roll" role="status" aria-live="polite" class="space-y-2">
-      <div class="flex flex-wrap gap-2" :class="{ 'dr-shake': rolling }">
+    <!-- The dice area and the result always take the same room (with empty dice and a dash before the first
+         roll), so the card does not grow or shrink between rolls. -->
+    <div class="space-y-2" :role="roll ? 'status' : undefined" aria-live="polite">
+      <div class="flex flex-wrap gap-2 overflow-x-clip p-1.5 -m-1.5">
         <ElementDieFace
-          v-for="(die, i) in visible"
+          v-for="i in shownCount"
           :key="i"
-          :label="rolling ? '?' : die.label"
+          :class="{ 'dr-roll': rolling }"
+          :style="rolling ? { animationDelay: `${Math.min(i - 1, MAX_STAGGERED) * STAGGER_MS}ms` } : undefined"
+          :label="!roll || rolling ? '?' : (roll.results[i - 1]?.label ?? '?')"
+          :placeholder="!roll"
           :shape="element.appearance.shape"
           :color="element.appearance.color"
           :border-color="element.appearance.borderColor"
           :border-width="element.appearance.borderWidth"
-          :critical="!rolling && die.isCritical"
-          :fumble="!rolling && die.isFumble"
-          :winner="!rolling && die.isWinner"
+          :critical="!!roll && !rolling && !!roll.results[i - 1]?.isCritical"
+          :fumble="!!roll && !rolling && !!roll.results[i - 1]?.isFumble"
+          :winner="!!roll && !rolling && !!roll.results[i - 1]?.isWinner"
         />
-        <span v-if="hidden > 0" class="self-center text-sm text-muted">{{ t('play.more', { n: hidden }) }}</span>
+        <span v-if="hiddenCount > 0" class="self-center text-sm text-muted">{{ t('play.more', { n: hiddenCount }) }}</span>
       </div>
 
-      <div v-if="!rolling" class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span v-if="roll.total !== null" class="text-4xl font-bold tabular-nums">{{ roll.total }}</span>
-        <span v-if="hasModifiers && roll.raw !== null && roll.raw !== roll.total" class="text-sm text-muted">
-          {{ t('play.rawResult') }}: {{ roll.raw }}
-        </span>
-        <span v-if="roll.error === 'divisionByZero'" class="inline-flex items-center gap-1 text-error">
-          <UIcon name="i-lucide-octagon-alert" class="size-5" />{{ t('play.divisionByZero') }}
-        </span>
-        <span v-if="roll.difficultyMet === true" class="inline-flex items-center gap-1 text-success font-medium">
-          <UIcon name="i-lucide-circle-check" class="size-5" />{{ t('play.success') }}
-        </span>
-        <span v-else-if="roll.difficultyMet === false" class="inline-flex items-center gap-1 text-error font-medium">
-          <UIcon name="i-lucide-circle-x" class="size-5" />{{ t('play.failed') }}
-        </span>
+      <div>
+        <p class="text-xs font-medium uppercase tracking-wide text-muted">{{ t('play.finalResult') }}</p>
+        <div class="flex items-center gap-3 min-h-11">
+          <span class="text-4xl font-bold tabular-nums leading-none" :class="{ 'text-muted': !roll || rolling || roll.total === null }">
+            {{ roll && !rolling && roll.total !== null ? roll.total : '—' }}
+          </span>
+          <template v-if="roll && !rolling">
+            <span v-if="roll.error === 'divisionByZero'" class="inline-flex items-center gap-1 text-error">
+              <UIcon name="i-lucide-octagon-alert" class="size-5" />{{ t('play.divisionByZero') }}
+            </span>
+            <span v-else-if="roll.difficultyMet === true" class="inline-flex items-center gap-1 text-success font-medium">
+              <UIcon name="i-lucide-circle-check" class="size-5" />{{ t('play.success') }}
+            </span>
+            <span v-else-if="roll.difficultyMet === false" class="inline-flex items-center gap-1 text-error font-medium">
+              <UIcon name="i-lucide-circle-x" class="size-5" />{{ t('play.failed') }}
+            </span>
+          </template>
+        </div>
+        <!-- Always one line, empty when there is nothing to say, so the height never changes. -->
+        <p class="text-sm text-muted min-h-5 truncate">
+          <template v-if="roll && !rolling && hasModifiers && roll.raw !== null && roll.raw !== roll.total">
+            {{ t('play.rawResult') }}: {{ roll.raw }}
+          </template>
+        </p>
       </div>
     </div>
   </div>

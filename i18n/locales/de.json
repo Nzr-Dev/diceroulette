@@ -38,7 +38,10 @@
   "history": {
     "title": "Verlauf",
     "clear": "Löschen",
-    "empty": "Noch keine Würfe"
+    "empty": "Noch keine Würfe",
+    "rollAll": "Alles würfeln",
+    "results": "Ergebnisse: {n}",
+    "details": "Details anzeigen"
   },
   "play": {
     "critical": "Kritisch",
@@ -56,7 +59,8 @@
     "rotate": "Auf den Kopf drehen",
     "more": "+{n} weitere",
     "remaining": "{n} übrig",
-    "keepAwake": "Bildschirm anlassen"
+    "keepAwake": "Bildschirm anlassen",
+    "finalResult": "Endergebnis"
   },
   "add": {
     "wheel": "Glücksrad",

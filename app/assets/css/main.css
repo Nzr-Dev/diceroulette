@@ -9,6 +9,10 @@
 }
 
 :root:not(.dark) {
+  /* Strong lines: darker than the default so borders and inputs are easy to see on the soft gray. */
+  --ui-border: var(--color-zinc-400);
+  --ui-border-muted: var(--color-zinc-300);
+  --ui-border-accented: var(--color-zinc-500);
   /* Red text on the pale red alert background needs a darker red in light mode. */
   --ui-error: var(--color-red-700);
 }
@@ -16,6 +20,10 @@
 .dark {
   --ui-bg: #0b0b0d;
   --ui-text-muted: var(--color-zinc-400);
+  /* Strong lines: lighter than the default so borders stand out on the almost black background. */
+  --ui-border: var(--color-zinc-600);
+  --ui-border-muted: var(--color-zinc-700);
+  --ui-border-accented: var(--color-zinc-500);
 }
 
 body {
@@ -35,9 +43,16 @@ body {
 @keyframes dr-pulse {
   50% { opacity: 0.45; }
 }
+/* A die rolls in from the side, spinning, and slows down until it stops. */
+@keyframes dr-roll {
+  0% { transform: translateX(-56px) rotate(-540deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateX(0) rotate(0); opacity: 1; }
+}
+.dr-roll { animation: dr-roll 0.7s cubic-bezier(0.15, 0.7, 0.3, 1) both; }
 .dr-shake { animation: dr-shake 0.45s ease-in-out; }
 .dr-pulse { animation: dr-pulse 1s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .dr-shake, .dr-pulse { animation: none; }
+  .dr-shake, .dr-pulse, .dr-roll { animation: none; }
 }

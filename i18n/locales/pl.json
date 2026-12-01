@@ -38,7 +38,10 @@
   "history": {
     "title": "Historia",
     "clear": "Wyczyść",
-    "empty": "Brak rzutów"
+    "empty": "Brak rzutów",
+    "rollAll": "Rzuć wszystko",
+    "results": "Wyniki: {n}",
+    "details": "Pokaż szczegóły"
   },
   "play": {
     "critical": "Krytyk",
@@ -56,7 +59,8 @@
     "rotate": "Obróć do góry nogami",
     "more": "+{n} więcej",
     "remaining": "Zostało {n}",
-    "keepAwake": "Nie wygaszaj ekranu"
+    "keepAwake": "Nie wygaszaj ekranu",
+    "finalResult": "Wynik końcowy"
   },
   "add": {
     "wheel": "Koło",

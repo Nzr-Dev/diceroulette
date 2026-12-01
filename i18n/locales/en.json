@@ -38,7 +38,10 @@
   "history": {
     "title": "History",
     "clear": "Clear",
-    "empty": "No rolls yet"
+    "empty": "No rolls yet",
+    "rollAll": "Roll all",
+    "results": "Results: {n}",
+    "details": "Show details"
   },
   "play": {
     "critical": "Critical",
@@ -56,7 +59,8 @@
     "rotate": "Turn upside down",
     "more": "+{n} more",
     "remaining": "{n} left",
-    "keepAwake": "Keep screen on"
+    "keepAwake": "Keep screen on",
+    "finalResult": "Final result"
   },
   "add": {
     "wheel": "Wheel",

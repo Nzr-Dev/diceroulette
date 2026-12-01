@@ -24,19 +24,7 @@ function reset() {
       @click="reset"
     />
     <UButton
-      v-if="wake.supported.value"
       class="ms-auto"
-      :icon="wake.active.value ? 'i-lucide-sun' : 'i-lucide-sun-dim'"
-      :color="wake.active.value ? 'info' : 'neutral'"
-      :variant="wake.active.value ? 'subtle' : 'ghost'"
-      size="lg"
-      :aria-pressed="wake.active.value"
-      :aria-label="t('play.keepAwake')"
-      :title="t('play.keepAwake')"
-      @click="wake.toggle()"
-    />
-    <UButton
-      :class="wake.supported.value ? '' : 'ms-auto'"
       :icon="editing ? 'i-lucide-check' : 'i-lucide-pencil'"
       :label="editing ? t('toolbar.play') : t('toolbar.edit')"
       color="neutral"
@@ -45,6 +33,12 @@ function reset() {
       @click="store.setMode(editing ? 'play' : 'edit')"
     />
   </div>
+    <USwitch
+      v-if="wake.supported.value"
+      :model-value="wake.active.value"
+      :label="t('play.keepAwake')"
+      @update:model-value="wake.toggle()"
+    />
     <UInput v-model="player" icon="i-lucide-user" :placeholder="t('toolbar.player')" :aria-label="t('toolbar.player')" maxlength="100" class="w-full" />
   </div>
 </template>
