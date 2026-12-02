@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reachedAlerts } from '#shared/engine'
+import { counterColor, reachedAlerts } from '#shared/engine'
 import type { CounterElement } from '#shared/schemas'
 
 const props = defineProps<{ element: CounterElement }>()
@@ -9,6 +9,7 @@ const store = useTableStore()
 const up = useHoldRepeat((m) => store.step(props.element.id, 1, m))
 const down = useHoldRepeat((m) => store.step(props.element.id, -1, m))
 
+const numberColor = computed(() => counterColor(props.element))
 const alerts = computed(() => reachedAlerts(props.element))
 const text = computed(() => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 4 }).format(props.element.value))
 
@@ -49,6 +50,7 @@ function rotate() {
       <button
         type="button"
         class="min-w-28 text-center text-6xl font-bold tabular-nums rounded-lg focus-visible:outline-2 outline-info"
+        :style="numberColor ? { color: numberColor } : undefined"
         :aria-label="t('play.setValue')"
         :disabled="!element.enabled"
         @click="openEditor"

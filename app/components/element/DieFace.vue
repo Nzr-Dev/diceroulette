@@ -16,6 +16,11 @@ const props = withDefaults(
     critical?: boolean
     fumble?: boolean
     winner?: boolean
+    textColor?: string
+    /** Glow colors (device settings). The winner ring follows the text color when `winnerColor` is not set. */
+    criticalColor?: string
+    fumbleColor?: string
+    winnerColor?: string | null
     /** Empty die shown before the first roll, so the card keeps its size. */
     placeholder?: boolean
   }>(),
@@ -31,7 +36,7 @@ const polygons: Partial<Record<Shape, string>> = {
 }
 
 /** Critical (green) and fumble (red) never happen together: the die glows with that color. */
-const glowColor = computed(() => (props.critical ? 'var(--ui-success)' : props.fumble ? 'var(--ui-error)' : undefined))
+const glowColor = computed(() => (props.critical ? (props.criticalColor ?? 'var(--ui-success)') : props.fumble ? (props.fumbleColor ?? 'var(--ui-error)') : undefined))
 const glow = computed(() =>
   glowColor.value ? `drop-shadow(0 0 2px ${glowColor.value}) drop-shadow(0 0 3px ${glowColor.value}) drop-shadow(0 0 6px ${glowColor.value})` : undefined,
 )
@@ -45,7 +50,10 @@ const ringTransform = computed(() => {
 const stroke = computed(() => props.borderColor ?? 'var(--ui-border-accented)')
 const fill = computed(() => (props.placeholder ? 'transparent' : (props.color ?? 'var(--ui-bg-elevated)')))
 // Text color: with a custom color pick black or white by contrast; otherwise the theme text color.
-const textColor = computed(() => (props.color && !props.placeholder ? readableTextColor(props.color) : 'var(--ui-text-highlighted)'))
+const textColor = computed(() =>
+  props.textColor && !props.placeholder ? props.textColor : props.color && !props.placeholder ? readableTextColor(props.color) : 'var(--ui-text-highlighted)',
+)
+const ringColor = computed(() => props.winnerColor ?? textColor.value)
 const fontSize = computed(() => (props.label.length <= 2 ? 40 : props.label.length <= 4 ? 28 : 18))
 const shown = computed(() => (props.label.length > 8 ? `${props.label.slice(0, 7)}…` : props.label))
 </script>
@@ -58,7 +66,7 @@ const shown = computed(() => (props.label.length > 8 ? `${props.label.slice(0, 7
       <polygon v-else :points="polygons[shape]" :fill="fill" :stroke="stroke" :stroke-width="borderWidth" stroke-linejoin="round" :stroke-dasharray="placeholder ? '6 6' : undefined" />
       <!-- Winner: a thinner copy of the shape, inside the border. -->
       <g v-if="winner && !placeholder" 
-        :transform="ringTransform" fill="none" :stroke="textColor" stroke-width="1.8" stroke-linejoin="round">
+        :transform="ringTransform" fill="none" :stroke="ringColor" stroke-width="1.8" stroke-linejoin="round">
         <rect v-if="shape === 'square'" x="6" y="6" width="88" height="88" rx="12" vector-effect="non-scaling-stroke" />
         <circle v-else-if="shape === 'circle'" cx="50" cy="50" r="45" vector-effect="non-scaling-stroke" />
         <polygon v-else :points="polygons[shape]" vector-effect="non-scaling-stroke" />

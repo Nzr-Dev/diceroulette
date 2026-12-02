@@ -187,7 +187,15 @@ describe('history', () => {
 
 describe('settings', () => {
   it('defaults to dark, no locale and 100 entries', async () => {
-    expect(await getSettings(db)).toEqual({ theme: 'dark', locale: null, historyLimit: 100 })
+    expect(await getSettings(db)).toEqual({
+      theme: 'dark', locale: null, historyLimit: 100,
+      highlightColors: { critical: '#22c55e', fumble: '#ef4444', winner: null },
+    })
+  })
+  it('keeps the highlight colors and rejects a bad color', async () => {
+    await updateSettings(db, { highlightColors: { critical: '#00ffaa', fumble: '#ef4444', winner: '#ffffff' } })
+    expect((await getSettings(db)).highlightColors.critical).toBe('#00ffaa')
+    await expect(updateSettings(db, { highlightColors: { critical: 'red', fumble: '#ef4444', winner: null } })).rejects.toThrow()
   })
   it('updates and persists; rejects invalid values', async () => {
     await updateSettings(db, { theme: 'light', locale: 'pt-BR' })

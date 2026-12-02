@@ -79,11 +79,14 @@ export function readableTextColor(hex: string): '#000000' | '#ffffff' {
 }
 
 /** 65 -> «01:05», 3725 -> «1:02:05». Time left is rounded up, so the display never shows 00:00 early. */
-export function formatClock(ms: number): string {
-  const total = Math.max(0, Math.ceil(ms / 1000))
+export function formatClock(ms: number, centiseconds = false, round: 'ceil' | 'floor' = 'ceil'): string {
+  const two = (n: number) => String(n).padStart(2, '0')
+  // With centiseconds: 2 digits after the seconds. A countdown rounds up so it only shows 00:00.00 when it is over.
+  const hundredths = Math.max(0, round === 'ceil' ? Math.ceil(ms / 10) : Math.floor(ms / 10))
+  const total = centiseconds ? Math.floor(hundredths / 100) : Math.max(0, Math.ceil(ms / 1000))
   const h = Math.floor(total / 3600)
   const m = Math.floor((total % 3600) / 60)
   const s = total % 60
-  const two = (n: number) => String(n).padStart(2, '0')
-  return h > 0 ? `${h}:${two(m)}:${two(s)}` : `${two(m)}:${two(s)}`
+  const base = h > 0 ? `${h}:${two(m)}:${two(s)}` : `${two(m)}:${two(s)}`
+  return centiseconds ? `${base}.${two(hundredths % 100)}` : base
 }

@@ -32,3 +32,17 @@ export function resetCounter(counter: CounterElement): CounterElement {
 export function reachedAlerts(counter: CounterElement): CounterElement['alerts'] {
   return counter.alerts.filter((alert) => alert.value === counter.value)
 }
+
+/**
+ * Color of the number for the current value, or undefined for the default.
+ * «Equal to» wins over ranges. Between several ranges that match, the one whose value is closest to
+ * the counter's value wins (so «at most 5» beats «at most 10» when the counter is at 3).
+ */
+export function counterColor(counter: Pick<CounterElement, 'value' | 'color' | 'colorRules'>): string | undefined {
+  const equal = counter.colorRules.find((rule) => rule.op === 'eq' && rule.value === counter.value)
+  if (equal) return equal.color
+  const ranges = counter.colorRules
+    .filter((rule) => (rule.op === 'gte' && counter.value >= rule.value) || (rule.op === 'lte' && counter.value <= rule.value))
+    .sort((a, b) => Math.abs(counter.value - a.value) - Math.abs(counter.value - b.value))
+  return ranges[0]?.color ?? counter.color
+}

@@ -25,6 +25,8 @@ export const appearanceSchema = z.object({
   shape: z.enum(SHAPES).default('square'),
   color: colorSchema.optional(),
   borderColor: colorSchema.optional(),
+  /** Color of the text. Without it, black or white is chosen by contrast with the background. */
+  textColor: colorSchema.optional(),
   /** Border width in pixels. */
   borderWidth: z.number().min(0).max(8).default(2),
 })

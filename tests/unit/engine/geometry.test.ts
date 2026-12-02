@@ -71,6 +71,13 @@ describe('formatClock', () => {
     expect(formatClock(3_725_000)).toBe('1:02:05')
     expect(formatClock(-5)).toBe('00:00')
   })
+  it('shows two digits of centiseconds when asked', () => {
+    expect(formatClock(0, true)).toBe('00:00.00')
+    expect(formatClock(65_430, true, 'floor')).toBe('01:05.43')
+    expect(formatClock(65_431, true)).toBe('01:05.44')
+    expect(formatClock(3_725_000, true)).toBe('1:02:05.00')
+    expect(formatClock(-5, true)).toBe('00:00.00')
+  })
 })
 
 describe('presets', () => {

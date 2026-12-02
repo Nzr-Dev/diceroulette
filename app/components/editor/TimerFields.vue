@@ -22,16 +22,16 @@ function setSeconds(v: number | null | undefined) {
 
 <template>
   <div class="space-y-4">
-    <UFormField :label="t('editor.timerMode')">
+    <EditorField :label="t('editor.timerMode')" :help-id="'timerMode'">
       <USelect :model-value="draft.mode" :items="modeItems" value-key="value" class="w-full" @update:model-value="(v: string) => setMode(v as 'countdown' | 'stopwatch')" />
-    </UFormField>
+    </EditorField>
     <div v-if="draft.mode === 'countdown'" class="grid grid-cols-2 gap-3">
-      <UFormField :label="t('editor.minutes')">
+      <EditorField :label="t('editor.minutes')" :help-id="'duration'">
         <UInputNumber :model-value="parts.minutes" :min="0" :max="1440" @update:model-value="setMinutes" />
-      </UFormField>
-      <UFormField :label="t('editor.seconds')">
+      </EditorField>
+      <EditorField :label="t('editor.seconds')">
         <UInputNumber :model-value="parts.seconds" :min="0" :max="59" @update:model-value="setSeconds" />
-      </UFormField>
+      </EditorField>
     </div>
     <p class="text-sm text-muted">{{ t('editor.timerResetNote') }}</p>
   </div>

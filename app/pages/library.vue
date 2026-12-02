@@ -8,6 +8,7 @@ const library = useLibraryStore()
 const { user } = useAccount()
 const settings = useSettingsStore()
 const toast = useToast()
+const settingsOpen = useState('settings-open', () => false)
 
 useSeoMeta({ title: () => t('nav.library'), robots: 'noindex' })
 
@@ -112,6 +113,7 @@ function syncInfo(id: string): { icon: string; label: string } | null {
       </div>
 
       <AccountPanel />
+      <UButton color="neutral" variant="outline" icon="i-lucide-settings" :label="t('settings.open')" @click="settingsOpen = true" />
 
       <UCard :ui="{ body: 'p-3 sm:p-4' }">
         <NuxtLink :to="localePath('/')" class="flex items-center gap-3">

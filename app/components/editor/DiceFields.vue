@@ -35,20 +35,21 @@ const optional = (v: number | null | undefined) => v ?? undefined
     <section class="space-y-3">
       <h3 class="font-semibold">{{ t('editor.appearance') }}</h3>
       <div class="grid grid-cols-2 gap-3">
-        <UFormField :label="t('editor.shape')">
+        <EditorField :label="t('editor.shape')" :help-id="'shape'">
           <USelect v-model="draft.appearance.shape" :items="shapeItems" value-key="value" class="w-full" />
-        </UFormField>
-        <UFormField :label="t('editor.borderWidth')">
+        </EditorField>
+        <EditorField :label="t('editor.borderWidth')" :help-id="'borderWidth'">
           <UInputNumber v-model="draft.appearance.borderWidth" :min="0" :max="8" />
-        </UFormField>
-        <EditorColorField v-model="draft.appearance.color" :label="t('editor.color')" />
-        <EditorColorField v-model="draft.appearance.borderColor" :label="t('editor.borderColor')" />
+        </EditorField>
+        <EditorColorField v-model="draft.appearance.color" :label="t('editor.color')" help-id="fillColor" />
+        <EditorColorField v-model="draft.appearance.borderColor" :label="t('editor.borderColor')" help-id="borderColor" />
+        <EditorColorField v-model="draft.appearance.textColor" :label="t('editor.textColor')" help-id="textColor" :default-label="t('editor.autoColor')" />
       </div>
     </section>
 
     <!-- Groups -->
     <section class="space-y-3">
-      <h3 class="font-semibold">{{ t('editor.groups') }}</h3>
+      <EditorHeading :title="t('editor.groups')" help-id="groups" />
       <EditorGroupEditor
         v-for="(group, i) in draft.groups"
         :key="group.id"
@@ -62,7 +63,7 @@ const optional = (v: number | null | undefined) => v ?? undefined
 
     <!-- Modifiers, operation, format -->
     <section class="space-y-3">
-      <h3 class="font-semibold">{{ t('editor.modifiers') }}</h3>
+      <EditorHeading :title="t('editor.modifiers')" help-id="modifiers" />
       <div v-for="(m, i) in draft.modifiers" :key="m.id" class="flex items-center gap-2">
         <UInput v-model="m.label" :placeholder="t('editor.modifierLabel')" :aria-label="t('editor.modifierLabel')" maxlength="100" class="flex-1 min-w-0" />
         <UInputNumber v-model="m.value" class="w-28" :aria-label="t('editor.faceValue')" />
@@ -75,29 +76,29 @@ const optional = (v: number | null | undefined) => v ?? undefined
       <USelect v-model="draft.operation" :items="operationItems" value-key="value" class="w-full" :aria-label="t('editor.operation')" />
 
       <div class="grid grid-cols-2 gap-3">
-        <UFormField :label="t('editor.format')">
+        <EditorField :label="t('editor.format')" :help-id="'format'">
           <USelect v-model="draft.numberFormat.mode" :items="formatItems" value-key="value" class="w-full" />
-        </UFormField>
-        <UFormField v-if="draft.numberFormat.mode === 'integer'" :label="t('editor.rounding')">
+        </EditorField>
+        <EditorField v-if="draft.numberFormat.mode === 'integer'" :label="t('editor.rounding')">
           <USelect v-model="draft.numberFormat.rounding" :items="roundingItems" value-key="value" class="w-full" />
-        </UFormField>
-        <UFormField v-else :label="t('editor.decimals')">
+        </EditorField>
+        <EditorField v-else :label="t('editor.decimals')">
           <UInputNumber v-model="draft.numberFormat.decimals" :min="1" :max="4" />
-        </UFormField>
+        </EditorField>
       </div>
 
     </section>
 
     <!-- Highlights -->
     <section class="space-y-3">
-      <h3 class="font-semibold">{{ t('editor.highlights') }}</h3>
+      <EditorHeading :title="t('editor.highlights')" help-id="highlights" />
 
       <div class="flex items-center gap-3">
-        <USwitch v-model="draft.highlights.winner.enabled" :label="t('editor.winner')" />
+        <EditorSwitch v-model="draft.highlights.winner.enabled" :label="t('editor.winner')" help-id="winner" />
         <USelect v-if="draft.highlights.winner.enabled" v-model="draft.highlights.winner.mode" :items="winnerItems" value-key="value" class="ms-auto w-48" />
       </div>
       <div class="flex items-center gap-3">
-        <USwitch v-model="draft.highlights.critical.enabled" :label="t('editor.critical')" />
+        <EditorSwitch v-model="draft.highlights.critical.enabled" :label="t('editor.critical')" help-id="critical" />
         <UInputNumber
           v-if="draft.highlights.critical.enabled"
           class="ms-auto w-40"
@@ -108,7 +109,7 @@ const optional = (v: number | null | undefined) => v ?? undefined
         />
       </div>
       <div class="flex items-center gap-3">
-        <USwitch v-model="draft.highlights.fumble.enabled" :label="t('editor.fumble')" />
+        <EditorSwitch v-model="draft.highlights.fumble.enabled" :label="t('editor.fumble')" help-id="fumble" />
         <UInputNumber
           v-if="draft.highlights.fumble.enabled"
           class="ms-auto w-40"
@@ -118,17 +119,17 @@ const optional = (v: number | null | undefined) => v ?? undefined
           @update:model-value="(v: number | null | undefined) => (draft.highlights.fumble.value = optional(v))"
         />
       </div>
-      <UFormField :label="t('editor.difficulty')">
+      <EditorField :label="t('editor.difficulty')" :help-id="'difficulty'">
         <UInputNumber
           :model-value="draft.highlights.difficulty ?? undefined"
           @update:model-value="(v: number | null | undefined) => (draft.highlights.difficulty = optional(v))"
         />
-      </UFormField>
+      </EditorField>
     </section>
 
     <!-- Exclusion -->
     <section class="space-y-2">
-      <USwitch v-model="draft.exclusion.enabled" :label="t('editor.exclusion')" />
+      <EditorSwitch v-model="draft.exclusion.enabled" :label="t('editor.exclusion')" help-id="exclusion" />
       <p class="text-sm text-muted">{{ t('editor.exclusionHelp') }}</p>
     </section>
   </div>

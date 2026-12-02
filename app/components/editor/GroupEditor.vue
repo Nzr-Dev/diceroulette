@@ -29,17 +29,17 @@ function fill() {
 <template>
   <div class="rounded-lg border border-default p-3 space-y-3">
     <div class="flex items-end gap-2">
-      <UFormField :label="t('editor.count')" class="w-28">
+      <EditorField :label="t('editor.count')" :help-id="'count'" class="w-28">
         <UInputNumber v-model="group.count" :min="1" :max="LIMITS.maxDicePerGroup" />
-      </UFormField>
+      </EditorField>
       <span class="pb-2 text-muted">× d{{ group.faces.length }}</span>
       <UButton v-if="canRemove" class="ms-auto" icon="i-lucide-trash-2" color="error" variant="ghost" :aria-label="t('editor.removeGroup')" @click="emit('remove')" />
     </div>
 
     <div class="flex items-end gap-2">
-      <UFormField :label="t('editor.sides')" class="w-28">
+      <EditorField :label="t('editor.sides')" :help-id="'sides'" class="w-28">
         <UInputNumber v-model="sides" :min="1" :max="LIMITS.maxFacesPerDie" />
-      </UFormField>
+      </EditorField>
       <UButton color="neutral" variant="outline" icon="i-lucide-list-ordered" :label="t('editor.fill')" @click="fill" />
     </div>
 

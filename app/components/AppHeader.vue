@@ -94,5 +94,6 @@ const isDark = computed({
       </ClientOnly>
     </div>
     <AccountModals />
+    <SettingsModal />
   </header>
 </template>

@@ -102,7 +102,7 @@ const lastLabel = computed(() => props.element.lastResult?.label)
               dominant-baseline="middle"
               font-size="9"
               font-weight="600"
-              :fill="readableTextColor(sector.color ?? FILLS[i % 2]!)"
+              :fill="element.textColor ?? readableTextColor(sector.color ?? FILLS[i % 2]!)"
             >
               {{ labelOf(sector.label) }}
             </text>

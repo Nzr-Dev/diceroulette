@@ -6,6 +6,7 @@ const props = defineProps<{ element: DiceElement }>()
 const { t } = useI18n()
 const store = useTableStore()
 const player = usePlayer()
+const colors = computed(() => useSettingsStore().settings.highlightColors)
 
 const MAX_FACES_SHOWN = 60
 /** Dice that start rolling one after another, so they do not all move in sync. */
@@ -106,6 +107,10 @@ watch(
           :color="element.appearance.color"
           :border-color="element.appearance.borderColor"
           :border-width="element.appearance.borderWidth"
+          :text-color="element.appearance.textColor"
+          :critical-color="colors.critical"
+          :fumble-color="colors.fumble"
+          :winner-color="colors.winner"
           :critical="!!roll && !rolling && !!roll.results[i - 1]?.isCritical"
           :fumble="!!roll && !rolling && !!roll.results[i - 1]?.isFumble"
           :winner="!!roll && !rolling && !!roll.results[i - 1]?.isWinner"

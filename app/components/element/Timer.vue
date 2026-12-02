@@ -7,7 +7,25 @@ const { t } = useI18n()
 const store = useTableStore()
 const now = useNow()
 
-const display = computed(() => timerDisplayMs(props.element, now.value))
+// While the clock runs it is redrawn on every screen frame, so the centiseconds move smoothly.
+const fast = ref(Date.now())
+let frame = 0
+function loop() {
+  fast.value = Date.now()
+  frame = requestAnimationFrame(loop)
+}
+watch(
+  () => props.element.status === 'running',
+  (running) => {
+    cancelAnimationFrame(frame)
+    if (running && import.meta.client) loop()
+    else fast.value = Date.now()
+  },
+  { immediate: true },
+)
+onBeforeUnmount(() => cancelAnimationFrame(frame))
+
+const display = computed(() => timerDisplayMs(props.element, props.element.status === 'running' ? fast.value : now.value))
 const finished = computed(() => props.element.status === 'finished')
 const progress = computed(() => {
   const total = (props.element.durationSeconds ?? 0) * 1000
@@ -19,7 +37,7 @@ const progress = computed(() => {
   <div class="mt-3 space-y-3">
     <div class="flex items-center gap-3">
       <span class="text-5xl font-bold tabular-nums" :class="{ 'text-warning dr-pulse': finished }" role="timer">
-        {{ formatClock(display) }}
+        {{ formatClock(display, true, element.mode === 'countdown' ? 'ceil' : 'floor') }}
       </span>
       <span v-if="finished" role="alert" class="inline-flex items-center gap-1 text-warning font-medium">
         <UIcon name="i-lucide-bell-ring" class="size-6" />{{ t('play.timeUp') }}

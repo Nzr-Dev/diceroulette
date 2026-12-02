@@ -1,10 +1,25 @@
 <script setup lang="ts">
-import { LIMITS, type CounterElement } from '#shared/schemas'
+import { COLOR_RULE_OPERATORS, LIMITS, type CounterElement } from '#shared/schemas'
 
 const draft = defineModel<CounterElement>({ required: true })
 const { t } = useI18n()
 
 const orNull = (v: number | null | undefined) => v ?? null
+
+const operatorItems = computed(() => COLOR_RULE_OPERATORS.map((value) => ({ value, label: t(`editor.rule_${value}`) })))
+/** Marks a rule that repeats the kind and value of an earlier one: it would collide, so it is not allowed. */
+function clashes(index: number): boolean {
+  const rule = draft.value.colorRules[index]
+  return !!rule && draft.value.colorRules.some((other, i) => i < index && other.op === rule.op && other.value === rule.value)
+}
+function addRule() {
+  if (draft.value.colorRules.length >= LIMITS.maxAlertsPerCounter) return
+  // A value that is not used yet, so the new rule does not collide with another one.
+  const used = new Set(draft.value.colorRules.filter((r) => r.op === 'eq').map((r) => r.value))
+  let value = 0
+  while (used.has(value)) value += 1
+  draft.value.colorRules.push({ id: crypto.randomUUID(), op: 'eq', value, color: '#ef4444' })
+}
 
 function addAlert() {
   if (draft.value.alerts.length < LIMITS.maxAlertsPerCounter) draft.value.alerts.push({ id: crypto.randomUUID(), value: 0, message: '' })
@@ -14,23 +29,39 @@ function addAlert() {
 <template>
   <div class="space-y-6">
     <section class="grid grid-cols-2 gap-3">
-      <UFormField :label="t('editor.initial')">
+      <EditorField :label="t('editor.initial')" :help-id="'initial'">
         <UInputNumber v-model="draft.initial" :step="draft.step" />
-      </UFormField>
-      <UFormField :label="t('editor.step')">
+      </EditorField>
+      <EditorField :label="t('editor.step')" :help-id="'step'">
         <UInputNumber v-model="draft.step" :min="0.0001" :step="draft.allowDecimals ? 0.5 : 1" />
-      </UFormField>
-      <UFormField :label="t('editor.min')">
+      </EditorField>
+      <EditorField :label="t('editor.min')" :help-id="'min'">
         <UInputNumber :model-value="draft.min ?? undefined" :placeholder="t('editor.noLimit')" @update:model-value="(v: number | null | undefined) => (draft.min = orNull(v))" />
-      </UFormField>
-      <UFormField :label="t('editor.max')">
+      </EditorField>
+      <EditorField :label="t('editor.max')" :help-id="'max'">
         <UInputNumber :model-value="draft.max ?? undefined" :placeholder="t('editor.noLimit')" @update:model-value="(v: number | null | undefined) => (draft.max = orNull(v))" />
-      </UFormField>
+      </EditorField>
     </section>
 
     <section class="space-y-3">
-      <USwitch v-model="draft.allowNegative" :label="t('editor.allowNegative')" />
-      <USwitch v-model="draft.allowDecimals" :label="t('editor.allowDecimals')" />
+      <EditorSwitch v-model="draft.allowNegative" :label="t('editor.allowNegative')" help-id="allowNegative" />
+      <EditorSwitch v-model="draft.allowDecimals" :label="t('editor.allowDecimals')" help-id="allowDecimals" />
+    </section>
+
+    <section class="space-y-3">
+      <EditorHeading :title="t('editor.numberColor')" help-id="numberColor" />
+      <EditorColorField v-model="draft.color" :label="t('editor.baseColor')" help-id="baseColor" :default-label="t('editor.themeColor')" />
+      <div v-for="(rule, i) in draft.colorRules" :key="rule.id" class="space-y-1">
+        <div class="flex items-center gap-2">
+          <USelect v-model="rule.op" :items="operatorItems" value-key="value" class="w-40" :aria-label="t('editor.ruleKind')" />
+          <UInputNumber v-model="rule.value" class="w-28" :aria-label="t('editor.alertValue')" />
+          <input type="color" :value="rule.color" class="h-9 w-12 shrink-0 rounded border border-default bg-transparent p-0.5 cursor-pointer" :aria-label="t('editor.color')" @input="rule.color = ($event.target as HTMLInputElement).value" />
+          <UButton icon="i-lucide-x" color="neutral" variant="ghost" class="ms-auto" :aria-label="t('editor.removeRule')" @click="draft.colorRules.splice(i, 1)" />
+        </div>
+        <p v-if="clashes(i)" role="alert" class="text-sm text-error">{{ t('editor.ruleClash') }}</p>
+      </div>
+      <p class="text-sm text-muted">{{ t('editor.ruleHelp') }}</p>
+      <UButton color="neutral" variant="outline" icon="i-lucide-plus" :label="t('editor.addRule')" :disabled="draft.colorRules.length >= LIMITS.maxAlertsPerCounter" @click="addRule" />
     </section>
 
     <section class="space-y-3">

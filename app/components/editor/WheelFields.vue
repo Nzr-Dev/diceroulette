@@ -27,13 +27,14 @@ function remove(i: number) {
 <template>
   <div class="space-y-6">
     <section class="space-y-2">
-      <USwitch v-model="draft.noRepeat" :label="t('editor.noRepeat')" />
+      <EditorSwitch v-model="draft.noRepeat" :label="t('editor.noRepeat')" help-id="noRepeat" />
       <p class="text-sm text-muted">{{ t('editor.noRepeatHelp') }}</p>
-      <EditorColorField v-model="draft.borderColor" :label="t('editor.borderColor')" />
+      <EditorColorField v-model="draft.borderColor" :label="t('editor.borderColor')" help-id="borderColor" />
+      <EditorColorField v-model="draft.textColor" :label="t('editor.textColor')" help-id="textColor" :default-label="t('editor.autoColor')" />
     </section>
 
     <section class="space-y-3">
-      <h3 class="font-semibold">{{ t('editor.sectors') }} ({{ draft.sectors.length }})</h3>
+      <EditorHeading :title="`${t('editor.sectors')} (${draft.sectors.length})`" help-id="sectors" />
       <p class="text-sm text-muted">{{ t('editor.weightHelp') }}</p>
       <div v-for="(sector, i) in draft.sectors.slice(0, shown)" :key="sector.id" class="flex items-center gap-2">
         <input
@@ -56,7 +57,7 @@ function remove(i: number) {
     </section>
 
     <section class="space-y-2">
-      <h3 class="font-semibold">{{ t('editor.bulkAdd') }}</h3>
+      <EditorHeading :title="t('editor.bulkAdd')" help-id="bulkAdd" />
       <UTextarea v-model="bulk" :rows="4" :placeholder="t('editor.bulkPlaceholder')" class="w-full" />
       <UButton color="neutral" variant="outline" icon="i-lucide-list-plus" :label="t('editor.bulkButton')" :disabled="!bulk.trim()" @click="addMany" />
     </section>

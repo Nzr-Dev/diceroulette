@@ -1,12 +1,12 @@
 <script setup lang="ts">
 /** Optional #RRGGBB color. The native picker only ever returns that format. */
 const model = defineModel<string | undefined>()
-defineProps<{ label: string }>()
+const props = defineProps<{ label: string; defaultLabel?: string; helpId?: string }>()
 const { t } = useI18n()
 </script>
 
 <template>
-  <UFormField :label="label">
+  <EditorField :label="label" :help-id="helpId">
     <div class="flex items-center gap-2">
       <input
         type="color"
@@ -15,8 +15,8 @@ const { t } = useI18n()
         :aria-label="label"
         @input="model = ($event.target as HTMLInputElement).value"
       />
-      <UButton v-if="model" size="xs" color="neutral" variant="ghost" icon="i-lucide-x" :label="t('editor.defaultColor')" @click="model = undefined" />
-      <span v-else class="text-sm text-muted">{{ t('editor.defaultColor') }}</span>
+      <UButton v-if="model" size="xs" color="neutral" variant="ghost" icon="i-lucide-x" :label="props.defaultLabel ?? t('editor.defaultColor')" @click="model = undefined" />
+      <span v-else class="text-sm text-muted">{{ props.defaultLabel ?? t('editor.defaultColor') }}</span>
     </div>
-  </UFormField>
+  </EditorField>
 </template>

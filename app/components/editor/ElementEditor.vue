@@ -9,6 +9,7 @@ const { editingId, close } = useEditor()
 
 const draft = ref<Element | null>(null)
 const errors = ref<string[]>([])
+const showHelp = useEditorHelp()
 
 const open = computed({
   get: () => editingId.value !== null,
@@ -47,17 +48,18 @@ function save() {
   <USlideover v-model:open="open" side="right" :title="t('editor.title')" :description="draft?.name" :ui="{ content: 'w-full max-w-full sm:max-w-lg' }">
     <template #body>
       <div v-if="draft" class="space-y-6">
+        <USwitch v-model="showHelp" :label="t('fieldHelp.showAll')" />
         <div class="grid grid-cols-[1fr_6rem] gap-3">
-          <UFormField :label="t('editor.name')">
+          <EditorField :label="t('editor.name')" :help-id="'name'">
             <UInput v-model="draft.name" maxlength="100" class="w-full">
               <template #trailing><EmojiButton @select="(e: string) => (draft!.name = (draft!.name + e).slice(0, 100))" /></template>
             </UInput>
-          </UFormField>
-          <UFormField :label="t('editor.emoji')">
+          </EditorField>
+          <EditorField :label="t('editor.emoji')" :help-id="'emoji'">
             <UInput v-model="draft.emoji" maxlength="16" class="w-full">
               <template #trailing><EmojiButton @select="(e: string) => (draft!.emoji = e)" /></template>
             </UInput>
-          </UFormField>
+          </EditorField>
         </div>
         <EditorDiceFields v-if="draft.type === 'dice'" v-model="draft" />
         <EditorWheelFields v-else-if="draft.type === 'wheel'" v-model="draft" />

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  applyOperation, computeHighlights, createFudgeDie, createStandardDie, cryptoRng, exclusionStatus,
+  applyOperation, computeHighlights, counterColor, createFudgeDie, createStandardDie, cryptoRng, exclusionStatus,
   pauseTimer, reachedAlerts, resetCounter, resetExclusion, resetTimer, resetWheel, rollAll, rollDice,
   roundResult, setCounterValue, spinWheel, startTimer, stepCounter, tickTimer, timerDisplayMs, wheelStatus,
 } from '../../../shared/engine'
@@ -377,5 +377,32 @@ describe('rollAll', () => {
       { elementId: ex.id, reason: 'exhausted' },
     ])
     expect(res.elements[3]).toBe(c)
+  })
+})
+
+describe('counter colors', () => {
+  const rule = (op: 'eq' | 'gte' | 'lte', value: number, color: string) => ({ id: crypto.randomUUID(), op, value, color })
+  const at = (value: number) => ({
+    value,
+    color: '#111111',
+    colorRules: [rule('eq', 0, '#ff0000'), rule('gte', 20, '#00ff00'), rule('lte', 10, '#ffaa00'), rule('lte', 5, '#ff00aa')],
+  })
+
+  it('uses the base color when no rule matches', () => {
+    expect(counterColor(at(15))).toBe('#111111')
+    expect(counterColor({ value: 1, colorRules: [] })).toBeUndefined()
+  })
+  it('equal wins over ranges, and the closest range wins between ranges', () => {
+    expect(counterColor(at(0))).toBe('#ff0000')
+    expect(counterColor(at(3))).toBe('#ff00aa')
+    expect(counterColor(at(8))).toBe('#ffaa00')
+    expect(counterColor(at(25))).toBe('#00ff00')
+  })
+  it('rejects two rules of the same kind for the same value', () => {
+    const base = makeCounter()
+    const ok = counterElementSchema.safeParse({ ...base, colorRules: [rule('eq', 0, '#ff0000'), rule('gte', 0, '#00ff00')] })
+    const clash = counterElementSchema.safeParse({ ...base, colorRules: [rule('eq', 0, '#ff0000'), rule('eq', 0, '#00ff00')] })
+    expect(ok.success).toBe(true)
+    expect(clash.success).toBe(false)
   })
 })

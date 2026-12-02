@@ -22,6 +22,8 @@ export const wheelFields = {
   noRepeat: z.boolean().default(false),
   usedSectorIds: z.array(idSchema).max(LIMITS.maxSectorsPerWheel).default([]),
   borderColor: colorSchema.optional(),
+  /** Color of the sector texts (one for the whole wheel). Without it, black or white by contrast. */
+  textColor: colorSchema.optional(),
   lastResult: wheelResultSchema.optional(),
 }
 
