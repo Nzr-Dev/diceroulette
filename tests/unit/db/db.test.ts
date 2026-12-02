@@ -192,6 +192,20 @@ describe('settings', () => {
       highlightColors: { critical: '#22c55e', fumble: '#ef4444', winner: null },
     })
   })
+  it('fills the fields added later when reading a table saved by an older version', async () => {
+    const created = await createTable(db, 'Old')
+    if (!created.ok) throw new Error('create')
+    const oldCounter = makeCounter() // has no `colorRules`, like a counter saved by the old version
+    const die = { ...createStandardDie(6), modifiers: [{ id: uuid(), label: '', value: 2, enabled: true }] }
+    const { enabled: _on, ...oldModifier } = die.modifiers[0]!
+    const legacy = { ...created.table, elements: [oldCounter, { ...die, modifiers: [oldModifier] }] }
+    await db.gameTables.put(legacy as never)
+    const read = await getTable(db, created.table.id)
+    const readCounter = read?.elements.find((e) => e.type === 'counter')
+    const readDie = read?.elements.find((e) => e.type === 'dice')
+    expect(readCounter?.type === 'counter' && readCounter.colorRules).toEqual([])
+    expect(readDie?.type === 'dice' && readDie.modifiers[0]?.enabled).toBe(true)
+  })
   it('keeps the highlight colors and rejects a bad color', async () => {
     await updateSettings(db, { highlightColors: { critical: '#00ffaa', fumble: '#ef4444', winner: '#ffffff' } })
     expect((await getSettings(db)).highlightColors.critical).toBe('#00ffaa')

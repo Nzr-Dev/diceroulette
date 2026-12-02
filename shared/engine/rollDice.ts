@@ -79,7 +79,7 @@ export function rollDice(element: DiceElement, options: RollOptions = {}): RollO
   let total: number | null = null
   let error: LastRoll['error']
   if (operated.ok) {
-    const modifiersTotal = element.modifiers.reduce((sum, modifier) => sum + (modifier.enabled ? modifier.value : 0), 0)
+    const modifiersTotal = element.modifiers.reduce((sum, modifier) => sum + (modifier.enabled !== false ? modifier.value : 0), 0)
     raw = roundResult(operated.value, element.numberFormat)
     total = roundResult(operated.value + modifiersTotal, element.numberFormat)
   } else if (operated.error === 'divisionByZero') {

@@ -6,6 +6,16 @@ import { deleteHistory } from './historyRepo'
 type NewId = () => string
 const defaultNewId: NewId = () => globalThis.crypto.randomUUID()
 
+/**
+ * Tables saved by an older version miss the fields added later (modifier switches, color rules…).
+ * On reading, they go through the schema, which fills them with their defaults. A table that does not
+ * pass is returned as it is, so nothing is lost.
+ */
+function upgraded(table: GameTable): GameTable {
+  const parsed = parseTable(table)
+  return parsed.success ? parsed.data : table
+}
+
 export type SaveResult = { ok: true; table: GameTable } | { ok: false; error: string }
 
 /** Days a deleted table stays recoverable before it is removed for good. */
@@ -56,19 +66,19 @@ export async function getTable(
 ): Promise<GameTable | undefined> {
   const table = await db.gameTables.get(id)
   if (!table || (table.deletedAt !== null && !options.includeDeleted)) return undefined
-  return table
+  return upgraded(table)
 }
 
 /** The library: tables that are not deleted and not the quick table, ordered by name. */
 export async function listTables(db: DiceRouletteDb): Promise<GameTable[]> {
   const all = await db.gameTables.toArray()
-  return all.filter((t) => t.deletedAt === null && !t.isQuick).sort((a, b) => a.name.localeCompare(b.name))
+  return all.filter((t) => t.deletedAt === null && !t.isQuick).map(upgraded).sort((a, b) => a.name.localeCompare(b.name))
 }
 
 /** Tables in the trash, most recently deleted first. */
 export async function listDeletedTables(db: DiceRouletteDb): Promise<GameTable[]> {
   const all = await db.gameTables.toArray()
-  return all.filter((t) => t.deletedAt !== null).sort((a, b) => (b.deletedAt ?? '').localeCompare(a.deletedAt ?? ''))
+  return all.filter((t) => t.deletedAt !== null).map(upgraded).sort((a, b) => (b.deletedAt ?? '').localeCompare(a.deletedAt ?? ''))
 }
 
 /** The quick table of the home page: a normal table with a mark. Created the first time. */
@@ -76,7 +86,7 @@ export async function getQuickTable(db: DiceRouletteDb, name: string, options: {
   const quick = (await db.gameTables.toArray())
     .filter((t) => t.isQuick && t.deletedAt === null)
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0]
-  if (quick) return quick
+  if (quick) return upgraded(quick)
   const created = await createTable(db, name, { ...options, isQuick: true })
   if (!created.ok) throw new Error(created.error)
   return created.table
