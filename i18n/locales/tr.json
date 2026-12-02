@@ -33,7 +33,11 @@
     "pause": "Duraklat",
     "start": "Başlat",
     "reset": "Sıfırla",
-    "edit": "Düzenle"
+    "edit": "Düzenle",
+    "resetAll": "Tümünü sıfırla",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "drag": "Sıralamak için sürükleyin"
   },
   "history": {
     "title": "Geçmiş",
@@ -56,12 +60,12 @@
     "apply": "Uygula",
     "cancel": "İptal",
     "timeUp": "Süre doldu!",
-    "rotate": "Ters çevir",
+    "rotate": "90° çevir (dönmeye devam etmek için tekrar bas)",
     "more": "+{n} tane daha",
     "remaining": "{n} kaldı",
     "keepAwake": "Ekranı açık tut",
     "finalResult": "Nihai sonuç",
-    "rotateShort": "180° çevir"
+    "rotateShort": "90° çevir"
   },
   "add": {
     "wheel": "Çark",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Hedef sayı",
     "difficultyRule": "Başarılı sayılma koşulu",
     "difficultyAtLeast": "Eşit veya yüksek",
-    "difficultyAtMost": "Eşit veya düşük"
+    "difficultyAtMost": "Eşit veya düşük",
+    "counterCount": "Sayaç sayısı"
   },
   "ops": {
     "sum": "Topla",
@@ -384,6 +389,7 @@
     "timerMode": "Geri sayım bir süreden sıfıra iner. Kronometre sıfırdan yukarı sayar.",
     "duration": "Geri sayımın ne kadar süreceği.",
     "operation": "Bu öğenin zarlarının tek bir sonuçta nasıl birleştirileceği (örneğin toplamak veya en yükseği almak). Yalnızca bu öğenin zarlarını etkiler, masadaki diğer öğeleri etkilemez.",
-    "alerts": "Uyarı, sayaç tam olarak bu değerdeyken görünür, örneğin 0."
+    "alerts": "Uyarı, sayaç tam olarak bu değerdeyken görünür, örneğin 0.",
+    "counterCount": "Bu öğenin kaç sayaç içerdiğini belirler. Izgara olarak gösterilirler ve hepsi aynı adı, başlangıç değerini, sınırları, adımı ve renkleri paylaşır. Her birinin kendi değeri ve kendi sıfırla düğmesi vardır; ayrıca bir «Tümünü sıfırla» düğmesi bulunur. Kuralları farklı sayaçlar için ayrı öğeler oluştur."
   }
 }

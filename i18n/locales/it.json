@@ -33,7 +33,11 @@
     "pause": "Pausa",
     "start": "Avvia",
     "reset": "Reimposta",
-    "edit": "Modifica"
+    "edit": "Modifica",
+    "resetAll": "Reimposta tutti",
+    "moveUp": "Sposta su",
+    "moveDown": "Sposta giù",
+    "drag": "Trascina per riordinare"
   },
   "history": {
     "title": "Cronologia",
@@ -56,12 +60,12 @@
     "apply": "Applica",
     "cancel": "Annulla",
     "timeUp": "Tempo scaduto!",
-    "rotate": "Capovolgi",
+    "rotate": "Ruota di 90° (premi di nuovo per continuare a ruotare)",
     "more": "+{n} altri",
     "remaining": "Ne restano {n}",
     "keepAwake": "Tieni lo schermo acceso",
     "finalResult": "Risultato finale",
-    "rotateShort": "Ruota di 180°"
+    "rotateShort": "Ruota di 90°"
   },
   "add": {
     "wheel": "Ruota",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Numero obiettivo",
     "difficultyRule": "Successo quando il risultato è",
     "difficultyAtLeast": "Pari o superiore",
-    "difficultyAtMost": "Pari o inferiore"
+    "difficultyAtMost": "Pari o inferiore",
+    "counterCount": "Numero di contatori"
   },
   "ops": {
     "sum": "Somma",
@@ -384,6 +389,7 @@
     "timerMode": "Il conto alla rovescia va da un tempo fino a zero. Il cronometro conta in avanti da zero.",
     "duration": "Quanto dura il conto alla rovescia.",
     "operation": "Come i dadi di questo elemento vengono combinati in un unico risultato (per esempio sommarli o prendere il più alto). Riguarda solo i dadi di questo elemento, non gli altri elementi del tavolo.",
-    "alerts": "Un avviso compare finché il contatore ha esattamente quel valore, per esempio 0."
+    "alerts": "Un avviso compare finché il contatore ha esattamente quel valore, per esempio 0.",
+    "counterCount": "Quanti contatori contiene questo elemento. Vengono mostrati in una griglia e condividono tutti lo stesso nome, valore iniziale, limiti, passo e colori. Ognuno ha il proprio valore e il proprio pulsante di reimpostazione, più un pulsante «Reimposta tutti». Per contatori con regole diverse, crea elementi separati."
   }
 }

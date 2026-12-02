@@ -33,7 +33,11 @@
     "pause": "Hlé",
     "start": "Ræsa",
     "reset": "Endurstilla",
-    "edit": "Breyta"
+    "edit": "Breyta",
+    "resetAll": "Endurstilla allt",
+    "moveUp": "Færa upp",
+    "moveDown": "Færa niður",
+    "drag": "Dragðu til að endurraða"
   },
   "history": {
     "title": "Saga",
@@ -56,12 +60,12 @@
     "apply": "Nota",
     "cancel": "Hætta við",
     "timeUp": "Tíminn er búinn!",
-    "rotate": "Snúa á hvolf",
+    "rotate": "Snúa um 90° (ýttu aftur til að halda áfram að snúa)",
     "more": "+{n} í viðbót",
     "remaining": "Eftir: {n}",
     "keepAwake": "Halda skjánum kveiktum",
     "finalResult": "Lokaniðurstaða",
-    "rotateShort": "Snúa um 180°"
+    "rotateShort": "Snúa um 90°"
   },
   "add": {
     "wheel": "Hjól",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Markatala",
     "difficultyRule": "Árangur þegar niðurstaðan er",
     "difficultyAtLeast": "Jöfn eða hærri",
-    "difficultyAtMost": "Jöfn eða lægri"
+    "difficultyAtMost": "Jöfn eða lægri",
+    "counterCount": "Fjöldi teljara"
   },
   "ops": {
     "sum": "Summa",
@@ -384,6 +389,7 @@
     "timerMode": "Niðurtalning fer úr ákveðnum tíma niður í núll. Skeiðklukka telur upp frá núlli.",
     "duration": "Hversu lengi niðurtalningin varir.",
     "operation": "Hvernig teningar þessa þáttar eru sameinaðir í eina niðurstöðu (til dæmis lagðir saman eða sá hæsti tekinn). Hefur aðeins áhrif á teninga þessa þáttar, ekki aðra þætti borðsins.",
-    "alerts": "Viðvörun birtist á meðan teljarinn hefur nákvæmlega þetta gildi, til dæmis 0."
+    "alerts": "Viðvörun birtist á meðan teljarinn hefur nákvæmlega þetta gildi, til dæmis 0.",
+    "counterCount": "Hve marga teljara þessi þáttur geymir. Þeir birtast í reitaskipan og deila allir sama nafni, upphafsgildi, mörkum, skrefi og litum. Hver hefur sitt eigið gildi og sinn eigin endurstillingarhnapp, auk hnappsins „Endurstilla allt“. Fyrir teljara með ólíkar reglur skaltu búa til aðskilda þætti."
   }
 }

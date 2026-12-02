@@ -33,7 +33,11 @@
     "pause": "Pause",
     "start": "Démarrer",
     "reset": "Réinitialiser",
-    "edit": "Modifier"
+    "edit": "Modifier",
+    "resetAll": "Tout réinitialiser",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "drag": "Faire glisser pour réorganiser"
   },
   "history": {
     "title": "Historique",
@@ -56,12 +60,12 @@
     "apply": "Appliquer",
     "cancel": "Annuler",
     "timeUp": "Temps écoulé !",
-    "rotate": "Retourner",
+    "rotate": "Tourner de 90° (appuyez à nouveau pour continuer à tourner)",
     "more": "+{n} de plus",
     "remaining": "{n} restant(s)",
     "keepAwake": "Garder l'écran allumé",
     "finalResult": "Résultat final",
-    "rotateShort": "Tourner de 180°"
+    "rotateShort": "Tourner de 90°"
   },
   "add": {
     "wheel": "Roue",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Nombre cible",
     "difficultyRule": "Réussite quand le résultat est",
     "difficultyAtLeast": "Égal ou supérieur",
-    "difficultyAtMost": "Égal ou inférieur"
+    "difficultyAtMost": "Égal ou inférieur",
+    "counterCount": "Nombre de compteurs"
   },
   "ops": {
     "sum": "Somme",
@@ -384,6 +389,7 @@
     "timerMode": "Le compte à rebours descend d'une durée jusqu'à zéro. Le chronomètre compte à partir de zéro.",
     "duration": "Durée du compte à rebours.",
     "operation": "Comment les dés de cet élément sont combinés en un seul résultat (par exemple, les additionner ou garder le plus haut). Cela n'affecte que les dés de cet élément, pas les autres éléments de la table.",
-    "alerts": "Une alerte s'affiche tant que le compteur vaut exactement cette valeur, par exemple 0."
+    "alerts": "Une alerte s'affiche tant que le compteur vaut exactement cette valeur, par exemple 0.",
+    "counterCount": "Combien de compteurs contient cet élément. Ils sont affichés en grille et partagent tous le même nom, la même valeur initiale, les mêmes limites, le même pas et les mêmes couleurs. Chacun a sa propre valeur et son propre bouton de réinitialisation, plus un bouton «Tout réinitialiser». Pour des compteurs aux règles différentes, créez des éléments séparés."
   }
 }

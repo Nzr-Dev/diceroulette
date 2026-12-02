@@ -23,6 +23,10 @@ export const counterColorRuleSchema = z.object({
 /** Fields specific to the counter type (the common ones are in element.ts). */
 export const counterFields = {
   value: z.number().default(0),
+  /** How many counters the element holds. All of them share the same rules, colors and limits. */
+  count: z.number().int().min(1).max(LIMITS.maxCountersPerElement).default(1),
+  /** Values of the 2nd, 3rd… counters. The first one is `value`. Missing ones start at `initial`. */
+  extra: z.array(z.number()).max(LIMITS.maxCountersPerElement).default([]),
   initial: z.number().default(0),
   /** Null means no limit. */
   min: z.number().nullable().default(null),
@@ -34,8 +38,8 @@ export const counterFields = {
   color: colorSchema.optional(),
   colorRules: z.array(counterColorRuleSchema).max(LIMITS.maxAlertsPerCounter).default([]),
   alerts: z.array(counterAlertSchema).max(LIMITS.maxAlertsPerCounter).default([]),
-  /** 180 turns the counter upside down for players sitting opposite each other. */
-  rotation: z.union([z.literal(0), z.literal(180)]).default(0),
+  /** Turns the counter 90º at a time, for players sitting at the sides or opposite each other. */
+  rotation: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]).default(0),
 }
 
 /** Cross-field rules that apply to the whole counter. */

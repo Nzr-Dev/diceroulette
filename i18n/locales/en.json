@@ -33,7 +33,11 @@
     "pause": "Pause",
     "start": "Start",
     "reset": "Reset",
-    "edit": "Edit"
+    "edit": "Edit",
+    "resetAll": "Reset all",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "drag": "Drag to reorder"
   },
   "history": {
     "title": "History",
@@ -56,12 +60,12 @@
     "apply": "Apply",
     "cancel": "Cancel",
     "timeUp": "Time's up!",
-    "rotate": "Turn upside down",
+    "rotate": "Turn 90° (press again to keep turning)",
     "more": "+{n} more",
     "remaining": "{n} left",
     "keepAwake": "Keep screen on",
     "finalResult": "Final result",
-    "rotateShort": "Turn 180°"
+    "rotateShort": "Turn 90°"
   },
   "add": {
     "wheel": "Wheel",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Target number",
     "difficultyRule": "Success when the result is",
     "difficultyAtLeast": "Equal or higher",
-    "difficultyAtMost": "Equal or lower"
+    "difficultyAtMost": "Equal or lower",
+    "counterCount": "Number of counters"
   },
   "ops": {
     "sum": "Sum",
@@ -384,6 +389,7 @@
     "timerMode": "Countdown goes from a time down to zero. Stopwatch counts up from zero.",
     "duration": "How long the countdown lasts.",
     "operation": "How the dice of this element are combined into one result (for example, add them up or take the highest). It only affects the dice of this element, not the other elements of the table.",
-    "alerts": "An alert shows up while the counter has exactly that value, for example 0."
+    "alerts": "An alert shows up while the counter has exactly that value, for example 0.",
+    "counterCount": "How many counters this element holds. They are shown in a grid and all share the same name, initial value, limits, step and colors. Each one has its own value and its own reset button, plus a «Reset all» button. For counters with different rules, create separate elements."
   }
 }

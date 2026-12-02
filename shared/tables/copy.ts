@@ -33,7 +33,7 @@ export function cleanElement(element: Element): Element {
       return { ...rest, usedSectorIds: [] }
     }
     case 'counter':
-      return { ...element, value: element.initial }
+      return { ...element, value: element.initial, extra: element.extra?.map(() => element.initial) ?? [] }
     case 'timer':
       return { ...element, status: 'idle', elapsedMs: 0, startedAt: null }
   }

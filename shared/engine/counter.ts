@@ -6,31 +6,46 @@ function cleanFloat(value: number): number {
   return Number(value.toFixed(10))
 }
 
-/** Sets the value, keeping it inside the minimum, the maximum and the counter's own rules. */
-export function setCounterValue(counter: CounterElement, value: number): CounterElement {
+/** Value of the counter at `index` (0 is the first one). Missing values start at the initial value. */
+export function counterValueAt(counter: CounterElement, index = 0): number {
+  if (index === 0) return counter.value
+  return counter.extra?.[index - 1] ?? counter.initial
+}
+
+/** Sets the value of one counter, keeping it inside the minimum, the maximum and the counter's own rules. */
+export function setCounterValue(counter: CounterElement, value: number, index = 0): CounterElement {
   let next = cleanFloat(value)
   if (!counter.allowDecimals) next = Math.round(next)
 
   const floor = Math.max(counter.min ?? -Infinity, counter.allowNegative ? -Infinity : 0)
   const ceiling = counter.max ?? Infinity
-  next = Math.min(Math.max(next, floor), ceiling)
+  next = normalizeZero(Math.min(Math.max(next, floor), ceiling))
 
-  return { ...counter, value: normalizeZero(next) }
+  if (index === 0) return { ...counter, value: next }
+  const extra = Array.from({ length: Math.max(counter.count - 1, index) }, (_, i) => counterValueAt(counter, i + 1))
+  extra[index - 1] = next
+  return { ...counter, extra }
 }
 
 /** Adds (direction 1) or subtracts (direction -1) one step. The multiplier is for long presses. */
-export function stepCounter(counter: CounterElement, direction: 1 | -1, multiplier = 1): CounterElement {
-  return setCounterValue(counter, counter.value + direction * counter.step * multiplier)
+export function stepCounter(counter: CounterElement, direction: 1 | -1, multiplier = 1, index = 0): CounterElement {
+  return setCounterValue(counter, counterValueAt(counter, index) + direction * counter.step * multiplier, index)
 }
 
-/** Goes back to the initial value. */
+/** One counter goes back to the initial value. */
+export function resetCounterAt(counter: CounterElement, index: number): CounterElement {
+  return setCounterValue(counter, counter.initial, index)
+}
+
+/** Every counter of the element goes back to the initial value. */
 export function resetCounter(counter: CounterElement): CounterElement {
-  return setCounterValue(counter, counter.initial)
+  return { ...setCounterValue(counter, counter.initial), extra: Array.from({ length: Math.max(counter.count - 1, 0) }, () => setCounterValue(counter, counter.initial).value) }
 }
 
-/** Alerts whose value is the counter's current value, for example the alert for 0. */
-export function reachedAlerts(counter: CounterElement): CounterElement['alerts'] {
-  return counter.alerts.filter((alert) => alert.value === counter.value)
+/** Alerts whose value is the current value of the counter at `index`, for example the alert for 0. */
+export function reachedAlerts(counter: CounterElement, index = 0): CounterElement['alerts'] {
+  const value = counterValueAt(counter, index)
+  return counter.alerts.filter((alert) => alert.value === value)
 }
 
 /**

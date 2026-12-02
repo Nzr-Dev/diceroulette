@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { cleanElement, copyElement } from '#shared/tables'
 import {
-  pauseTimer, resetCounter, resetExclusion, resetTimer, resetWheel, rollAll, rollDice, setCounterValue,
+  pauseTimer, resetCounter, resetCounterAt, resetExclusion, resetTimer, resetWheel, rollAll, rollDice, setCounterValue,
   spinWheel, startTimer, stepCounter, tickTimer,
 } from '#shared/engine'
 import {
@@ -289,12 +289,17 @@ export const useTableStore = defineStore('table', () => {
 
   // ---------- counters ----------
 
-  function step(id: string, direction: 1 | -1, multiplier = 1): boolean {
-    return change(id, (e) => (e.type === 'counter' ? stepCounter(e, direction, multiplier) : e))
+  function step(id: string, direction: 1 | -1, multiplier = 1, index = 0): boolean {
+    return change(id, (e) => (e.type === 'counter' ? stepCounter(e, direction, multiplier, index) : e))
   }
 
-  function setCounter(id: string, value: number): boolean {
-    return change(id, (e) => (e.type === 'counter' ? setCounterValue(e, value) : e))
+  function setCounter(id: string, value: number, index = 0): boolean {
+    return change(id, (e) => (e.type === 'counter' ? setCounterValue(e, value, index) : e))
+  }
+
+  /** Puts ONE counter of a multi-counter element back to the initial value. */
+  function resetCounterAtIndex(id: string, index: number): boolean {
+    return change(id, (e) => (e.type === 'counter' ? resetCounterAt(e, index) : e))
   }
 
   // ---------- timers ----------
@@ -335,7 +340,7 @@ export const useTableStore = defineStore('table', () => {
     rename, setMode,
     addElement, updateElement, removeElement, undoRemoveElement, moveElement, toggleEnabled, toggleModifier, copyElementsTo,
     roll, rollEverything, resetElement, resetAll,
-    step, setCounter, start, pause, tick,
+    step, setCounter, resetCounterAtIndex, start, pause, tick,
     clearTableHistory,
   }
 })

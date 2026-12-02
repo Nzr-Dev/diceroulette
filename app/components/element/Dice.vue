@@ -6,6 +6,11 @@ const props = defineProps<{ element: DiceElement }>()
 const { t } = useI18n()
 const store = useTableStore()
 const player = usePlayer()
+/** «Reach the difficulty» does not draw the winner ring: the dice that fail are faded instead. */
+const successWinner = computed(() => {
+  const h = props.element.highlights
+  return h.winner.enabled && h.winner.mode === 'success' && h.difficulty !== undefined
+})
 const colors = computed(() => useSettingsStore().settings.highlightColors)
 
 const MAX_FACES_SHOWN = 60
@@ -113,7 +118,8 @@ watch(
           :winner-color="colors.winner"
           :critical="!!roll && !rolling && !!roll.results[i - 1]?.isCritical"
           :fumble="!!roll && !rolling && !!roll.results[i - 1]?.isFumble"
-          :winner="!!roll && !rolling && !!roll.results[i - 1]?.isWinner"
+          :winner="!successWinner && !!roll && !rolling && !!roll.results[i - 1]?.isWinner"
+          :dimmed="successWinner && !!roll && !rolling && !roll.results[i - 1]?.isWinner"
         />
         <span v-if="hiddenCount > 0" class="self-center text-sm text-muted">{{ t('play.more', { n: hiddenCount }) }}</span>
       </div>

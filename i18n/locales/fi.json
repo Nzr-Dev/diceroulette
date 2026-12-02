@@ -33,7 +33,11 @@
     "pause": "Tauko",
     "start": "Käynnistä",
     "reset": "Nollaa",
-    "edit": "Muokkaa"
+    "edit": "Muokkaa",
+    "resetAll": "Nollaa kaikki",
+    "moveUp": "Siirrä ylös",
+    "moveDown": "Siirrä alas",
+    "drag": "Järjestä vetämällä"
   },
   "history": {
     "title": "Historia",
@@ -56,12 +60,12 @@
     "apply": "Käytä",
     "cancel": "Peruuta",
     "timeUp": "Aika loppui!",
-    "rotate": "Käännä ylösalaisin",
+    "rotate": "Käännä 90° (paina uudelleen jatkaaksesi kääntämistä)",
     "more": "+{n} lisää",
     "remaining": "{n} jäljellä",
     "keepAwake": "Pidä näyttö päällä",
     "finalResult": "Lopputulos",
-    "rotateShort": "Käännä 180°"
+    "rotateShort": "Käännä 90°"
   },
   "add": {
     "wheel": "Pyörä",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Tavoiteluku",
     "difficultyRule": "Onnistui, kun tulos on",
     "difficultyAtLeast": "Yhtä suuri tai suurempi",
-    "difficultyAtMost": "Yhtä suuri tai pienempi"
+    "difficultyAtMost": "Yhtä suuri tai pienempi",
+    "counterCount": "Laskurien määrä"
   },
   "ops": {
     "sum": "Summa",
@@ -384,6 +389,7 @@
     "timerMode": "Alaslasku kulkee ajasta nollaan. Sekuntikello laskee ylös nollasta.",
     "duration": "Kuinka kauan alaslasku kestää.",
     "operation": "Miten tämän elementin nopat yhdistetään yhdeksi tulokseksi (esimerkiksi laskemalla yhteen tai ottamalla suurin). Vaikuttaa vain tämän elementin noppiin, ei pöydän muihin elementteihin.",
-    "alerts": "Hälytys näkyy, kun laskurin arvo on täsmälleen se, esimerkiksi 0."
+    "alerts": "Hälytys näkyy, kun laskurin arvo on täsmälleen se, esimerkiksi 0.",
+    "counterCount": "Kuinka monta laskuria tässä elementissä on. Ne näytetään ruudukossa, ja kaikilla on sama nimi, alkuarvo, rajat, askel ja värit. Jokaisella on oma arvonsa ja oma nollauspainikkeensa sekä «Nollaa kaikki» -painike. Jos laskureilla on oltava eri säännöt, luo erilliset elementit."
   }
 }

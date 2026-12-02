@@ -2,7 +2,7 @@ import {
   LIMITS,
   type CounterElement, type Element, type Sector, type TimerElement, type WheelElement,
 } from '../schemas'
-import { resetTimer, setCounterValue } from '../engine'
+import { counterValueAt, resetTimer, setCounterValue } from '../engine'
 import { sanitizeDice } from './dice'
 
 type NewId = () => string
@@ -43,7 +43,12 @@ function sanitizeWheel(wheel: WheelElement): WheelElement {
 /** After changing the limits, the current and the initial value are brought inside them. */
 function sanitizeCounter(counter: CounterElement): CounterElement {
   const initial = setCounterValue({ ...counter, value: counter.initial }, counter.initial).value
-  return setCounterValue({ ...counter, initial }, counter.value)
+  let next = setCounterValue({ ...counter, initial }, counter.value)
+  // The other counters follow the same limits; the list is cut or filled to match `count`.
+  const extra = Array.from({ length: Math.max(counter.count - 1, 0) }, (_, i) => counterValueAt(next, i + 1))
+  next = { ...next, extra }
+  for (let i = 1; i < counter.count; i++) next = setCounterValue(next, counterValueAt(next, i), i)
+  return { ...next, extra: next.extra.slice(0, Math.max(counter.count - 1, 0)) }
 }
 
 /** Changing the mode or the time restarts the timer: an old run makes no sense with a new duration. */

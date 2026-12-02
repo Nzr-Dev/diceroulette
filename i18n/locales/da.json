@@ -33,7 +33,11 @@
     "pause": "Pause",
     "start": "Start",
     "reset": "Nulstil",
-    "edit": "Rediger"
+    "edit": "Rediger",
+    "resetAll": "Nulstil alle",
+    "moveUp": "Flyt op",
+    "moveDown": "Flyt ned",
+    "drag": "Træk for at omarrangere"
   },
   "history": {
     "title": "Historik",
@@ -56,12 +60,12 @@
     "apply": "Anvend",
     "cancel": "Annuller",
     "timeUp": "Tiden er gået!",
-    "rotate": "Vend på hovedet",
+    "rotate": "Drej 90° (tryk igen for at blive ved med at dreje)",
     "more": "+{n} mere",
     "remaining": "{n} tilbage",
     "keepAwake": "Hold skærmen tændt",
     "finalResult": "Slutresultat",
-    "rotateShort": "Drej 180°"
+    "rotateShort": "Drej 90°"
   },
   "add": {
     "wheel": "Lykkehjul",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Målnummer",
     "difficultyRule": "Succes, når resultatet er",
     "difficultyAtLeast": "Lig med eller højere",
-    "difficultyAtMost": "Lig med eller lavere"
+    "difficultyAtMost": "Lig med eller lavere",
+    "counterCount": "Antal tællere"
   },
   "ops": {
     "sum": "Sum",
@@ -384,6 +389,7 @@
     "timerMode": "Nedtælling går fra en tid ned til nul. Stopur tæller op fra nul.",
     "duration": "Hvor længe nedtællingen varer.",
     "operation": "Hvordan terningerne i dette element kombineres til ét resultat (for eksempel lægge dem sammen eller tage den højeste). Det påvirker kun terningerne i dette element, ikke andre elementer på bordet.",
-    "alerts": "En advarsel vises, mens tælleren har præcis denne værdi, for eksempel 0."
+    "alerts": "En advarsel vises, mens tælleren har præcis denne værdi, for eksempel 0.",
+    "counterCount": "Hvor mange tællere dette element rummer. De vises i et gitter og deler alle navn, startværdi, grænser, trin og farver. Hver tæller har sin egen værdi og sin egen nulstil-knap, plus en knap »Nulstil alle«. Skal tællerne have forskellige regler, så opret separate elementer."
   }
 }

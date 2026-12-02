@@ -33,7 +33,11 @@
     "pause": "Pauza",
     "start": "Start",
     "reset": "Resetuj",
-    "edit": "Edytuj"
+    "edit": "Edytuj",
+    "resetAll": "Resetuj wszystkie",
+    "moveUp": "Przesuń w górę",
+    "moveDown": "Przesuń w dół",
+    "drag": "Przeciągnij, aby zmienić kolejność"
   },
   "history": {
     "title": "Historia",
@@ -56,12 +60,12 @@
     "apply": "Zastosuj",
     "cancel": "Anuluj",
     "timeUp": "Koniec czasu!",
-    "rotate": "Obróć do góry nogami",
+    "rotate": "Obróć o 90° (naciśnij ponownie, aby obracać dalej)",
     "more": "+{n} więcej",
     "remaining": "Zostało {n}",
     "keepAwake": "Nie wygaszaj ekranu",
     "finalResult": "Wynik końcowy",
-    "rotateShort": "Obróć o 180°"
+    "rotateShort": "Obróć o 90°"
   },
   "add": {
     "wheel": "Koło",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Liczba docelowa",
     "difficultyRule": "Sukces, gdy wynik jest",
     "difficultyAtLeast": "Równy lub wyższy",
-    "difficultyAtMost": "Równy lub niższy"
+    "difficultyAtMost": "Równy lub niższy",
+    "counterCount": "Liczba liczników"
   },
   "ops": {
     "sum": "Suma",
@@ -384,6 +389,7 @@
     "timerMode": "Odliczanie schodzi od zadanego czasu do zera. Stoper liczy w górę od zera.",
     "duration": "Jak długo trwa odliczanie.",
     "operation": "Jak kości tego elementu łączą się w jeden wynik (na przykład sumowanie albo wybór najwyższej). Dotyczy tylko kości tego elementu, nie innych elementów stołu.",
-    "alerts": "Alert pojawia się, dopóki licznik ma dokładnie tę wartość, na przykład 0."
+    "alerts": "Alert pojawia się, dopóki licznik ma dokładnie tę wartość, na przykład 0.",
+    "counterCount": "Ile liczników zawiera ten element. Są wyświetlane w siatce i wszystkie mają tę samą nazwę, wartość początkową, limity, krok i kolory. Każdy ma własną wartość i własny przycisk resetowania, a także przycisk «Resetuj wszystkie». Dla liczników o różnych regułach utwórz osobne elementy."
   }
 }

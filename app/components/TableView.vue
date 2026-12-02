@@ -29,6 +29,33 @@ const library = useLibraryStore()
 const localePath = useLocalePath()
 const editing = computed(() => store.mode === 'edit')
 
+// Reordering: drag the grip in edit mode (the up/down buttons of each card do the same without dragging).
+const listEl = ref<HTMLElement>()
+let sortable: { destroy: () => void } | undefined
+async function setupSort() {
+  sortable?.destroy()
+  sortable = undefined
+  if (!editing.value || !listEl.value) return
+  const { default: Sortable } = await import('sortablejs')
+  if (!editing.value || !listEl.value) return
+  sortable = Sortable.create(listEl.value, {
+    handle: '.dr-handle',
+    animation: 150,
+    onEnd(evt) {
+      const { oldIndex, newIndex, item, from } = evt
+      if (oldIndex === undefined || newIndex === undefined || oldIndex === newIndex) return
+      // Vue owns the DOM: put the card back where it was and let the state move it.
+      item.remove()
+      from.insertBefore(item, from.children[oldIndex] ?? null)
+      store.moveElement(oldIndex, newIndex)
+    },
+  })
+}
+watch([editing, listEl], () => void setupSort(), { flush: 'post' })
+onMounted(() => void setupSort())
+onBeforeUnmount(() => sortable?.destroy())
+
+
 function addDie(sides: number) {
   store.addElement(createStandardDie(sides))
 }
@@ -101,7 +128,9 @@ async function saveToLibrary() {
         <UButton v-if="!editing" :label="t('toolbar.edit')" icon="i-lucide-pencil" color="neutral" @click="store.setMode('edit')" />
       </div>
 
-      <ElementCard v-for="element in store.table.elements" :key="element.id" :element="element" />
+      <div ref="listEl" class="space-y-4">
+        <ElementCard v-for="element in store.table.elements" :key="element.id" :element="element" />
+      </div>
 
       <HistoryBox />
       <EditorElementEditor />

@@ -177,9 +177,9 @@ describe('counter element', () => {
     expect(elementSchema.safeParse(makeCounter({ value: 5, min: 10, max: 1 })).success).toBe(false)
   })
 
-  it('only accepts rotation 0 or 180', () => {
+  it('only accepts rotations in steps of 90', () => {
     expect(elementSchema.safeParse(makeCounter({ rotation: 180 })).success).toBe(true)
-    expect(elementSchema.safeParse(makeCounter({ rotation: 90 })).success).toBe(false)
+    expect(elementSchema.safeParse(makeCounter({ rotation: 45 })).success).toBe(false)
   })
 
   it('rejects a step that is zero or negative', () => {

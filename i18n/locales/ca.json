@@ -33,7 +33,11 @@
     "pause": "Pausar",
     "start": "Iniciar",
     "reset": "Reiniciar",
-    "edit": "Editar"
+    "edit": "Editar",
+    "resetAll": "Reiniciar tots",
+    "moveUp": "Mou amunt",
+    "moveDown": "Mou avall",
+    "drag": "Arrossega per reordenar"
   },
   "history": {
     "title": "Historial",
@@ -56,12 +60,12 @@
     "apply": "Aplicar",
     "cancel": "Cancel·lar",
     "timeUp": "S'ha acabat el temps!",
-    "rotate": "Girar cap per avall",
+    "rotate": "Girar 90° (prem un altre cop per seguir girant)",
     "more": "+{n} més",
     "remaining": "En queden {n}",
     "keepAwake": "Mantenir la pantalla encesa",
     "finalResult": "Resultat final",
-    "rotateShort": "Girar 180°"
+    "rotateShort": "Girar 90°"
   },
   "add": {
     "wheel": "Ruleta",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Número objectiu",
     "difficultyRule": "Èxit quan el resultat és",
     "difficultyAtLeast": "Igual o superior",
-    "difficultyAtMost": "Igual o inferior"
+    "difficultyAtMost": "Igual o inferior",
+    "counterCount": "Nombre de comptadors"
   },
   "ops": {
     "sum": "Suma",
@@ -384,6 +389,7 @@
     "timerMode": "El compte enrere va d'un temps fins a zero. El cronòmetre compta cap amunt des de zero.",
     "duration": "Quant dura el compte enrere.",
     "operation": "Com es combinen els daus d'aquest element en un sol resultat (per exemple, sumar-los o quedar-se amb el més alt). Només afecta els daus d'aquest element, no els altres elements de la taula.",
-    "alerts": "Un avís apareix mentre el comptador té exactament aquest valor, per exemple 0."
+    "alerts": "Un avís apareix mentre el comptador té exactament aquest valor, per exemple 0.",
+    "counterCount": "Quants comptadors té aquest element. Es mostren en quadrícula i tots comparteixen nom, valor inicial, límits, pas i colors. Cadascun té el seu propi valor i el seu propi botó de reiniciar, més un botó «Reiniciar tots». Si necessites comptadors amb regles diferents, crea elements separats."
   }
 }

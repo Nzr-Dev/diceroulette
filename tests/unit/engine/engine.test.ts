@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   applyOperation, computeHighlights, counterColor, createFudgeDie, createStandardDie, cryptoRng, exclusionStatus,
   pauseTimer, reachedAlerts, resetCounter, resetExclusion, resetTimer, resetWheel, rollAll, rollDice,
-  roundResult, setCounterValue, spinWheel, startTimer, stepCounter, tickTimer, timerDisplayMs, wheelStatus,
+  counterValueAt, resetCounterAt, roundResult, setCounterValue, spinWheel, startTimer, stepCounter, tickTimer, timerDisplayMs, wheelStatus,
 } from '../../../shared/engine'
 import { counterElementSchema, diceElementSchema, elementSchema, timerElementSchema, wheelElementSchema } from '../../../shared/schemas'
 import { makeCounter, makeDice, makeGroup, makeTimer, makeWheel } from '../schemas/helpers'
@@ -293,6 +293,19 @@ describe('wheel', () => {
 
 describe('counter', () => {
   const counter = (o: Record<string, unknown> = {}) => counterElementSchema.parse(makeCounter(o))
+  it('several counters share the rules but keep their own values', () => {
+    const c = counter({ count: 3, initial: 5, value: 5, max: 7 })
+    expect(counterValueAt(c, 2)).toBe(5)
+    const a = stepCounter(c, 1, 1, 1)
+    expect(counterValueAt(a, 1)).toBe(6)
+    expect(a.value).toBe(5)
+    expect(counterValueAt(stepCounter(stepCounter(a, 1, 5, 1), 1, 1, 2), 1)).toBe(7)
+    expect(counterValueAt(setCounterValue(c, 99, 2), 2)).toBe(7)
+    expect(counterValueAt(resetCounterAt(a, 1), 1)).toBe(5)
+    const all = resetCounter(setCounterValue(a, 1, 2))
+    expect([0, 1, 2].map((i) => counterValueAt(all, i))).toEqual([5, 5, 5])
+    expect(reachedAlerts(counter({ count: 2, extra: [0], alerts: [{ id: crypto.randomUUID(), value: 0, message: '' }] }), 1)).toHaveLength(1)
+  })
   it('steps up and down with multiplier', () => {
     const c = counter({ value: 10, step: 1 })
     expect(stepCounter(c, 1).value).toBe(11)

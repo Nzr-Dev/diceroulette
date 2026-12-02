@@ -21,6 +21,8 @@ export const LIMITS = {
   maxSectorsPerWheel: 500,
   /** Maximum number of fixed modifiers in one dice element. */
   maxModifiersPerElement: 50,
+  /** Maximum number of counters inside one counter element (they share all the rules). */
+  maxCountersPerElement: 12,
   /** Maximum number of alerts in one counter. */
   maxAlertsPerCounter: 50,
 

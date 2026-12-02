@@ -16,6 +16,8 @@ const props = withDefaults(
     critical?: boolean
     fumble?: boolean
     winner?: boolean
+    /** Does not reach the difficulty: shown faded so the dice that do stand out. */
+    dimmed?: boolean
     textColor?: string
     /** Glow colors (device settings). The winner ring follows the text color when `winnerColor` is not set. */
     criticalColor?: string
@@ -59,7 +61,7 @@ const shown = computed(() => (props.label.length > 8 ? `${props.label.slice(0, 7
 </script>
 
 <template>
-  <span class="relative inline-block size-14 shrink-0" :class="{ 'opacity-40': placeholder }">
+  <span class="relative inline-block size-14 shrink-0" :class="{ 'opacity-40': placeholder || dimmed }">
     <svg viewBox="0 0 100 100" class="size-full" :style="{ filter: glow }" aria-hidden="true">
       <rect v-if="shape === 'square'" x="6" y="6" width="88" height="88" rx="12" :fill="fill" :stroke="stroke" :stroke-width="borderWidth" :stroke-dasharray="placeholder ? '6 6' : undefined" />
       <circle v-else-if="shape === 'circle'" cx="50" cy="50" r="45" :fill="fill" :stroke="stroke" :stroke-width="borderWidth" :stroke-dasharray="placeholder ? '6 6' : undefined" />

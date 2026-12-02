@@ -33,7 +33,11 @@
     "pause": "Pause",
     "start": "Start",
     "reset": "Zurücksetzen",
-    "edit": "Bearbeiten"
+    "edit": "Bearbeiten",
+    "resetAll": "Alle zurücksetzen",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "drag": "Zum Umordnen ziehen"
   },
   "history": {
     "title": "Verlauf",
@@ -56,12 +60,12 @@
     "apply": "Anwenden",
     "cancel": "Abbrechen",
     "timeUp": "Zeit abgelaufen!",
-    "rotate": "Auf den Kopf drehen",
+    "rotate": "Um 90° drehen (nochmals drücken, um weiterzudrehen)",
     "more": "+{n} weitere",
     "remaining": "{n} übrig",
     "keepAwake": "Bildschirm anlassen",
     "finalResult": "Endergebnis",
-    "rotateShort": "Um 180° drehen"
+    "rotateShort": "Um 90° drehen"
   },
   "add": {
     "wheel": "Glücksrad",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Zielwert",
     "difficultyRule": "Erfolg, wenn das Ergebnis",
     "difficultyAtLeast": "Gleich oder höher",
-    "difficultyAtMost": "Gleich oder niedriger"
+    "difficultyAtMost": "Gleich oder niedriger",
+    "counterCount": "Anzahl der Zähler"
   },
   "ops": {
     "sum": "Summe",
@@ -384,6 +389,7 @@
     "timerMode": "Der Countdown läuft von einer Zeit bis null herunter. Die Stoppuhr zählt ab null aufwärts.",
     "duration": "Wie lange der Countdown dauert.",
     "operation": "Wie die Würfel dieses Elements zu einem Ergebnis verbunden werden (zum Beispiel addieren oder den höchsten nehmen). Das gilt nur für die Würfel dieses Elements, nicht für andere Elemente des Tisches.",
-    "alerts": "Eine Warnung erscheint, solange der Zähler genau diesen Wert hat, zum Beispiel 0."
+    "alerts": "Eine Warnung erscheint, solange der Zähler genau diesen Wert hat, zum Beispiel 0.",
+    "counterCount": "Wie viele Zähler dieses Element enthält. Sie werden in einem Raster angezeigt und teilen sich alle Name, Startwert, Grenzen, Schrittweite und Farben. Jeder hat seinen eigenen Wert und eine eigene Zurücksetzen-Schaltfläche, dazu eine Schaltfläche «Alle zurücksetzen». Für Zähler mit unterschiedlichen Regeln erstellst du separate Elemente."
   }
 }

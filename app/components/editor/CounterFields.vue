@@ -28,6 +28,12 @@ function addAlert() {
 
 <template>
   <div class="space-y-6">
+    <section>
+      <EditorField :label="t('editor.counterCount')" help-id="counterCount">
+        <UInputNumber v-model="draft.count" class="w-full" :min="1" :max="LIMITS.maxCountersPerElement" :step="1" />
+      </EditorField>
+    </section>
+
     <section class="grid grid-cols-2 gap-3">
       <EditorField :label="t('editor.initial')" :help-id="'initial'">
         <UInputNumber v-model="draft.initial" :step="draft.step" />

@@ -33,7 +33,11 @@
     "pause": "Pausar",
     "start": "Iniciar",
     "reset": "Reiniciar",
-    "edit": "Editar"
+    "edit": "Editar",
+    "resetAll": "Reiniciar todos",
+    "moveUp": "Mover para cima",
+    "moveDown": "Mover para baixo",
+    "drag": "Arraste para reordenar"
   },
   "history": {
     "title": "Histórico",
@@ -56,12 +60,12 @@
     "apply": "Aplicar",
     "cancel": "Cancelar",
     "timeUp": "O tempo acabou!",
-    "rotate": "Virar ao contrário",
+    "rotate": "Rodar 90° (prime outra vez para continuar a rodar)",
     "more": "+{n} mais",
     "remaining": "Restam {n}",
     "keepAwake": "Manter o ecrã ligado",
     "finalResult": "Resultado final",
-    "rotateShort": "Rodar 180°"
+    "rotateShort": "Rodar 90°"
   },
   "add": {
     "wheel": "Roleta",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Número-alvo",
     "difficultyRule": "Sucesso quando o resultado é",
     "difficultyAtLeast": "Igual ou superior",
-    "difficultyAtMost": "Igual ou inferior"
+    "difficultyAtMost": "Igual ou inferior",
+    "counterCount": "Número de contadores"
   },
   "ops": {
     "sum": "Soma",
@@ -384,6 +389,7 @@
     "timerMode": "A contagem decrescente vai de um tempo até zero. O cronómetro conta a partir de zero.",
     "duration": "Quanto tempo dura a contagem decrescente.",
     "operation": "Como os dados deste elemento se combinam num só resultado (por exemplo, somá-los ou ficar com o mais alto). Só afeta os dados deste elemento, não os outros elementos da mesa.",
-    "alerts": "Um alerta aparece enquanto o contador tiver exatamente esse valor, por exemplo 0."
+    "alerts": "Um alerta aparece enquanto o contador tiver exatamente esse valor, por exemplo 0.",
+    "counterCount": "Quantos contadores tem este elemento. São apresentados numa grelha e todos partilham o mesmo nome, valor inicial, limites, passo e cores. Cada um tem o seu próprio valor e o seu próprio botão de reiniciar, mais um botão «Reiniciar todos». Para contadores com regras diferentes, cria elementos separados."
   }
 }

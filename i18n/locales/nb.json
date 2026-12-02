@@ -33,7 +33,11 @@
     "pause": "Pause",
     "start": "Start",
     "reset": "Nullstill",
-    "edit": "Rediger"
+    "edit": "Rediger",
+    "resetAll": "Nullstill alle",
+    "moveUp": "Flytt opp",
+    "moveDown": "Flytt ned",
+    "drag": "Dra for å endre rekkefølge"
   },
   "history": {
     "title": "Historikk",
@@ -56,12 +60,12 @@
     "apply": "Bruk",
     "cancel": "Avbryt",
     "timeUp": "Tiden er ute!",
-    "rotate": "Snu opp ned",
+    "rotate": "Snu 90° (trykk igjen for å fortsette å snu)",
     "more": "+{n} til",
     "remaining": "{n} igjen",
     "keepAwake": "Hold skjermen på",
     "finalResult": "Sluttresultat",
-    "rotateShort": "Snu 180°"
+    "rotateShort": "Snu 90°"
   },
   "add": {
     "wheel": "Hjul",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Målnummer",
     "difficultyRule": "Suksess når resultatet er",
     "difficultyAtLeast": "Lik eller høyere",
-    "difficultyAtMost": "Lik eller lavere"
+    "difficultyAtMost": "Lik eller lavere",
+    "counterCount": "Antall tellere"
   },
   "ops": {
     "sum": "Summer",
@@ -384,6 +389,7 @@
     "timerMode": "Nedtelling går fra en tid ned til null. Stoppeklokke teller opp fra null.",
     "duration": "Hvor lenge nedtellingen varer.",
     "operation": "Hvordan terningene i dette elementet kombineres til ett resultat (for eksempel summere dem eller ta den høyeste). Det påvirker bare terningene i dette elementet, ikke andre elementer på bordet.",
-    "alerts": "Et varsel vises mens telleren har akkurat den verdien, for eksempel 0."
+    "alerts": "Et varsel vises mens telleren har akkurat den verdien, for eksempel 0.",
+    "counterCount": "Hvor mange tellere dette elementet har. De vises i et rutenett og deler alle samme navn, startverdi, grenser, steg og farger. Hver teller har sin egen verdi og sin egen nullstillknapp, pluss en «Nullstill alle»-knapp. For tellere med ulike regler oppretter du separate elementer."
   }
 }

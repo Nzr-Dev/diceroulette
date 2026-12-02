@@ -33,7 +33,11 @@
     "pause": "Pausa",
     "start": "Starta",
     "reset": "Återställ",
-    "edit": "Redigera"
+    "edit": "Redigera",
+    "resetAll": "Återställ alla",
+    "moveUp": "Flytta upp",
+    "moveDown": "Flytta ner",
+    "drag": "Dra för att ändra ordning"
   },
   "history": {
     "title": "Historik",
@@ -56,12 +60,12 @@
     "apply": "Använd",
     "cancel": "Avbryt",
     "timeUp": "Tiden är ute!",
-    "rotate": "Vänd upp och ner",
+    "rotate": "Vrid 90° (tryck igen för att fortsätta vrida)",
     "more": "+{n} till",
     "remaining": "{n} kvar",
     "keepAwake": "Håll skärmen på",
     "finalResult": "Slutresultat",
-    "rotateShort": "Vänd 180°"
+    "rotateShort": "Vrid 90°"
   },
   "add": {
     "wheel": "Hjul",
@@ -170,7 +174,8 @@
     "difficultyTarget": "Målvärde",
     "difficultyRule": "Lyckat när resultatet är",
     "difficultyAtLeast": "Lika med eller högre",
-    "difficultyAtMost": "Lika med eller lägre"
+    "difficultyAtMost": "Lika med eller lägre",
+    "counterCount": "Antal räknare"
   },
   "ops": {
     "sum": "Summa",
@@ -384,6 +389,7 @@
     "timerMode": "Nedräkning går från en tid ner till noll. Stoppur räknar uppåt från noll.",
     "duration": "Hur länge nedräkningen varar.",
     "operation": "Hur tärningarna i det här elementet kombineras till ett resultat (till exempel summera dem eller ta den högsta). Det påverkar bara tärningarna i det här elementet, inte andra element på bordet.",
-    "alerts": "En avisering visas medan räknaren har exakt det värdet, till exempel 0."
+    "alerts": "En avisering visas medan räknaren har exakt det värdet, till exempel 0.",
+    "counterCount": "Hur många räknare det här elementet innehåller. De visas i ett rutnät och alla delar samma namn, startvärde, gränser, steg och färger. Var och en har sitt eget värde och sin egen återställningsknapp, plus en knapp ”Återställ alla”. För räknare med olika regler, skapa separata element."
   }
 }
