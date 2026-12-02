@@ -60,7 +60,8 @@
     "more": "+{n} til",
     "remaining": "{n} igjen",
     "keepAwake": "Hold skjermen på",
-    "finalResult": "Sluttresultat"
+    "finalResult": "Sluttresultat",
+    "rotateShort": "Snu 180°"
   },
   "add": {
     "wheel": "Hjul",
@@ -90,7 +91,7 @@
     "removeFace": "Fjern side",
     "addFace": "Legg til side",
     "showMore": "Vis {n} til",
-    "operation": "Regneoperasjon",
+    "operation": "Regneoperasjon for resultatene",
     "format": "Resultatformat",
     "integer": "Heltall",
     "decimal": "Desimaltall",
@@ -121,7 +122,7 @@
     "sectorLabel": "Valg",
     "weight": "Vekt",
     "removeSector": "Fjern sektor",
-    "bulkAdd": "Legg til flere (én per linje)",
+    "bulkAdd": "Legg til flere sektorer (én per linje)",
     "bulkPlaceholder": "Valg A\nValg B\nValg C",
     "bulkButton": "Legg til",
     "noRepeat": "Ikke gjenta sektorer",
@@ -144,7 +145,9 @@
     "stopwatch": "Stoppeklokke",
     "minutes": "Minutter",
     "seconds": "Sekunder",
-    "timerResetNote": "Hvis du endrer typen eller tiden, starter tidtakeren på nytt."
+    "timerResetNote": "Hvis du endrer typen eller tiden, starter tidtakeren på nytt.",
+    "operationHelp": "Hvordan terningene i dette elementet kombineres til ett resultat (for eksempel summere dem eller ta den høyeste). Det påvirker bare terningene i dette elementet, ikke andre elementer på bordet.",
+    "weightHelp": "En sektor med vekt 2 kommer opp dobbelt så ofte som en med vekt 1. Det går opp med 1, men du kan selv skrive desimaler (for eksempel 0,5)."
   },
   "ops": {
     "sum": "Summer",

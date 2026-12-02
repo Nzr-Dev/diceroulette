@@ -60,7 +60,8 @@
     "more": "+{n} till",
     "remaining": "{n} kvar",
     "keepAwake": "Håll skärmen på",
-    "finalResult": "Slutresultat"
+    "finalResult": "Slutresultat",
+    "rotateShort": "Vänd 180°"
   },
   "add": {
     "wheel": "Hjul",
@@ -90,7 +91,7 @@
     "removeFace": "Ta bort sida",
     "addFace": "Lägg till sida",
     "showMore": "Visa {n} till",
-    "operation": "Räknesätt",
+    "operation": "Räknesätt för resultaten",
     "format": "Resultatformat",
     "integer": "Heltal",
     "decimal": "Decimaltal",
@@ -121,7 +122,7 @@
     "sectorLabel": "Alternativ",
     "weight": "Vikt",
     "removeSector": "Ta bort sektor",
-    "bulkAdd": "Lägg till flera (ett per rad)",
+    "bulkAdd": "Lägg till flera sektorer (en per rad)",
     "bulkPlaceholder": "Alternativ A\nAlternativ B\nAlternativ C",
     "bulkButton": "Lägg till",
     "noRepeat": "Upprepa inte sektorer",
@@ -144,7 +145,9 @@
     "stopwatch": "Stoppur",
     "minutes": "Minuter",
     "seconds": "Sekunder",
-    "timerResetNote": "Om du ändrar typ eller tid startar timern om."
+    "timerResetNote": "Om du ändrar typ eller tid startar timern om.",
+    "operationHelp": "Hur tärningarna i det här elementet kombineras till ett resultat (till exempel summera dem eller ta den högsta). Det påverkar bara tärningarna i det här elementet, inte andra element på bordet.",
+    "weightHelp": "En sektor med vikt 2 kommer upp dubbelt så ofta som en med vikt 1. Det ökar med 1, men du kan skriva decimaler själv (till exempel 0,5)."
   },
   "ops": {
     "sum": "Summa",

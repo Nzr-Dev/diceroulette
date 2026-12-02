@@ -60,7 +60,8 @@
     "more": "+{n} więcej",
     "remaining": "Zostało {n}",
     "keepAwake": "Nie wygaszaj ekranu",
-    "finalResult": "Wynik końcowy"
+    "finalResult": "Wynik końcowy",
+    "rotateShort": "Obróć o 180°"
   },
   "add": {
     "wheel": "Koło",
@@ -90,7 +91,7 @@
     "removeFace": "Usuń ściankę",
     "addFace": "Dodaj ściankę",
     "showMore": "Pokaż jeszcze {n}",
-    "operation": "Działanie",
+    "operation": "Działanie na wynikach",
     "format": "Format wyniku",
     "integer": "Liczba całkowita",
     "decimal": "Dziesiętny",
@@ -121,7 +122,7 @@
     "sectorLabel": "Opcja",
     "weight": "Waga",
     "removeSector": "Usuń sektor",
-    "bulkAdd": "Dodaj kilka (po jednym w wierszu)",
+    "bulkAdd": "Dodaj kilka sektorów (po jednym w wierszu)",
     "bulkPlaceholder": "Opcja A\nOpcja B\nOpcja C",
     "bulkButton": "Dodaj",
     "noRepeat": "Nie powtarzaj sektorów",
@@ -144,7 +145,9 @@
     "stopwatch": "Stoper",
     "minutes": "Minuty",
     "seconds": "Sekundy",
-    "timerResetNote": "Zmiana typu lub czasu uruchamia timer od nowa."
+    "timerResetNote": "Zmiana typu lub czasu uruchamia timer od nowa.",
+    "operationHelp": "Jak kości tego elementu łączą się w jeden wynik (na przykład sumowanie albo wybór najwyższej). Dotyczy tylko kości tego elementu, nie innych elementów stołu.",
+    "weightHelp": "Sektor z wagą 2 wypada dwa razy częściej niż sektor z wagą 1. Zmienia się co 1, ale możesz sam wpisać ułamki (na przykład 0,5)."
   },
   "ops": {
     "sum": "Suma",

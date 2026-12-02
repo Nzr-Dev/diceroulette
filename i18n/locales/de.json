@@ -60,7 +60,8 @@
     "more": "+{n} weitere",
     "remaining": "{n} übrig",
     "keepAwake": "Bildschirm anlassen",
-    "finalResult": "Endergebnis"
+    "finalResult": "Endergebnis",
+    "rotateShort": "Um 180° drehen"
   },
   "add": {
     "wheel": "Glücksrad",
@@ -90,7 +91,7 @@
     "removeFace": "Seite entfernen",
     "addFace": "Seite hinzufügen",
     "showMore": "{n} weitere anzeigen",
-    "operation": "Rechenart",
+    "operation": "Rechenart für die Ergebnisse",
     "format": "Ergebnisformat",
     "integer": "Ganzzahl",
     "decimal": "Dezimal",
@@ -121,7 +122,7 @@
     "sectorLabel": "Option",
     "weight": "Gewicht",
     "removeSector": "Sektor entfernen",
-    "bulkAdd": "Mehrere hinzufügen (eine pro Zeile)",
+    "bulkAdd": "Mehrere Sektoren hinzufügen (einen pro Zeile)",
     "bulkPlaceholder": "Option A\nOption B\nOption C",
     "bulkButton": "Hinzufügen",
     "noRepeat": "Sektoren nicht wiederholen",
@@ -144,7 +145,9 @@
     "stopwatch": "Stoppuhr",
     "minutes": "Minuten",
     "seconds": "Sekunden",
-    "timerResetNote": "Wenn du Typ oder Zeit änderst, startet der Timer neu."
+    "timerResetNote": "Wenn du Typ oder Zeit änderst, startet der Timer neu.",
+    "operationHelp": "Wie die Würfel dieses Elements zu einem Ergebnis verbunden werden (zum Beispiel addieren oder den höchsten nehmen). Das gilt nur für die Würfel dieses Elements, nicht für andere Elemente des Tisches.",
+    "weightHelp": "Ein Sektor mit Gewicht 2 kommt doppelt so oft wie einer mit Gewicht 1. Es geht in Schritten von 1, aber du kannst selbst Dezimalzahlen eingeben (zum Beispiel 0,5)."
   },
   "ops": {
     "sum": "Summe",

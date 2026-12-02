@@ -60,10 +60,19 @@ const optional = (v: number | null | undefined) => v ?? undefined
       <UButton color="neutral" variant="outline" icon="i-lucide-plus" :label="t('editor.addGroup')" :disabled="draft.groups.length >= LIMITS.maxGroupsPerElement" @click="addGroupHere" />
     </section>
 
-    <!-- Operation, format, modifiers -->
+    <!-- Modifiers, operation, format -->
     <section class="space-y-3">
-      <h3 class="font-semibold">{{ t('editor.operation') }}</h3>
-      <USelect v-model="draft.operation" :items="operationItems" value-key="value" class="w-full" />
+      <h3 class="font-semibold">{{ t('editor.modifiers') }}</h3>
+      <div v-for="(m, i) in draft.modifiers" :key="m.id" class="flex items-center gap-2">
+        <UInput v-model="m.label" :placeholder="t('editor.modifierLabel')" :aria-label="t('editor.modifierLabel')" maxlength="100" class="flex-1 min-w-0" />
+        <UInputNumber v-model="m.value" class="w-28" :aria-label="t('editor.faceValue')" />
+        <UButton icon="i-lucide-x" color="neutral" variant="ghost" :aria-label="t('editor.removeModifier')" @click="draft.modifiers.splice(i, 1)" />
+      </div>
+      <UButton color="neutral" variant="outline" icon="i-lucide-plus" :label="t('editor.addModifier')" :disabled="draft.modifiers.length >= LIMITS.maxModifiersPerElement" @click="addModifier" />
+
+      <h3 class="font-semibold pt-2">{{ t('editor.operation') }}</h3>
+      <p class="text-sm text-muted">{{ t('editor.operationHelp') }}</p>
+      <USelect v-model="draft.operation" :items="operationItems" value-key="value" class="w-full" :aria-label="t('editor.operation')" />
 
       <div class="grid grid-cols-2 gap-3">
         <UFormField :label="t('editor.format')">
@@ -77,13 +86,6 @@ const optional = (v: number | null | undefined) => v ?? undefined
         </UFormField>
       </div>
 
-      <h3 class="font-semibold pt-2">{{ t('editor.modifiers') }}</h3>
-      <div v-for="(m, i) in draft.modifiers" :key="m.id" class="flex items-center gap-2">
-        <UInput v-model="m.label" :placeholder="t('editor.modifierLabel')" :aria-label="t('editor.modifierLabel')" maxlength="100" class="flex-1 min-w-0" />
-        <UInputNumber v-model="m.value" class="w-28" :aria-label="t('editor.faceValue')" />
-        <UButton icon="i-lucide-x" color="neutral" variant="ghost" :aria-label="t('editor.removeModifier')" @click="draft.modifiers.splice(i, 1)" />
-      </div>
-      <UButton color="neutral" variant="outline" icon="i-lucide-plus" :label="t('editor.addModifier')" :disabled="draft.modifiers.length >= LIMITS.maxModifiersPerElement" @click="addModifier" />
     </section>
 
     <!-- Highlights -->

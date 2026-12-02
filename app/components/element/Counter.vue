@@ -82,7 +82,7 @@ function rotate() {
         :label="alert.message || String(alert.value)"
       />
       <UButton class="ms-auto" size="xs" color="neutral" variant="ghost" icon="i-lucide-rotate-ccw" :label="t('element.reset')" @click="store.resetElement(element.id)" />
-      <UButton size="xs" color="neutral" variant="ghost" icon="i-lucide-refresh-cw" :aria-label="t('play.rotate')" @click="rotate" />
+      <UButton size="xs" color="neutral" variant="ghost" icon="i-lucide-refresh-cw" :label="t('play.rotateShort')" :title="t('play.rotate')" @click="rotate" />
     </div>
 
     <UModal v-model:open="editing" :title="t('play.setValue')">

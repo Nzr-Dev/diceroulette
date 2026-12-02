@@ -30,14 +30,26 @@ function modifierText(value: number, label: string): string {
   return label ? `${number} ${label}` : number
 }
 
-async function doRoll() {
-  if (rolling.value) return
-  const result = await store.roll(props.element.id, { player: player.value })
-  if (!result.ok) return
+function playAnimation() {
   if (prefersReducedMotion()) return
+  clearTimeout(timer)
   rolling.value = true
   timer = setTimeout(() => (rolling.value = false), ROLL_MS + Math.min(shownCount.value, MAX_STAGGERED) * STAGGER_MS)
 }
+
+async function doRoll() {
+  if (rolling.value) return
+  const result = await store.roll(props.element.id, { player: player.value })
+  if (result.ok) playAnimation()
+}
+
+// «Roll all»: every die moves together with the rest of the table.
+watch(
+  () => store.rollAllAnimation.n,
+  () => {
+    if (store.rollAllAnimation.ids.includes(props.element.id)) playAnimation()
+  },
+)
 </script>
 
 <template>
@@ -82,7 +94,7 @@ async function doRoll() {
     <!-- The dice area and the result always take the same room (with empty dice and a dash before the first
          roll), so the card does not grow or shrink between rolls. -->
     <div class="space-y-2" :role="roll ? 'status' : undefined" aria-live="polite">
-      <div class="flex flex-wrap gap-2 overflow-x-clip p-1.5 -m-1.5">
+      <div class="flex flex-wrap gap-2 overflow-x-clip p-2 pb-3">
         <ElementDieFace
           v-for="i in shownCount"
           :key="i"
@@ -120,8 +132,9 @@ async function doRoll() {
           </template>
         </div>
         <!-- Always one line, empty when there is nothing to say, so the height never changes. -->
-        <p class="text-sm text-muted min-h-5 truncate">
-          <template v-if="roll && !rolling && hasModifiers && roll.raw !== null && roll.raw !== roll.total">
+        <!-- Only reserved when the die has modifiers (then this line can show up), so the card stays compact otherwise. -->
+        <p v-if="hasModifiers" class="text-sm text-muted min-h-5 truncate">
+          <template v-if="roll && !rolling && roll.raw !== null && roll.raw !== roll.total">
             {{ t('play.rawResult') }}: {{ roll.raw }}
           </template>
         </p>

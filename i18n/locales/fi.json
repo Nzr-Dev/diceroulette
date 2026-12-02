@@ -60,7 +60,8 @@
     "more": "+{n} lisää",
     "remaining": "{n} jäljellä",
     "keepAwake": "Pidä näyttö päällä",
-    "finalResult": "Lopputulos"
+    "finalResult": "Lopputulos",
+    "rotateShort": "Käännä 180°"
   },
   "add": {
     "wheel": "Pyörä",
@@ -90,7 +91,7 @@
     "removeFace": "Poista sivu",
     "addFace": "Lisää sivu",
     "showMore": "Näytä {n} lisää",
-    "operation": "Laskutoimitus",
+    "operation": "Tulosten laskutoimitus",
     "format": "Tuloksen muoto",
     "integer": "Kokonaisluku",
     "decimal": "Desimaaliluku",
@@ -121,7 +122,7 @@
     "sectorLabel": "Vaihtoehto",
     "weight": "Paino",
     "removeSector": "Poista lohko",
-    "bulkAdd": "Lisää useita (yksi per rivi)",
+    "bulkAdd": "Lisää useita lohkoja (yksi per rivi)",
     "bulkPlaceholder": "Vaihtoehto A\nVaihtoehto B\nVaihtoehto C",
     "bulkButton": "Lisää",
     "noRepeat": "Älä toista lohkoja",
@@ -144,7 +145,9 @@
     "stopwatch": "Sekuntikello",
     "minutes": "Minuutit",
     "seconds": "Sekunnit",
-    "timerResetNote": "Tyypin tai ajan muuttaminen käynnistää ajastimen alusta."
+    "timerResetNote": "Tyypin tai ajan muuttaminen käynnistää ajastimen alusta.",
+    "operationHelp": "Miten tämän elementin nopat yhdistetään yhdeksi tulokseksi (esimerkiksi laskemalla yhteen tai ottamalla suurin). Vaikuttaa vain tämän elementin noppiin, ei pöydän muihin elementteihin.",
+    "weightHelp": "Lohko, jonka paino on 2, tulee kaksi kertaa useammin kuin lohko, jonka paino on 1. Arvo muuttuu yhden kerrallaan, mutta voit kirjoittaa desimaalit itse (esimerkiksi 0,5)."
   },
   "ops": {
     "sum": "Summa",

@@ -34,6 +34,7 @@ function remove(i: number) {
 
     <section class="space-y-3">
       <h3 class="font-semibold">{{ t('editor.sectors') }} ({{ draft.sectors.length }})</h3>
+      <p class="text-sm text-muted">{{ t('editor.weightHelp') }}</p>
       <div v-for="(sector, i) in draft.sectors.slice(0, shown)" :key="sector.id" class="flex items-center gap-2">
         <input
           type="color"
@@ -45,7 +46,7 @@ function remove(i: number) {
         <UInput v-model="sector.label" :placeholder="t('editor.sectorLabel')" :aria-label="t('editor.sectorLabel')" maxlength="100" class="flex-1 min-w-0">
           <template #trailing><EmojiButton @select="(e: string) => (sector.label = (sector.label + e).slice(0, 100))" /></template>
         </UInput>
-        <UInputNumber v-model="sector.weight" :min="0.1" :max="1000" :step="1" class="w-28" :aria-label="t('editor.weight')" />
+        <UInputNumber v-model="sector.weight" :min="0.1" :max="1000" :step="1" :step-snapping="false" class="w-28" :aria-label="t('editor.weight')" />
         <UButton icon="i-lucide-x" color="neutral" variant="ghost" :disabled="draft.sectors.length <= 1" :aria-label="t('editor.removeSector')" @click="remove(i)" />
       </div>
       <div class="flex items-center gap-2">

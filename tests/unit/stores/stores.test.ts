@@ -212,6 +212,17 @@ describe('table store: play', () => {
     expect(row?.kind === 'rollAll' && row.player).toBe('Ana')
     expect(row?.kind === 'rollAll' && row.items.length).toBe(2)
   })
+  it('roll all raises the animation signal for every element that rolled', async () => {
+    const { store } = await openNew()
+    const a = createStandardDie(6)
+    const b = { ...createStandardDie(6), enabled: false }
+    store.addElement(a)
+    store.addElement(b)
+    const before = store.rollAllAnimation.n
+    await store.rollEverything()
+    expect(store.rollAllAnimation.n).toBe(before + 1)
+    expect(store.rollAllAnimation.ids).toEqual([a.id])
+  })
   it('a modifier turned off is not added, and toggling is remembered', async () => {
     const { store } = await openNew()
     const die = { ...createStandardDie(1), modifiers: [{ id: crypto.randomUUID(), label: 'Bless', value: 5, enabled: true }] }

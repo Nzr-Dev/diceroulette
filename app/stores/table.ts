@@ -29,6 +29,8 @@ export const useTableStore = defineStore('table', () => {
   const dirty = ref(false)
   /** Elements removed in this session, newest last, for «Undo». */
   const removed = ref<{ element: Element; index: number }[]>([])
+  /** Raised by «roll all»: every element in `ids` plays its roll animation at the same time. */
+  const rollAllAnimation = ref<{ n: number; ids: string[] }>({ n: 0, ids: [] })
 
   let timeout: ReturnType<typeof setTimeout> | undefined
   let queue: Promise<void> = Promise.resolve()
@@ -249,6 +251,7 @@ export const useTableStore = defineStore('table', () => {
     const result = rollAll(plain(table.value.elements))
     table.value.elements = result.elements
     scheduleSave()
+    rollAllAnimation.value = { n: rollAllAnimation.value.n + 1, ids: result.rolled.map((r) => r.elementId) }
     const player = options.player?.trim() || undefined
     // ONE history line for the whole «roll all», with the player's name and every result inside.
     const items: RolledItem[] = []
@@ -327,7 +330,7 @@ export const useTableStore = defineStore('table', () => {
   }
 
   return {
-    table, mode, history, saveError, dirty, removed,
+    table, mode, history, saveError, dirty, removed, rollAllAnimation,
     load, loadQuick, close, flush,
     rename, setMode,
     addElement, updateElement, removeElement, undoRemoveElement, moveElement, toggleEnabled, toggleModifier, copyElementsTo,

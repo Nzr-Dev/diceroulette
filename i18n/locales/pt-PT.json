@@ -60,7 +60,8 @@
     "more": "+{n} mais",
     "remaining": "Restam {n}",
     "keepAwake": "Manter o ecrã ligado",
-    "finalResult": "Resultado final"
+    "finalResult": "Resultado final",
+    "rotateShort": "Rodar 180°"
   },
   "add": {
     "wheel": "Roleta",
@@ -90,7 +91,7 @@
     "removeFace": "Remover face",
     "addFace": "Adicionar face",
     "showMore": "Mostrar mais {n}",
-    "operation": "Operação",
+    "operation": "Operação com os resultados",
     "format": "Formato do resultado",
     "integer": "Inteiro",
     "decimal": "Decimal",
@@ -121,7 +122,7 @@
     "sectorLabel": "Opção",
     "weight": "Peso",
     "removeSector": "Remover setor",
-    "bulkAdd": "Adicionar vários (um por linha)",
+    "bulkAdd": "Adicionar vários setores (um por linha)",
     "bulkPlaceholder": "Opção A\nOpção B\nOpção C",
     "bulkButton": "Adicionar",
     "noRepeat": "Não repetir setores",
@@ -144,7 +145,9 @@
     "stopwatch": "Cronómetro",
     "minutes": "Minutos",
     "seconds": "Segundos",
-    "timerResetNote": "Mudar o tipo ou o tempo reinicia o temporizador."
+    "timerResetNote": "Mudar o tipo ou o tempo reinicia o temporizador.",
+    "operationHelp": "Como os dados deste elemento se combinam num só resultado (por exemplo, somá-los ou ficar com o mais alto). Só afeta os dados deste elemento, não os outros elementos da mesa.",
+    "weightHelp": "Um setor com peso 2 sai o dobro das vezes que um com peso 1. Sobe de 1 em 1, mas podes escrever decimais tu próprio (por exemplo 0,5)."
   },
   "ops": {
     "sum": "Soma",

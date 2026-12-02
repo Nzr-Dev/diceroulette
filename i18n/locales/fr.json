@@ -60,7 +60,8 @@
     "more": "+{n} de plus",
     "remaining": "{n} restant(s)",
     "keepAwake": "Garder l'écran allumé",
-    "finalResult": "Résultat final"
+    "finalResult": "Résultat final",
+    "rotateShort": "Tourner de 180°"
   },
   "add": {
     "wheel": "Roue",
@@ -90,7 +91,7 @@
     "removeFace": "Supprimer la face",
     "addFace": "Ajouter une face",
     "showMore": "Afficher {n} de plus",
-    "operation": "Opération",
+    "operation": "Opération sur les résultats",
     "format": "Format du résultat",
     "integer": "Entier",
     "decimal": "Décimal",
@@ -121,7 +122,7 @@
     "sectorLabel": "Option",
     "weight": "Poids",
     "removeSector": "Supprimer le secteur",
-    "bulkAdd": "Ajouter plusieurs (un par ligne)",
+    "bulkAdd": "Ajouter plusieurs secteurs (un par ligne)",
     "bulkPlaceholder": "Option A\nOption B\nOption C",
     "bulkButton": "Ajouter",
     "noRepeat": "Ne pas répéter les secteurs",
@@ -144,7 +145,9 @@
     "stopwatch": "Chronomètre",
     "minutes": "Minutes",
     "seconds": "Secondes",
-    "timerResetNote": "Changer le type ou la durée redémarre le minuteur."
+    "timerResetNote": "Changer le type ou la durée redémarre le minuteur.",
+    "operationHelp": "Comment les dés de cet élément sont combinés en un seul résultat (par exemple, les additionner ou garder le plus haut). Cela n'affecte que les dés de cet élément, pas les autres éléments de la table.",
+    "weightHelp": "Un secteur de poids 2 sort deux fois plus souvent qu'un secteur de poids 1. Le pas est de 1, mais vous pouvez saisir des décimales vous-même (par exemple 0,5)."
   },
   "ops": {
     "sum": "Somme",

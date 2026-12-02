@@ -60,7 +60,8 @@
     "more": "+{n} tane daha",
     "remaining": "{n} kaldı",
     "keepAwake": "Ekranı açık tut",
-    "finalResult": "Nihai sonuç"
+    "finalResult": "Nihai sonuç",
+    "rotateShort": "180° çevir"
   },
   "add": {
     "wheel": "Çark",
@@ -90,7 +91,7 @@
     "removeFace": "Yüzü kaldır",
     "addFace": "Yüz ekle",
     "showMore": "{n} tane daha göster",
-    "operation": "İşlem",
+    "operation": "Sonuçlarla işlem",
     "format": "Sonuç biçimi",
     "integer": "Tam sayı",
     "decimal": "Ondalık",
@@ -121,7 +122,7 @@
     "sectorLabel": "Seçenek",
     "weight": "Ağırlık",
     "removeSector": "Dilimi kaldır",
-    "bulkAdd": "Birden fazla ekle (her satıra bir tane)",
+    "bulkAdd": "Birden fazla dilim ekle (her satıra bir tane)",
     "bulkPlaceholder": "Seçenek A\nSeçenek B\nSeçenek C",
     "bulkButton": "Ekle",
     "noRepeat": "Dilimleri tekrarlama",
@@ -144,7 +145,9 @@
     "stopwatch": "Kronometre",
     "minutes": "Dakika",
     "seconds": "Saniye",
-    "timerResetNote": "Türü ya da süreyi değiştirmek zamanlayıcıyı yeniden başlatır."
+    "timerResetNote": "Türü ya da süreyi değiştirmek zamanlayıcıyı yeniden başlatır.",
+    "operationHelp": "Bu öğenin zarlarının tek bir sonuçta nasıl birleştirileceği (örneğin toplamak veya en yükseği almak). Yalnızca bu öğenin zarlarını etkiler, masadaki diğer öğeleri etkilemez.",
+    "weightHelp": "Ağırlığı 2 olan bir dilim, ağırlığı 1 olandan iki kat daha sık çıkar. 1'er 1'er artar, ancak ondalık sayıları kendiniz yazabilirsiniz (örneğin 0,5)."
   },
   "ops": {
     "sum": "Topla",

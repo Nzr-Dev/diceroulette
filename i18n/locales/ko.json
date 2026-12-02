@@ -60,7 +60,8 @@
     "more": "+{n}개 더",
     "remaining": "{n} 남음",
     "keepAwake": "화면 켜 두기",
-    "finalResult": "최종 결과"
+    "finalResult": "최종 결과",
+    "rotateShort": "180° 돌리기"
   },
   "add": {
     "wheel": "룰렛",
@@ -90,7 +91,7 @@
     "removeFace": "면 삭제",
     "addFace": "면 추가",
     "showMore": "{n}개 더 보기",
-    "operation": "연산",
+    "operation": "결과 연산",
     "format": "결과 형식",
     "integer": "정수",
     "decimal": "소수",
@@ -121,7 +122,7 @@
     "sectorLabel": "항목",
     "weight": "가중치",
     "removeSector": "구역 삭제",
-    "bulkAdd": "여러 개 추가 (한 줄에 하나씩)",
+    "bulkAdd": "구역 여러 개 추가 (한 줄에 하나씩)",
     "bulkPlaceholder": "항목 A\n항목 B\n항목 C",
     "bulkButton": "추가",
     "noRepeat": "구역 중복 방지",
@@ -144,7 +145,9 @@
     "stopwatch": "스톱워치",
     "minutes": "분",
     "seconds": "초",
-    "timerResetNote": "유형이나 시간을 바꾸면 타이머가 다시 시작돼요."
+    "timerResetNote": "유형이나 시간을 바꾸면 타이머가 다시 시작돼요.",
+    "operationHelp": "이 요소의 주사위를 하나의 결과로 합치는 방법입니다(예: 모두 더하거나 가장 높은 값 선택). 이 요소의 주사위에만 적용되며 테이블의 다른 요소에는 영향을 주지 않아요.",
+    "weightHelp": "가중치 2인 구역은 가중치 1인 구역보다 두 배 더 자주 나와요. 1씩 올라가지만 소수는 직접 입력할 수 있어요(예: 0.5)."
   },
   "ops": {
     "sum": "합계",

@@ -38,6 +38,19 @@ async function spin() {
   if (spinning.value) return
   const result = await store.roll(props.element.id, { player: player.value })
   if (!result.ok) return
+  animateToResult()
+}
+
+// «Roll all»: every wheel spins together with the rest of the table.
+watch(
+  () => store.rollAllAnimation.n,
+  () => {
+    if (store.rollAllAnimation.ids.includes(props.element.id)) animateToResult()
+  },
+)
+
+/** The result is already saved in the element: this only shows the wheel turning towards it. */
+function animateToResult() {
   const chosenId = store.table?.elements.find((e) => e.id === props.element.id && e.type === 'wheel')
   const lastId = chosenId && chosenId.type === 'wheel' ? chosenId.lastResult?.sectorId : undefined
   const index = props.element.sectors.findIndex((s) => s.id === lastId)
