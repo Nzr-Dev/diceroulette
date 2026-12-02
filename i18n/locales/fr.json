@@ -160,7 +160,12 @@
     "removeRule": "Supprimer la règle",
     "ruleClash": "Deux règles du même type ne peuvent pas utiliser la même valeur.",
     "ruleHelp": "Quand une règle correspond, le nombre change de couleur. Cela ne change que l'apparence. «Égal à» l'emporte sur les plages ; entre plages, la valeur la plus proche gagne. Les alertes ci-dessous fonctionnent comme avant.",
-    "addRule": "Ajouter une règle de couleur"
+    "addRule": "Ajouter une règle de couleur",
+    "fillColor": "Couleur de fond",
+    "hexCode": "Code couleur",
+    "copyCode": "Copier le code",
+    "copied": "Code copié",
+    "highlightColorsLink": "Modifier les couleurs de surbrillance"
   },
   "ops": {
     "sum": "Somme",
@@ -358,10 +363,10 @@
     "winner": "Met un anneau sur le dé au résultat le plus haut ou le plus bas, ou sur les dés qui atteignent la difficulté.",
     "critical": "Un dé qui affiche cette valeur ou plus brille de la couleur de réussite critique.",
     "fumble": "Un dé qui affiche cette valeur ou moins brille de la couleur d'échec critique.",
-    "difficulty": "Nombre cible. Le jet est réussi quand le résultat final l'atteint.",
+    "difficulty": "Nombre cible facultatif. Si vous le définissez, après chaque lancer l'application affiche «Réussite» quand le résultat final lui est égal ou supérieur, et «Échec» quand il est inférieur. Il sert aussi à la mise en évidence du gagnant quand vous choisissez «Atteint la difficulté». Laissez-le vide pour n'afficher ni réussite ni échec.",
     "exclusion": "Pas de répétition : une face déjà sortie ne peut pas ressortir tant que vous ne réinitialisez pas l'élément.",
     "noRepeat": "Le secteur tiré est retiré jusqu'à la réinitialisation de la roue.",
-    "sectors": "Chaque secteur est une part de la roue. Donnez-lui une étiquette, un émoji facultatif, une couleur et un poids.",
+    "sectors": "Chaque secteur est une part de la roue. Donnez-lui une étiquette, un émoji facultatif, une couleur et un poids. Un secteur de poids 2 sort deux fois plus souvent qu'un secteur de poids 1. Le pas est de 1, mais vous pouvez saisir des décimales vous-même (par exemple 0,5).",
     "bulkAdd": "Collez plusieurs secteurs d'un coup, un par ligne.",
     "initial": "Valeur de départ du compteur, à laquelle il revient quand vous le réinitialisez.",
     "step": "De combien le compteur change à chaque toucher de + ou −. Maintenir le bouton répète plus vite.",
@@ -369,9 +374,11 @@
     "max": "Valeur maximale autorisée. Laissez vide pour aucune limite.",
     "allowNegative": "Permet au compteur de descendre sous zéro.",
     "allowDecimals": "Permet au compteur d'utiliser des décimales, comme 0,5.",
-    "numberColor": "Change l'apparence du nombre. N'affecte pas la partie.",
+    "numberColor": "Change l'apparence du nombre. N'affecte pas la partie. Quand une règle correspond, le nombre change de couleur. Cela ne change que l'apparence. «Égal à» l'emporte sur les plages ; entre plages, la valeur la plus proche gagne. Les alertes ci-dessous fonctionnent comme avant.",
     "baseColor": "Couleur du nombre quand aucune règle ne s'applique.",
     "timerMode": "Le compte à rebours descend d'une durée jusqu'à zéro. Le chronomètre compte à partir de zéro.",
-    "duration": "Durée du compte à rebours."
+    "duration": "Durée du compte à rebours.",
+    "operation": "Comment les dés de cet élément sont combinés en un seul résultat (par exemple, les additionner ou garder le plus haut). Cela n'affecte que les dés de cet élément, pas les autres éléments de la table.",
+    "alerts": "Une alerte s'affiche tant que le compteur vaut exactement cette valeur, par exemple 0."
   }
 }

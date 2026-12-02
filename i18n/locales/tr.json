@@ -160,7 +160,12 @@
     "removeRule": "Kuralı kaldır",
     "ruleClash": "Aynı türden iki kural aynı değeri kullanamaz.",
     "ruleHelp": "Bir kural eşleştiğinde sayının rengi değişir. Yalnızca görünümü değiştirir. «Eşittir» aralıklara göre önceliklidir; aralıklar arasında en yakın değer kazanır. Aşağıdaki uyarılar eskisi gibi çalışır.",
-    "addRule": "Renk kuralı ekle"
+    "addRule": "Renk kuralı ekle",
+    "fillColor": "Arka plan rengi",
+    "hexCode": "Renk kodu",
+    "copyCode": "Kodu kopyala",
+    "copied": "Kod kopyalandı",
+    "highlightColorsLink": "Vurgu renklerini değiştir"
   },
   "ops": {
     "sum": "Topla",
@@ -358,10 +363,10 @@
     "winner": "En yüksek ya da en düşük sonucu veren zara, ya da zorluğa ulaşan zarlara halka koyar.",
     "critical": "Bu değeri ya da daha yükseğini gösteren zar, kritik renkle parlar.",
     "fumble": "Bu değeri ya da daha düşüğünü gösteren zar, kritik başarısızlık rengiyle parlar.",
-    "difficulty": "Hedef sayı. Nihai sonuç buna ulaştığında atış başarılı olur.",
+    "difficulty": "İsteğe bağlı hedef sayı. Belirlersen, her atıştan sonra uygulama son sonuç bu sayıya eşit veya ondan yüksekse «Başarılı», düşükse «Başarısız» gösterir. «Zorluğa ulaşan» seçeneğini seçtiğinde kazananı vurgulama da bunu kullanır. Başarı veya başarısızlık gösterilmesin istiyorsan boş bırak.",
     "exclusion": "Sonuçlar tekrarlanmaz: bir kez gelen yüz, öğeyi sıfırlayana kadar bir daha gelemez.",
     "noRepeat": "Çıkan dilim, çarkı sıfırlayana kadar kaldırılır.",
-    "sectors": "Her dilim çarkın bir parçasıdır. Ona bir etiket, isteğe bağlı bir emoji, bir renk ve bir ağırlık ver.",
+    "sectors": "Her dilim çarkın bir parçasıdır. Ona bir etiket, isteğe bağlı bir emoji, bir renk ve bir ağırlık ver. Ağırlığı 2 olan bir dilim, ağırlığı 1 olandan iki kat daha sık çıkar. 1'er 1'er artar, ancak ondalık sayıları kendiniz yazabilirsiniz (örneğin 0,5).",
     "bulkAdd": "Birkaç dilimi tek seferde yapıştır, her satıra bir tane.",
     "initial": "Sayacın başladığı ve sıfırlayınca geri döndüğü değer.",
     "step": "+ veya − düğmesine her dokunuşta sayacın ne kadar değiştiği. Düğmeyi basılı tutmak daha hızlı tekrarlar.",
@@ -369,9 +374,11 @@
     "max": "İzin verilen en yüksek değer. Sınır istemiyorsan boş bırak.",
     "allowNegative": "Sayacın sıfırın altına inmesine izin verir.",
     "allowDecimals": "Sayacın 0,5 gibi ondalıklar kullanmasına izin verir.",
-    "numberColor": "Sayının görünümünü değiştirir. Oyunu etkilemez.",
+    "numberColor": "Sayının görünümünü değiştirir. Oyunu etkilemez. Bir kural eşleştiğinde sayının rengi değişir. Yalnızca görünümü değiştirir. «Eşittir» aralıklara göre önceliklidir; aralıklar arasında en yakın değer kazanır. Aşağıdaki uyarılar eskisi gibi çalışır.",
     "baseColor": "Hiçbir kural geçerli değilken sayının rengi.",
     "timerMode": "Geri sayım bir süreden sıfıra iner. Kronometre sıfırdan yukarı sayar.",
-    "duration": "Geri sayımın ne kadar süreceği."
+    "duration": "Geri sayımın ne kadar süreceği.",
+    "operation": "Bu öğenin zarlarının tek bir sonuçta nasıl birleştirileceği (örneğin toplamak veya en yükseği almak). Yalnızca bu öğenin zarlarını etkiler, masadaki diğer öğeleri etkilemez.",
+    "alerts": "Uyarı, sayaç tam olarak bu değerdeyken görünür, örneğin 0."
   }
 }

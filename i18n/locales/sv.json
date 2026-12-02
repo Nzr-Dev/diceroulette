@@ -160,7 +160,12 @@
     "removeRule": "Ta bort regel",
     "ruleClash": "Två regler av samma typ kan inte använda samma värde.",
     "ruleHelp": "När en regel stämmer byter siffran färg. Det ändrar bara utseendet. ”Lika med” går före intervall; bland intervall vinner det närmaste värdet. Varningarna nedan fungerar som förut.",
-    "addRule": "Lägg till färgregel"
+    "addRule": "Lägg till färgregel",
+    "fillColor": "Bakgrundsfärg",
+    "hexCode": "Färgkod",
+    "copyCode": "Kopiera kod",
+    "copied": "Koden kopierades",
+    "highlightColorsLink": "Ändra markeringsfärger"
   },
   "ops": {
     "sum": "Summa",
@@ -358,10 +363,10 @@
     "winner": "Sätter en ring på tärningen med högst eller lägst resultat, eller på de tärningar som når svårighetsgraden.",
     "critical": "En tärning som visar det här värdet eller högre lyser med färgen för kritisk träff.",
     "fumble": "En tärning som visar det här värdet eller lägre lyser med färgen för kritiskt misslyckande.",
-    "difficulty": "Målvärde. Slaget lyckas när slutresultatet når upp till det.",
+    "difficulty": "Valfritt målvärde. Om du anger det visar appen efter varje kast ”Lyckat” när slutresultatet är lika med eller högre än värdet och ”Misslyckat” när det är lägre. Det används också av vinnarmarkeringen när du väljer ”Når svårighetsgraden”. Lämna tomt för att inte visa lyckat eller misslyckat.",
     "exclusion": "Inga upprepningar: en sida som redan kommit upp kan inte komma upp igen förrän du återställer elementet.",
     "noRepeat": "Sektorn som kommer upp tas bort tills du återställer hjulet.",
-    "sectors": "Varje sektor är en tårtbit av hjulet. Ge den en etikett, en valfri emoji, en färg och en vikt.",
+    "sectors": "Varje sektor är en tårtbit av hjulet. Ge den en etikett, en valfri emoji, en färg och en vikt. En sektor med vikt 2 kommer upp dubbelt så ofta som en med vikt 1. Det ökar med 1, men du kan skriva decimaler själv (till exempel 0,5).",
     "bulkAdd": "Klistra in flera sektorer på en gång, en per rad.",
     "initial": "Värdet som räknaren startar på och går tillbaka till när du återställer den.",
     "step": "Hur mycket räknaren ändras vid varje tryck på + eller −. Om du håller knappen nedtryckt upprepas det snabbare.",
@@ -369,9 +374,11 @@
     "max": "Högsta tillåtna värde. Lämna tomt för ingen gräns.",
     "allowNegative": "Låter räknaren gå under noll.",
     "allowDecimals": "Låter räknaren använda decimaler, som 0,5.",
-    "numberColor": "Ändrar hur siffran ser ut. Det påverkar inte spelet.",
+    "numberColor": "Ändrar hur siffran ser ut. Det påverkar inte spelet. När en regel stämmer byter siffran färg. Det ändrar bara utseendet. ”Lika med” går före intervall; bland intervall vinner det närmaste värdet. Varningarna nedan fungerar som förut.",
     "baseColor": "Siffrans färg när ingen regel gäller.",
     "timerMode": "Nedräkning går från en tid ner till noll. Stoppur räknar uppåt från noll.",
-    "duration": "Hur länge nedräkningen varar."
+    "duration": "Hur länge nedräkningen varar.",
+    "operation": "Hur tärningarna i det här elementet kombineras till ett resultat (till exempel summera dem eller ta den högsta). Det påverkar bara tärningarna i det här elementet, inte andra element på bordet.",
+    "alerts": "En avisering visas medan räknaren har exakt det värdet, till exempel 0."
   }
 }

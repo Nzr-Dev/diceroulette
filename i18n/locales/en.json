@@ -160,7 +160,12 @@
     "removeRule": "Remove rule",
     "ruleClash": "Two rules of the same type cannot use the same value.",
     "ruleHelp": "When a rule matches, the number changes color. It only changes how it looks. «Equal to» wins over ranges; between ranges, the closest value wins. The alerts below work as before.",
-    "addRule": "Add color rule"
+    "addRule": "Add color rule",
+    "fillColor": "Background color",
+    "hexCode": "Color code",
+    "copyCode": "Copy code",
+    "copied": "Code copied",
+    "highlightColorsLink": "Change highlight colors"
   },
   "ops": {
     "sum": "Sum",
@@ -358,10 +363,10 @@
     "winner": "Puts a ring on the die with the highest or lowest result, or on the dice that reach the difficulty.",
     "critical": "A die showing this value or higher glows with the critical color.",
     "fumble": "A die showing this value or lower glows with the fumble color.",
-    "difficulty": "Target number. The roll is a success when the final result reaches it.",
+    "difficulty": "Optional target number. If you set it, after each roll the app shows «Success» when the final result is equal to or higher than it, and «Failed» when it is lower. It is also used by the winner highlight when you choose «reach the difficulty». Leave it empty to show no success or failure.",
     "exclusion": "Do not repeat results: a face that has come out cannot come out again until you reset the element.",
     "noRepeat": "The sector that comes out is removed until you reset the wheel.",
-    "sectors": "Each sector is a slice of the wheel. Give it a label, an optional emoji, a color and a weight.",
+    "sectors": "Each sector is a slice of the wheel. Give it a label, an optional emoji, a color and a weight. A sector with weight 2 comes out twice as often as one with weight 1. It goes up by 1, but you can type decimals yourself (for example 0.5).",
     "bulkAdd": "Paste several sectors at once, one per line.",
     "initial": "Value the counter starts at and goes back to when you reset it.",
     "step": "How much the counter changes with each tap on + or −. Holding the button repeats it faster.",
@@ -369,9 +374,11 @@
     "max": "Highest value allowed. Leave empty for no limit.",
     "allowNegative": "Lets the counter go below zero.",
     "allowDecimals": "Lets the counter use decimals, such as 0.5.",
-    "numberColor": "Changes how the number looks. It does not affect the game.",
+    "numberColor": "Changes how the number looks. It does not affect the game. When a rule matches, the number changes color. It only changes how it looks. «Equal to» wins over ranges; between ranges, the closest value wins. The alerts below work as before.",
     "baseColor": "Color of the number when no rule applies.",
     "timerMode": "Countdown goes from a time down to zero. Stopwatch counts up from zero.",
-    "duration": "How long the countdown lasts."
+    "duration": "How long the countdown lasts.",
+    "operation": "How the dice of this element are combined into one result (for example, add them up or take the highest). It only affects the dice of this element, not the other elements of the table.",
+    "alerts": "An alert shows up while the counter has exactly that value, for example 0."
   }
 }

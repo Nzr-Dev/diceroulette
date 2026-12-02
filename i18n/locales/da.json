@@ -160,7 +160,12 @@
     "removeRule": "Fjern regel",
     "ruleClash": "To regler af samme type kan ikke bruge samme værdi.",
     "ruleHelp": "Når en regel passer, skifter tallet farve. Det ændrer kun udseendet. «Lig med» vinder over intervaller; mellem intervaller vinder den nærmeste værdi. Advarslerne nedenfor virker som før.",
-    "addRule": "Tilføj farveregel"
+    "addRule": "Tilføj farveregel",
+    "fillColor": "Baggrundsfarve",
+    "hexCode": "Farvekode",
+    "copyCode": "Kopiér kode",
+    "copied": "Koden er kopieret",
+    "highlightColorsLink": "Skift fremhævningsfarver"
   },
   "ops": {
     "sum": "Sum",
@@ -358,10 +363,10 @@
     "winner": "Sætter en ring på terningen med det højeste eller laveste resultat, eller på de terninger, der når sværhedsgraden.",
     "critical": "En terning med denne værdi eller højere gløder med kritisk farve.",
     "fumble": "En terning med denne værdi eller lavere gløder med fiasko-farven.",
-    "difficulty": "Målværdi. Kastet er en succes, når slutresultatet når den.",
+    "difficulty": "Valgfrit målbeløb. Hvis du angiver det, viser appen efter hvert slag »Succes«, når slutresultatet er lig med eller højere end det, og »Mislykkedes«, når det er lavere. Det bruges også af vinderfremhævningen, når du vælger »Når sværhedsgraden«. Lad feltet stå tomt for ikke at vise succes eller fiasko.",
     "exclusion": "Ingen gentagelser: en side, der er slået, kan ikke slås igen, før du nulstiller elementet.",
     "noRepeat": "Det felt, der kommer op, fjernes, indtil du nulstiller hjulet.",
-    "sectors": "Hvert felt er et stykke af hjulet. Giv det en tekst, en valgfri emoji, en farve og en vægt.",
+    "sectors": "Hvert felt er et stykke af hjulet. Giv det en tekst, en valgfri emoji, en farve og en vægt. En sektor med vægt 2 kommer op dobbelt så ofte som en med vægt 1. Det går op med 1, men du kan selv skrive decimaler (for eksempel 0,5).",
     "bulkAdd": "Indsæt flere felter på én gang, ét pr. linje.",
     "initial": "Værdien tælleren starter på og vender tilbage til, når du nulstiller.",
     "step": "Hvor meget tælleren ændres ved hvert tryk på + eller −. Hold knappen nede for at gentage hurtigere.",
@@ -369,9 +374,11 @@
     "max": "Højeste tilladte værdi. Lad stå tom for ingen grænse.",
     "allowNegative": "Lader tælleren gå under nul.",
     "allowDecimals": "Lader tælleren bruge decimaler, fx 0,5.",
-    "numberColor": "Ændrer, hvordan tallet ser ud. Det påvirker ikke spillet.",
+    "numberColor": "Ændrer, hvordan tallet ser ud. Det påvirker ikke spillet. Når en regel passer, skifter tallet farve. Det ændrer kun udseendet. «Lig med» vinder over intervaller; mellem intervaller vinder den nærmeste værdi. Advarslerne nedenfor virker som før.",
     "baseColor": "Tallets farve, når ingen regel gælder.",
     "timerMode": "Nedtælling går fra en tid ned til nul. Stopur tæller op fra nul.",
-    "duration": "Hvor længe nedtællingen varer."
+    "duration": "Hvor længe nedtællingen varer.",
+    "operation": "Hvordan terningerne i dette element kombineres til ét resultat (for eksempel lægge dem sammen eller tage den højeste). Det påvirker kun terningerne i dette element, ikke andre elementer på bordet.",
+    "alerts": "En advarsel vises, mens tælleren har præcis denne værdi, for eksempel 0."
   }
 }

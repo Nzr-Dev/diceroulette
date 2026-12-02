@@ -28,22 +28,19 @@ function remove(i: number) {
   <div class="space-y-6">
     <section class="space-y-2">
       <EditorSwitch v-model="draft.noRepeat" :label="t('editor.noRepeat')" help-id="noRepeat" />
-      <p class="text-sm text-muted">{{ t('editor.noRepeatHelp') }}</p>
       <EditorColorField v-model="draft.borderColor" :label="t('editor.borderColor')" help-id="borderColor" />
       <EditorColorField v-model="draft.textColor" :label="t('editor.textColor')" help-id="textColor" :default-label="t('editor.autoColor')" />
     </section>
 
     <section class="space-y-3">
       <EditorHeading :title="`${t('editor.sectors')} (${draft.sectors.length})`" help-id="sectors" />
-      <p class="text-sm text-muted">{{ t('editor.weightHelp') }}</p>
       <div v-for="(sector, i) in draft.sectors.slice(0, shown)" :key="sector.id" class="flex items-center gap-2">
-        <input
-          type="color"
-          :value="sector.color ?? '#71717a'"
-          class="h-9 w-9 shrink-0 rounded border border-default bg-transparent p-0.5 cursor-pointer"
-          :aria-label="t('editor.color')"
-          @input="sector.color = ($event.target as HTMLInputElement).value"
-        />
+        <UPopover>
+          <button type="button" class="size-9 shrink-0 rounded border border-default" :style="{ backgroundColor: sector.color ?? '#71717a' }" :aria-label="t('editor.color')" />
+          <template #content>
+            <div class="p-3"><EditorColorInput :model-value="sector.color ?? '#71717a'" :label="t('editor.color')" @update:model-value="(v: string) => (sector.color = v)" /></div>
+          </template>
+        </UPopover>
         <UInput v-model="sector.label" :placeholder="t('editor.sectorLabel')" :aria-label="t('editor.sectorLabel')" maxlength="100" class="flex-1 min-w-0">
           <template #trailing><EmojiButton @select="(e: string) => (sector.label = (sector.label + e).slice(0, 100))" /></template>
         </UInput>

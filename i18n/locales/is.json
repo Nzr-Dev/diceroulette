@@ -160,7 +160,12 @@
     "removeRule": "Fjarlægja reglu",
     "ruleClash": "Tvær reglur af sömu gerð geta ekki notað sama gildi.",
     "ruleHelp": "Þegar regla á við breytir talan um lit. Þetta breytir aðeins útlitinu. «Jafnt og» gengur framar bilum; milli bila gildir næsta gildi. Viðvaranirnar hér að neðan virka eins og áður.",
-    "addRule": "Bæta við litareglu"
+    "addRule": "Bæta við litareglu",
+    "fillColor": "Bakgrunnslitur",
+    "hexCode": "Litakóði",
+    "copyCode": "Afrita kóða",
+    "copied": "Kóði afritaður",
+    "highlightColorsLink": "Breyta áherslulitum"
   },
   "ops": {
     "sum": "Summa",
@@ -358,10 +363,10 @@
     "winner": "Setur hring á teninginn með hæstu eða lægstu niðurstöðuna, eða á teningana sem ná erfiðleikastiginu.",
     "critical": "Teningur sem sýnir þetta gildi eða hærra ljómar í lit krítísks kasts.",
     "fumble": "Teningur sem sýnir þetta gildi eða lægra ljómar í lit klúðurs.",
-    "difficulty": "Markatala. Kastið heppnast þegar lokaniðurstaðan nær henni.",
+    "difficulty": "Valfrjáls markatala. Ef þú stillir hana sýnir forritið eftir hvert kast „Árangur“ þegar lokaniðurstaðan er jöfn henni eða hærri og „Mistókst“ þegar hún er lægri. Hún er einnig notuð við auðkenningu sigurvegara þegar þú velur „Nær erfiðleikastigi“. Skildu reitinn eftir auðan til að sýna hvorki árangur né mistök.",
     "exclusion": "Engar endurtekningar: hlið sem hefur komið upp getur ekki komið aftur fyrr en þú endurstillir hlutinn.",
     "noRepeat": "Reiturinn sem kemur upp er fjarlægður þar til þú endurstillir hjólið.",
-    "sectors": "Hver reitur er sneið af hjólinu. Gefðu honum heiti, valfrjálst emoji, lit og vægi.",
+    "sectors": "Hver reitur er sneið af hjólinu. Gefðu honum heiti, valfrjálst emoji, lit og vægi. Geiri með vægi 2 kemur upp tvisvar sinnum oftar en geiri með vægi 1. Hækkar um 1, en þú getur sjálf(ur) skrifað tugabrot (til dæmis 0,5).",
     "bulkAdd": "Límdu inn marga reiti í einu, einn í hverja línu.",
     "initial": "Gildið sem teljarinn byrjar á og fer aftur á þegar þú endurstillir hann.",
     "step": "Hversu mikið teljarinn breytist við hvern smell á + eða −. Ef þú heldur hnappnum inni endurtekst það hraðar.",
@@ -369,9 +374,11 @@
     "max": "Hæsta leyfilega gildi. Skildu eftir autt fyrir engin mörk.",
     "allowNegative": "Leyfir teljaranum að fara niður fyrir núll.",
     "allowDecimals": "Leyfir teljaranum að nota aukastafi, eins og 0,5.",
-    "numberColor": "Breytir útliti tölunnar. Hefur engin áhrif á leikinn.",
+    "numberColor": "Breytir útliti tölunnar. Hefur engin áhrif á leikinn. Þegar regla á við breytir talan um lit. Þetta breytir aðeins útlitinu. «Jafnt og» gengur framar bilum; milli bila gildir næsta gildi. Viðvaranirnar hér að neðan virka eins og áður.",
     "baseColor": "Litur tölunnar þegar engin regla á við.",
     "timerMode": "Niðurtalning fer úr ákveðnum tíma niður í núll. Skeiðklukka telur upp frá núlli.",
-    "duration": "Hversu lengi niðurtalningin varir."
+    "duration": "Hversu lengi niðurtalningin varir.",
+    "operation": "Hvernig teningar þessa þáttar eru sameinaðir í eina niðurstöðu (til dæmis lagðir saman eða sá hæsti tekinn). Hefur aðeins áhrif á teninga þessa þáttar, ekki aðra þætti borðsins.",
+    "alerts": "Viðvörun birtist á meðan teljarinn hefur nákvæmlega þetta gildi, til dæmis 0."
   }
 }

@@ -22,25 +22,26 @@ const isDefault = computed(
 </script>
 
 <template>
-  <UModal v-model:open="open" :title="t('settings.title')" :description="t('settings.description')">
+  <!-- Also opened from the element editor (a side panel): it must stay on top of it. -->
+  <UModal v-model:open="open" :title="t('settings.title')" :description="t('settings.description')" :ui="{ overlay: 'z-[60]', content: 'z-[60]' }">
     <template #body>
       <div class="space-y-5">
         <h3 class="font-semibold">{{ t('settings.highlights') }}</h3>
 
         <div class="flex items-center justify-between gap-3">
-          <label for="set-critical">{{ t('settings.critical') }}</label>
-          <input id="set-critical" type="color" :value="colors.critical" class="h-9 w-12 rounded border border-default bg-transparent p-0.5 cursor-pointer" @input="change('critical', ($event.target as HTMLInputElement).value)" />
+          <span>{{ t('settings.critical') }}</span>
+          <EditorColorInput :model-value="colors.critical" :label="t('settings.critical')" @update:model-value="(v: string) => change('critical', v)" />
         </div>
         <div class="flex items-center justify-between gap-3">
-          <label for="set-fumble">{{ t('settings.fumble') }}</label>
-          <input id="set-fumble" type="color" :value="colors.fumble" class="h-9 w-12 rounded border border-default bg-transparent p-0.5 cursor-pointer" @input="change('fumble', ($event.target as HTMLInputElement).value)" />
+          <span>{{ t('settings.fumble') }}</span>
+          <EditorColorInput :model-value="colors.fumble" :label="t('settings.fumble')" @update:model-value="(v: string) => change('fumble', v)" />
         </div>
         <div class="flex items-center justify-between gap-3">
-          <label for="set-winner">{{ t('settings.winner') }}</label>
+          <span>{{ t('settings.winner') }}</span>
           <div class="flex items-center gap-2">
             <UButton v-if="colors.winner" size="xs" color="neutral" variant="ghost" icon="i-lucide-x" :label="t('settings.winnerAuto')" @click="change('winner', null)" />
             <span v-else class="text-sm text-muted">{{ t('settings.winnerAuto') }}</span>
-            <input id="set-winner" type="color" :value="colors.winner ?? '#ffffff'" class="h-9 w-12 rounded border border-default bg-transparent p-0.5 cursor-pointer" @input="change('winner', ($event.target as HTMLInputElement).value)" />
+            <EditorColorInput :model-value="colors.winner ?? '#ffffff'" :label="t('settings.winner')" @update:model-value="(v: string) => change('winner', v)" />
           </div>
         </div>
         <p class="text-sm text-muted">{{ t('settings.winnerHelp') }}</p>

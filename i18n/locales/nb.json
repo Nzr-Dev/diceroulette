@@ -160,7 +160,12 @@
     "removeRule": "Fjern regel",
     "ruleClash": "To regler av samme type kan ikke bruke samme verdi.",
     "ruleHelp": "Når en regel passer, skifter tallet farge. Det endrer bare utseendet. «Lik» vinner over intervaller; mellom intervaller vinner den nærmeste verdien. Varslene under fungerer som før.",
-    "addRule": "Legg til fargeregel"
+    "addRule": "Legg til fargeregel",
+    "fillColor": "Bakgrunnsfarge",
+    "hexCode": "Fargekode",
+    "copyCode": "Kopier kode",
+    "copied": "Koden er kopiert",
+    "highlightColorsLink": "Endre uthevingsfarger"
   },
   "ops": {
     "sum": "Summer",
@@ -358,10 +363,10 @@
     "winner": "Setter en ring på terningen med høyest eller lavest resultat, eller på terningene som når vanskelighetsgraden.",
     "critical": "En terning som viser denne verdien eller høyere gløder med kritisk farge.",
     "fumble": "En terning som viser denne verdien eller lavere gløder med bom-fargen.",
-    "difficulty": "Målverdi. Kastet er en suksess når sluttresultatet når den.",
+    "difficulty": "Valgfritt målnummer. Hvis du angir det, viser appen etter hvert kast «Suksess» når sluttresultatet er lik eller høyere enn det, og «Mislyktes» når det er lavere. Det brukes også av vinneruthevingen når du velger «Når vanskelighetsgraden». La feltet stå tomt for å ikke vise suksess eller mislykket.",
     "exclusion": "Ingen gjentakelser: en side som har kommet opp, kan ikke komme opp igjen før du tilbakestiller elementet.",
     "noRepeat": "Sektoren som kommer opp, fjernes til du tilbakestiller hjulet.",
-    "sectors": "Hver sektor er en del av hjulet. Gi den en tekst, en valgfri emoji, en farge og en vekt.",
+    "sectors": "Hver sektor er en del av hjulet. Gi den en tekst, en valgfri emoji, en farge og en vekt. En sektor med vekt 2 kommer opp dobbelt så ofte som en med vekt 1. Det går opp med 1, men du kan selv skrive desimaler (for eksempel 0,5).",
     "bulkAdd": "Lim inn flere sektorer samtidig, én per linje.",
     "initial": "Verdien telleren starter på og går tilbake til når du tilbakestiller.",
     "step": "Hvor mye telleren endres for hvert trykk på + eller −. Hold knappen inne for å gjenta raskere.",
@@ -369,9 +374,11 @@
     "max": "Høyeste tillatte verdi. La stå tom for ingen grense.",
     "allowNegative": "Lar telleren gå under null.",
     "allowDecimals": "Lar telleren bruke desimaler, som 0,5.",
-    "numberColor": "Endrer hvordan tallet ser ut. Det påvirker ikke spillet.",
+    "numberColor": "Endrer hvordan tallet ser ut. Det påvirker ikke spillet. Når en regel passer, skifter tallet farge. Det endrer bare utseendet. «Lik» vinner over intervaller; mellom intervaller vinner den nærmeste verdien. Varslene under fungerer som før.",
     "baseColor": "Fargen på tallet når ingen regel gjelder.",
     "timerMode": "Nedtelling går fra en tid ned til null. Stoppeklokke teller opp fra null.",
-    "duration": "Hvor lenge nedtellingen varer."
+    "duration": "Hvor lenge nedtellingen varer.",
+    "operation": "Hvordan terningene i dette elementet kombineres til ett resultat (for eksempel summere dem eller ta den høyeste). Det påvirker bare terningene i dette elementet, ikke andre elementer på bordet.",
+    "alerts": "Et varsel vises mens telleren har akkurat den verdien, for eksempel 0."
   }
 }

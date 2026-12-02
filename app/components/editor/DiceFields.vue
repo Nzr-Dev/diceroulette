@@ -4,6 +4,7 @@ import { addGroup } from '#shared/editor'
 
 const draft = defineModel<DiceElement>({ required: true })
 const { t } = useI18n()
+const settingsOpen = useState('settings-open', () => false)
 
 const shapeItems = computed(() => SHAPES.map((value) => ({ value, label: t(`shapes.${value}`) })))
 const operationItems = computed(() => OPERATIONS.map((value) => ({ value, label: t(`ops.${value}`) })))
@@ -41,7 +42,7 @@ const optional = (v: number | null | undefined) => v ?? undefined
         <EditorField :label="t('editor.borderWidth')" :help-id="'borderWidth'">
           <UInputNumber v-model="draft.appearance.borderWidth" :min="0" :max="8" />
         </EditorField>
-        <EditorColorField v-model="draft.appearance.color" :label="t('editor.color')" help-id="fillColor" />
+        <EditorColorField v-model="draft.appearance.color" :label="t('editor.fillColor')" help-id="fillColor" />
         <EditorColorField v-model="draft.appearance.borderColor" :label="t('editor.borderColor')" help-id="borderColor" />
         <EditorColorField v-model="draft.appearance.textColor" :label="t('editor.textColor')" help-id="textColor" :default-label="t('editor.autoColor')" />
       </div>
@@ -71,8 +72,7 @@ const optional = (v: number | null | undefined) => v ?? undefined
       </div>
       <UButton color="neutral" variant="outline" icon="i-lucide-plus" :label="t('editor.addModifier')" :disabled="draft.modifiers.length >= LIMITS.maxModifiersPerElement" @click="addModifier" />
 
-      <h3 class="font-semibold pt-2">{{ t('editor.operation') }}</h3>
-      <p class="text-sm text-muted">{{ t('editor.operationHelp') }}</p>
+      <EditorHeading :title="t('editor.operation')" help-id="operation" class="pt-2" />
       <USelect v-model="draft.operation" :items="operationItems" value-key="value" class="w-full" :aria-label="t('editor.operation')" />
 
       <div class="grid grid-cols-2 gap-3">
@@ -92,6 +92,7 @@ const optional = (v: number | null | undefined) => v ?? undefined
     <!-- Highlights -->
     <section class="space-y-3">
       <EditorHeading :title="t('editor.highlights')" help-id="highlights" />
+      <UButton size="xs" color="neutral" variant="link" icon="i-lucide-palette" class="px-0" :label="t('editor.highlightColorsLink')" @click="settingsOpen = true" />
 
       <div class="flex items-center gap-3">
         <EditorSwitch v-model="draft.highlights.winner.enabled" :label="t('editor.winner')" help-id="winner" />
@@ -130,7 +131,6 @@ const optional = (v: number | null | undefined) => v ?? undefined
     <!-- Exclusion -->
     <section class="space-y-2">
       <EditorSwitch v-model="draft.exclusion.enabled" :label="t('editor.exclusion')" help-id="exclusion" />
-      <p class="text-sm text-muted">{{ t('editor.exclusionHelp') }}</p>
     </section>
   </div>
 </template>

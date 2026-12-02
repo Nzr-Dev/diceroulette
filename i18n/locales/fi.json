@@ -160,7 +160,12 @@
     "removeRule": "Poista sääntö",
     "ruleClash": "Kaksi samantyyppistä sääntöä ei voi käyttää samaa arvoa.",
     "ruleHelp": "Kun sääntö täsmää, numero vaihtaa väriä. Se muuttaa vain ulkoasua. «Yhtä suuri kuin» voittaa välit; välien kesken voittaa lähin arvo. Alla olevat hälytykset toimivat kuten ennenkin.",
-    "addRule": "Lisää värisääntö"
+    "addRule": "Lisää värisääntö",
+    "fillColor": "Taustaväri",
+    "hexCode": "Värikoodi",
+    "copyCode": "Kopioi koodi",
+    "copied": "Koodi kopioitu",
+    "highlightColorsLink": "Muuta korostusvärejä"
   },
   "ops": {
     "sum": "Summa",
@@ -358,10 +363,10 @@
     "winner": "Asettaa kehyksen nopalle, jolla on suurin tai pienin tulos, tai nopille, jotka yltävät vaikeustasoon.",
     "critical": "Noppa, joka näyttää tämän arvon tai suuremman, hehkuu kriittisen värillä.",
     "fumble": "Noppa, joka näyttää tämän arvon tai pienemmän, hehkuu munauksen värillä.",
-    "difficulty": "Tavoiteluku. Heitto onnistuu, kun lopputulos yltää siihen.",
+    "difficulty": "Valinnainen tavoiteluku. Jos asetat sen, sovellus näyttää jokaisen heiton jälkeen ”Onnistui”, kun lopputulos on yhtä suuri tai suurempi, ja ”Epäonnistui”, kun se on pienempi. Voittajan korostus käyttää sitä myös, kun valitset ”Yltää vaikeustasoon”. Jätä tyhjäksi, jos et halua näyttää onnistumista tai epäonnistumista.",
     "exclusion": "Ei toistoja: tullut silmäluku ei voi tulla uudelleen, ennen kuin nollaat elementin.",
     "noRepeat": "Arvottu sektori poistetaan, kunnes nollaat pyörän.",
-    "sectors": "Jokainen sektori on pyörän siivu. Anna sille nimi, valinnainen emoji, väri ja paino.",
+    "sectors": "Jokainen sektori on pyörän siivu. Anna sille nimi, valinnainen emoji, väri ja paino. Lohko, jonka paino on 2, tulee kaksi kertaa useammin kuin lohko, jonka paino on 1. Arvo muuttuu yhden kerrallaan, mutta voit kirjoittaa desimaalit itse (esimerkiksi 0,5).",
     "bulkAdd": "Liitä useita sektoreita kerralla, yksi per rivi.",
     "initial": "Arvo, josta laskuri alkaa ja johon se palaa nollattaessa.",
     "step": "Kuinka paljon laskuri muuttuu jokaisella + tai − napautuksella. Painikkeen pitäminen pohjassa toistaa sen nopeammin.",
@@ -369,9 +374,11 @@
     "max": "Suurin sallittu arvo. Jätä tyhjäksi, jos rajaa ei ole.",
     "allowNegative": "Sallii laskurin mennä nollan alle.",
     "allowDecimals": "Sallii laskurin käyttää desimaaleja, kuten 0,5.",
-    "numberColor": "Muuttaa numeron ulkoasua. Se ei vaikuta peliin.",
+    "numberColor": "Muuttaa numeron ulkoasua. Se ei vaikuta peliin. Kun sääntö täsmää, numero vaihtaa väriä. Se muuttaa vain ulkoasua. «Yhtä suuri kuin» voittaa välit; välien kesken voittaa lähin arvo. Alla olevat hälytykset toimivat kuten ennenkin.",
     "baseColor": "Numeron väri, kun mikään sääntö ei päde.",
     "timerMode": "Alaslasku kulkee ajasta nollaan. Sekuntikello laskee ylös nollasta.",
-    "duration": "Kuinka kauan alaslasku kestää."
+    "duration": "Kuinka kauan alaslasku kestää.",
+    "operation": "Miten tämän elementin nopat yhdistetään yhdeksi tulokseksi (esimerkiksi laskemalla yhteen tai ottamalla suurin). Vaikuttaa vain tämän elementin noppiin, ei pöydän muihin elementteihin.",
+    "alerts": "Hälytys näkyy, kun laskurin arvo on täsmälleen se, esimerkiksi 0."
   }
 }

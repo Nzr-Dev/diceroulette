@@ -160,7 +160,12 @@
     "removeRule": "Quitar regla",
     "ruleClash": "Dos reglas del mismo tipo no pueden usar el mismo valor.",
     "ruleHelp": "Cuando una regla se cumple, el número cambia de color. Es solo estético. «Igual a» gana sobre los rangos; entre rangos, gana el valor más cercano. Los avisos de abajo funcionan como siempre.",
-    "addRule": "Añadir regla de color"
+    "addRule": "Añadir regla de color",
+    "fillColor": "Color de fondo",
+    "hexCode": "Código de color",
+    "copyCode": "Copiar código",
+    "copied": "Código copiado",
+    "highlightColorsLink": "Cambiar colores de resaltado"
   },
   "ops": {
     "sum": "Suma",
@@ -358,10 +363,10 @@
     "winner": "Pone un anillo al dado con el resultado más alto o más bajo, o a los dados que alcanzan la dificultad.",
     "critical": "Un dado que muestra este valor o más brilla con el color de crítico.",
     "fumble": "Un dado que muestra este valor o menos brilla con el color de pifia.",
-    "difficulty": "Número objetivo. La tirada es un éxito cuando el resultado final lo alcanza.",
+    "difficulty": "Número objetivo opcional. Si lo pones, tras cada tirada la app muestra «Éxito» cuando el resultado final es igual o mayor, y «Fallo» cuando es menor. También lo usa el resaltado del ganador si eliges «alcanzar la dificultad». Déjalo vacío para no mostrar éxito ni fallo.",
     "exclusion": "No repetir resultados: una cara que ya salió no puede volver a salir hasta que reinicies el elemento.",
     "noRepeat": "El sector que sale se quita hasta que reinicies la ruleta.",
-    "sectors": "Cada sector es un trozo de la ruleta. Ponle texto, un emoji opcional, un color y un peso.",
+    "sectors": "Cada sector es un trozo de la ruleta. Ponle texto, un emoji opcional, un color y un peso. Un sector con peso 2 sale el doble de veces que uno con peso 1. Sube de 1 en 1, pero puedes escribir decimales tú mismo (por ejemplo 0,5).",
     "bulkAdd": "Pega varios sectores de una vez, uno por línea.",
     "initial": "Valor con el que empieza el contador y al que vuelve al reiniciar.",
     "step": "Cuánto cambia el contador con cada toque en + o −. Si mantienes pulsado, se repite más rápido.",
@@ -369,9 +374,11 @@
     "max": "Valor más alto permitido. Déjalo vacío para no poner límite.",
     "allowNegative": "Permite que el contador baje de cero.",
     "allowDecimals": "Permite que el contador use decimales, como 0,5.",
-    "numberColor": "Cambia cómo se ve el número. No afecta al juego.",
+    "numberColor": "Cambia cómo se ve el número. No afecta al juego. Cuando una regla se cumple, el número cambia de color. Es solo estético. «Igual a» gana sobre los rangos; entre rangos, gana el valor más cercano. Los avisos de abajo funcionan como siempre.",
     "baseColor": "Color del número cuando no se aplica ninguna regla.",
     "timerMode": "La cuenta atrás baja desde un tiempo hasta cero. El cronómetro cuenta hacia arriba desde cero.",
-    "duration": "Cuánto dura la cuenta atrás."
+    "duration": "Cuánto dura la cuenta atrás.",
+    "operation": "Cómo se combinan los dados de este elemento en un solo resultado (por ejemplo, sumarlos o quedarse con el más alto). Solo afecta a los dados de este elemento, no a los demás elementos de la mesa.",
+    "alerts": "Un aviso aparece mientras el contador tiene exactamente ese valor, por ejemplo 0."
   }
 }

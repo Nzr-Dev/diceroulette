@@ -160,7 +160,12 @@
     "removeRule": "Remover regra",
     "ruleClash": "Duas regras do mesmo tipo não podem usar o mesmo valor.",
     "ruleHelp": "Quando uma regra se aplica, o número muda de cor. Só altera o aspeto. «Igual a» tem prioridade sobre os intervalos; entre intervalos, ganha o valor mais próximo. Os alertas abaixo funcionam como antes.",
-    "addRule": "Adicionar regra de cor"
+    "addRule": "Adicionar regra de cor",
+    "fillColor": "Cor de fundo",
+    "hexCode": "Código de cor",
+    "copyCode": "Copiar código",
+    "copied": "Código copiado",
+    "highlightColorsLink": "Alterar as cores de destaque"
   },
   "ops": {
     "sum": "Soma",
@@ -358,10 +363,10 @@
     "winner": "Coloca um anel no dado com o resultado mais alto ou mais baixo, ou nos dados que atingem a dificuldade.",
     "critical": "Um dado que mostre este valor ou mais brilha com a cor do crítico.",
     "fumble": "Um dado que mostre este valor ou menos brilha com a cor da falha crítica.",
-    "difficulty": "Número alvo. O lançamento é um sucesso quando o resultado final o atinge.",
+    "difficulty": "Número-alvo opcional. Se o definires, depois de cada lançamento a aplicação mostra «Sucesso» quando o resultado final é igual ou superior, e «Falha» quando é inferior. Também é usado pelo destaque do vencedor quando escolhes «Atinge a dificuldade». Deixa vazio para não mostrar sucesso nem falha.",
     "exclusion": "Sem repetições: uma face que já saiu não pode sair outra vez até repores o elemento.",
     "noRepeat": "O setor que sai é removido até repores a roleta.",
-    "sectors": "Cada setor é uma fatia da roleta. Dá-lhe uma etiqueta, um emoji opcional, uma cor e um peso.",
+    "sectors": "Cada setor é uma fatia da roleta. Dá-lhe uma etiqueta, um emoji opcional, uma cor e um peso. Um setor com peso 2 sai o dobro das vezes que um com peso 1. Sobe de 1 em 1, mas podes escrever decimais tu próprio (por exemplo 0,5).",
     "bulkAdd": "Cola vários setores de uma só vez, um por linha.",
     "initial": "Valor com que o contador começa e para o qual volta quando o repões.",
     "step": "Quanto o contador muda a cada toque em + ou −. Se mantiveres o botão premido, repete mais depressa.",
@@ -369,9 +374,11 @@
     "max": "Valor máximo permitido. Deixa vazio para não ter limite.",
     "allowNegative": "Permite que o contador desça abaixo de zero.",
     "allowDecimals": "Permite que o contador use casas decimais, como 0,5.",
-    "numberColor": "Muda o aspeto do número. Não afeta o jogo.",
+    "numberColor": "Muda o aspeto do número. Não afeta o jogo. Quando uma regra se aplica, o número muda de cor. Só altera o aspeto. «Igual a» tem prioridade sobre os intervalos; entre intervalos, ganha o valor mais próximo. Os alertas abaixo funcionam como antes.",
     "baseColor": "Cor do número quando nenhuma regra se aplica.",
     "timerMode": "A contagem decrescente vai de um tempo até zero. O cronómetro conta a partir de zero.",
-    "duration": "Quanto tempo dura a contagem decrescente."
+    "duration": "Quanto tempo dura a contagem decrescente.",
+    "operation": "Como os dados deste elemento se combinam num só resultado (por exemplo, somá-los ou ficar com o mais alto). Só afeta os dados deste elemento, não os outros elementos da mesa.",
+    "alerts": "Um alerta aparece enquanto o contador tiver exatamente esse valor, por exemplo 0."
   }
 }

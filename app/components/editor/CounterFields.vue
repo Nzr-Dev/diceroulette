@@ -55,23 +55,21 @@ function addAlert() {
         <div class="flex items-center gap-2">
           <USelect v-model="rule.op" :items="operatorItems" value-key="value" class="w-40" :aria-label="t('editor.ruleKind')" />
           <UInputNumber v-model="rule.value" class="w-28" :aria-label="t('editor.alertValue')" />
-          <input type="color" :value="rule.color" class="h-9 w-12 shrink-0 rounded border border-default bg-transparent p-0.5 cursor-pointer" :aria-label="t('editor.color')" @input="rule.color = ($event.target as HTMLInputElement).value" />
+          <EditorColorInput v-model="rule.color" :label="t('editor.color')" />
           <UButton icon="i-lucide-x" color="neutral" variant="ghost" class="ms-auto" :aria-label="t('editor.removeRule')" @click="draft.colorRules.splice(i, 1)" />
         </div>
         <p v-if="clashes(i)" role="alert" class="text-sm text-error">{{ t('editor.ruleClash') }}</p>
       </div>
-      <p class="text-sm text-muted">{{ t('editor.ruleHelp') }}</p>
       <UButton color="neutral" variant="outline" icon="i-lucide-plus" :label="t('editor.addRule')" :disabled="draft.colorRules.length >= LIMITS.maxAlertsPerCounter" @click="addRule" />
     </section>
 
     <section class="space-y-3">
-      <h3 class="font-semibold">{{ t('editor.alerts') }}</h3>
+      <EditorHeading :title="t('editor.alerts')" help-id="alerts" />
       <div v-for="(alert, i) in draft.alerts" :key="alert.id" class="flex items-center gap-2">
         <UInputNumber v-model="alert.value" class="w-28" :aria-label="t('editor.alertValue')" />
         <UInput v-model="alert.message" :placeholder="t('editor.alertMessage')" :aria-label="t('editor.alertMessage')" maxlength="100" class="flex-1 min-w-0" />
         <UButton icon="i-lucide-x" color="neutral" variant="ghost" :aria-label="t('editor.removeAlert')" @click="draft.alerts.splice(i, 1)" />
       </div>
-      <p class="text-sm text-muted">{{ t('editor.alertHelp') }}</p>
       <UButton color="neutral" variant="outline" icon="i-lucide-plus" :label="t('editor.addAlert')" :disabled="draft.alerts.length >= LIMITS.maxAlertsPerCounter" @click="addAlert" />
     </section>
   </div>

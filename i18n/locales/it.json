@@ -160,7 +160,12 @@
     "removeRule": "Rimuovi regola",
     "ruleClash": "Due regole dello stesso tipo non possono usare lo stesso valore.",
     "ruleHelp": "Quando una regola corrisponde, il numero cambia colore. Cambia solo l'aspetto. «Uguale a» ha la precedenza sugli intervalli; tra intervalli vince il valore più vicino. Gli avvisi qui sotto funzionano come prima.",
-    "addRule": "Aggiungi regola colore"
+    "addRule": "Aggiungi regola colore",
+    "fillColor": "Colore di sfondo",
+    "hexCode": "Codice colore",
+    "copyCode": "Copia il codice",
+    "copied": "Codice copiato",
+    "highlightColorsLink": "Cambia i colori di evidenziazione"
   },
   "ops": {
     "sum": "Somma",
@@ -358,10 +363,10 @@
     "winner": "Mette un anello sul dado con il risultato più alto o più basso, o sui dadi che raggiungono la difficoltà.",
     "critical": "Un dado che mostra questo valore o più brilla con il colore del critico.",
     "fumble": "Un dado che mostra questo valore o meno brilla con il colore del fallimento critico.",
-    "difficulty": "Numero obiettivo. Il tiro è un successo quando il risultato finale lo raggiunge.",
+    "difficulty": "Numero obiettivo facoltativo. Se lo imposti, dopo ogni lancio l'app mostra «Successo» quando il risultato finale è pari o superiore, e «Fallimento» quando è inferiore. Viene usato anche dall'evidenziazione del vincitore quando scegli «Raggiunge la difficoltà». Lascialo vuoto per non mostrare né successo né fallimento.",
     "exclusion": "Niente ripetizioni: una faccia già uscita non può uscire di nuovo finché non reimposti l'elemento.",
     "noRepeat": "Il settore estratto viene rimosso finché non reimposti la ruota.",
-    "sectors": "Ogni settore è una fetta della ruota. Dagli un'etichetta, un'emoji facoltativa, un colore e un peso.",
+    "sectors": "Ogni settore è una fetta della ruota. Dagli un'etichetta, un'emoji facoltativa, un colore e un peso. Un settore con peso 2 esce il doppio delle volte di uno con peso 1. Sale di 1 in 1, ma puoi scrivere tu stesso i decimali (per esempio 0,5).",
     "bulkAdd": "Incolla più settori in una volta, uno per riga.",
     "initial": "Valore da cui parte il contatore e a cui torna quando lo reimposti.",
     "step": "Di quanto cambia il contatore a ogni tocco su + o −. Tenendo premuto il pulsante si ripete più velocemente.",
@@ -369,9 +374,11 @@
     "max": "Valore massimo consentito. Lascia vuoto per nessun limite.",
     "allowNegative": "Permette al contatore di scendere sotto zero.",
     "allowDecimals": "Permette al contatore di usare i decimali, come 0,5.",
-    "numberColor": "Cambia l'aspetto del numero. Non influisce sul gioco.",
+    "numberColor": "Cambia l'aspetto del numero. Non influisce sul gioco. Quando una regola corrisponde, il numero cambia colore. Cambia solo l'aspetto. «Uguale a» ha la precedenza sugli intervalli; tra intervalli vince il valore più vicino. Gli avvisi qui sotto funzionano come prima.",
     "baseColor": "Colore del numero quando nessuna regola si applica.",
     "timerMode": "Il conto alla rovescia va da un tempo fino a zero. Il cronometro conta in avanti da zero.",
-    "duration": "Quanto dura il conto alla rovescia."
+    "duration": "Quanto dura il conto alla rovescia.",
+    "operation": "Come i dadi di questo elemento vengono combinati in un unico risultato (per esempio sommarli o prendere il più alto). Riguarda solo i dadi di questo elemento, non gli altri elementi del tavolo.",
+    "alerts": "Un avviso compare finché il contatore ha esattamente quel valore, per esempio 0."
   }
 }
