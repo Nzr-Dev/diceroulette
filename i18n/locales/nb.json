@@ -165,7 +165,12 @@
     "hexCode": "Fargekode",
     "copyCode": "Kopier kode",
     "copied": "Koden er kopiert",
-    "highlightColorsLink": "Endre uthevingsfarger"
+    "highlightColorsLink": "Endre uthevingsfarger",
+    "useDifficulty": "Bruk vanskelighetsgrad",
+    "difficultyTarget": "Målnummer",
+    "difficultyRule": "Suksess når resultatet er",
+    "difficultyAtLeast": "Lik eller høyere",
+    "difficultyAtMost": "Lik eller lavere"
   },
   "ops": {
     "sum": "Summer",
@@ -363,7 +368,7 @@
     "winner": "Setter en ring på terningen med høyest eller lavest resultat, eller på terningene som når vanskelighetsgraden.",
     "critical": "En terning som viser denne verdien eller høyere gløder med kritisk farge.",
     "fumble": "En terning som viser denne verdien eller lavere gløder med bom-fargen.",
-    "difficulty": "Valgfritt målnummer. Hvis du angir det, viser appen etter hvert kast «Suksess» når sluttresultatet er lik eller høyere enn det, og «Mislyktes» når det er lavere. Det brukes også av vinneruthevingen når du velger «Når vanskelighetsgraden». La feltet stå tomt for å ikke vise suksess eller mislykket.",
+    "difficulty": "Slå på for å angi et målnummer. Etter hvert kast viser appen «Suksess» eller «Mislyktes» avhengig av regelen du velger: resultat lik eller høyere enn målet, eller lik eller lavere. Vinneruthevingen kan også bruke det når du velger «Når vanskelighetsgraden». Slå av for å ikke vise suksess eller mislykket.",
     "exclusion": "Ingen gjentakelser: en side som har kommet opp, kan ikke komme opp igjen før du tilbakestiller elementet.",
     "noRepeat": "Sektoren som kommer opp, fjernes til du tilbakestiller hjulet.",
     "sectors": "Hver sektor er en del av hjulet. Gi den en tekst, en valgfri emoji, en farge og en vekt. En sektor med vekt 2 kommer opp dobbelt så ofte som en med vekt 1. Det går opp med 1, men du kan selv skrive desimaler (for eksempel 0,5).",

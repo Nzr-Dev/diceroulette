@@ -165,7 +165,12 @@
     "hexCode": "Värikoodi",
     "copyCode": "Kopioi koodi",
     "copied": "Koodi kopioitu",
-    "highlightColorsLink": "Muuta korostusvärejä"
+    "highlightColorsLink": "Muuta korostusvärejä",
+    "useDifficulty": "Käytä vaikeustasoa",
+    "difficultyTarget": "Tavoiteluku",
+    "difficultyRule": "Onnistui, kun tulos on",
+    "difficultyAtLeast": "Yhtä suuri tai suurempi",
+    "difficultyAtMost": "Yhtä suuri tai pienempi"
   },
   "ops": {
     "sum": "Summa",
@@ -363,7 +368,7 @@
     "winner": "Asettaa kehyksen nopalle, jolla on suurin tai pienin tulos, tai nopille, jotka yltävät vaikeustasoon.",
     "critical": "Noppa, joka näyttää tämän arvon tai suuremman, hehkuu kriittisen värillä.",
     "fumble": "Noppa, joka näyttää tämän arvon tai pienemmän, hehkuu munauksen värillä.",
-    "difficulty": "Valinnainen tavoiteluku. Jos asetat sen, sovellus näyttää jokaisen heiton jälkeen ”Onnistui”, kun lopputulos on yhtä suuri tai suurempi, ja ”Epäonnistui”, kun se on pienempi. Voittajan korostus käyttää sitä myös, kun valitset ”Yltää vaikeustasoon”. Jätä tyhjäksi, jos et halua näyttää onnistumista tai epäonnistumista.",
+    "difficulty": "Ota käyttöön asettaaksesi tavoiteluvun. Jokaisen heiton jälkeen sovellus näyttää ”Onnistui” tai ”Epäonnistui” valitsemasi säännön mukaan: tulos on yhtä suuri tai suurempi kuin tavoiteluku, tai yhtä suuri tai pienempi. Voittajan korostus voi käyttää sitä myös, kun valitset ”Yltää vaikeustasoon”. Poista käytöstä, jos et halua näyttää onnistumista tai epäonnistumista.",
     "exclusion": "Ei toistoja: tullut silmäluku ei voi tulla uudelleen, ennen kuin nollaat elementin.",
     "noRepeat": "Arvottu sektori poistetaan, kunnes nollaat pyörän.",
     "sectors": "Jokainen sektori on pyörän siivu. Anna sille nimi, valinnainen emoji, väri ja paino. Lohko, jonka paino on 2, tulee kaksi kertaa useammin kuin lohko, jonka paino on 1. Arvo muuttuu yhden kerrallaan, mutta voit kirjoittaa desimaalit itse (esimerkiksi 0,5).",

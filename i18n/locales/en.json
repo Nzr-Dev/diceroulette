@@ -165,7 +165,12 @@
     "hexCode": "Color code",
     "copyCode": "Copy code",
     "copied": "Code copied",
-    "highlightColorsLink": "Change highlight colors"
+    "highlightColorsLink": "Change highlight colors",
+    "useDifficulty": "Use difficulty",
+    "difficultyTarget": "Target number",
+    "difficultyRule": "Success when the result is",
+    "difficultyAtLeast": "Equal or higher",
+    "difficultyAtMost": "Equal or lower"
   },
   "ops": {
     "sum": "Sum",
@@ -363,7 +368,7 @@
     "winner": "Puts a ring on the die with the highest or lowest result, or on the dice that reach the difficulty.",
     "critical": "A die showing this value or higher glows with the critical color.",
     "fumble": "A die showing this value or lower glows with the fumble color.",
-    "difficulty": "Optional target number. If you set it, after each roll the app shows «Success» when the final result is equal to or higher than it, and «Failed» when it is lower. It is also used by the winner highlight when you choose «reach the difficulty». Leave it empty to show no success or failure.",
+    "difficulty": "Turn it on to set a target number. After each roll the app shows «Success» or «Failed» depending on the rule you choose: result equal or higher than the target, or equal or lower. The winner highlight can also use it when you choose «reach the difficulty». Turn it off to show no success or failure.",
     "exclusion": "Do not repeat results: a face that has come out cannot come out again until you reset the element.",
     "noRepeat": "The sector that comes out is removed until you reset the wheel.",
     "sectors": "Each sector is a slice of the wheel. Give it a label, an optional emoji, a color and a weight. A sector with weight 2 comes out twice as often as one with weight 1. It goes up by 1, but you can type decimals yourself (for example 0.5).",

@@ -92,7 +92,8 @@ export function rollDice(element: DiceElement, options: RollOptions = {}): RollO
     results: flagged,
     raw,
     total,
-    difficultyMet: difficulty !== undefined && total !== null ? total >= difficulty : null,
+    difficultyMet:
+      difficulty !== undefined && total !== null ? (element.highlights.difficultyMode === 'atMost' ? total <= difficulty : total >= difficulty) : null,
     ...(error && { error }),
   }
 

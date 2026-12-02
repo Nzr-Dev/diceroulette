@@ -165,7 +165,12 @@
     "hexCode": "Färgkod",
     "copyCode": "Kopiera kod",
     "copied": "Koden kopierades",
-    "highlightColorsLink": "Ändra markeringsfärger"
+    "highlightColorsLink": "Ändra markeringsfärger",
+    "useDifficulty": "Använd svårighetsgrad",
+    "difficultyTarget": "Målvärde",
+    "difficultyRule": "Lyckat när resultatet är",
+    "difficultyAtLeast": "Lika med eller högre",
+    "difficultyAtMost": "Lika med eller lägre"
   },
   "ops": {
     "sum": "Summa",
@@ -363,7 +368,7 @@
     "winner": "Sätter en ring på tärningen med högst eller lägst resultat, eller på de tärningar som når svårighetsgraden.",
     "critical": "En tärning som visar det här värdet eller högre lyser med färgen för kritisk träff.",
     "fumble": "En tärning som visar det här värdet eller lägre lyser med färgen för kritiskt misslyckande.",
-    "difficulty": "Valfritt målvärde. Om du anger det visar appen efter varje kast ”Lyckat” när slutresultatet är lika med eller högre än värdet och ”Misslyckat” när det är lägre. Det används också av vinnarmarkeringen när du väljer ”Når svårighetsgraden”. Lämna tomt för att inte visa lyckat eller misslyckat.",
+    "difficulty": "Slå på för att ange ett målvärde. Efter varje kast visar appen ”Lyckat” eller ”Misslyckat” beroende på regeln du väljer: resultatet är lika med eller högre än målvärdet, eller lika med eller lägre. Vinnarmarkeringen kan också använda det när du väljer ”Når svårighetsgraden”. Slå av för att inte visa lyckat eller misslyckat.",
     "exclusion": "Inga upprepningar: en sida som redan kommit upp kan inte komma upp igen förrän du återställer elementet.",
     "noRepeat": "Sektorn som kommer upp tas bort tills du återställer hjulet.",
     "sectors": "Varje sektor är en tårtbit av hjulet. Ge den en etikett, en valfri emoji, en färg och en vikt. En sektor med vikt 2 kommer upp dubbelt så ofta som en med vikt 1. Det ökar med 1, men du kan skriva decimaler själv (till exempel 0,5).",

@@ -165,7 +165,12 @@
     "hexCode": "Farbcode",
     "copyCode": "Code kopieren",
     "copied": "Code kopiert",
-    "highlightColorsLink": "Hervorhebungsfarben ändern"
+    "highlightColorsLink": "Hervorhebungsfarben ändern",
+    "useDifficulty": "Schwierigkeit verwenden",
+    "difficultyTarget": "Zielwert",
+    "difficultyRule": "Erfolg, wenn das Ergebnis",
+    "difficultyAtLeast": "Gleich oder höher",
+    "difficultyAtMost": "Gleich oder niedriger"
   },
   "ops": {
     "sum": "Summe",
@@ -363,7 +368,7 @@
     "winner": "Setzt einen Ring auf den Würfel mit dem höchsten oder niedrigsten Ergebnis oder auf die Würfel, die den Schwierigkeitsgrad erreichen.",
     "critical": "Ein Würfel, der diesen Wert oder mehr zeigt, leuchtet in der Farbe für kritische Treffer.",
     "fumble": "Ein Würfel, der diesen Wert oder weniger zeigt, leuchtet in der Farbe für Patzer.",
-    "difficulty": "Optionaler Zielwert. Wenn du ihn festlegst, zeigt die App nach jedem Wurf «Erfolg», wenn das Endergebnis gleich oder höher ist, und «Fehlschlag», wenn es niedriger ist. Er wird auch von der Gewinner-Hervorhebung verwendet, wenn du «Erreicht die Schwierigkeit» wählst. Lass das Feld leer, um weder Erfolg noch Fehlschlag anzuzeigen.",
+    "difficulty": "Aktiviere es, um einen Zielwert festzulegen. Nach jedem Wurf zeigt die App «Erfolg» oder «Fehlschlag», je nach gewählter Regel: Ergebnis gleich oder höher als der Zielwert oder gleich oder niedriger. Die Gewinner-Hervorhebung kann ihn ebenfalls verwenden, wenn du «Erreicht die Schwierigkeit» wählst. Schalte es aus, um weder Erfolg noch Fehlschlag anzuzeigen.",
     "exclusion": "Keine Wiederholungen: Eine Seite, die gefallen ist, kann erst wieder fallen, wenn du das Element zurücksetzt.",
     "noRepeat": "Der gezogene Sektor wird entfernt, bis du das Rad zurücksetzt.",
     "sectors": "Jeder Sektor ist ein Stück des Rads. Gib ihm eine Beschriftung, ein optionales Emoji, eine Farbe und eine Gewichtung. Ein Sektor mit Gewicht 2 kommt doppelt so oft wie einer mit Gewicht 1. Es geht in Schritten von 1, aber du kannst selbst Dezimalzahlen eingeben (zum Beispiel 0,5).",

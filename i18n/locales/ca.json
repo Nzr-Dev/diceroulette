@@ -165,7 +165,12 @@
     "hexCode": "Codi de color",
     "copyCode": "Copia el codi",
     "copied": "Codi copiat",
-    "highlightColorsLink": "Canvia els colors de ressaltat"
+    "highlightColorsLink": "Canvia els colors de ressaltat",
+    "useDifficulty": "Usa la dificultat",
+    "difficultyTarget": "Número objectiu",
+    "difficultyRule": "Èxit quan el resultat és",
+    "difficultyAtLeast": "Igual o superior",
+    "difficultyAtMost": "Igual o inferior"
   },
   "ops": {
     "sum": "Suma",
@@ -363,7 +368,7 @@
     "winner": "Posa un anell al dau amb el resultat més alt o més baix, o als daus que arriben a la dificultat.",
     "critical": "Un dau que mostra aquest valor o més alt brilla amb el color de crític.",
     "fumble": "Un dau que mostra aquest valor o més baix brilla amb el color de pífia.",
-    "difficulty": "Número objectiu opcional. Si l'estableixes, després de cada tirada l'aplicació mostra «Èxit» quan el resultat final és igual o superior, i «Fallada» quan és inferior. També l'utilitza el ressaltat del guanyador quan tries «Arriba a la dificultat». Deixa-ho buit per no mostrar èxit ni fallada.",
+    "difficulty": "Activa-ho per establir un número objectiu. Després de cada tirada l'aplicació mostra «Èxit» o «Fallada» segons la regla que triïs: resultat igual o superior a l'objectiu, o igual o inferior. També l'utilitza el ressaltat del guanyador quan tries «Arriba a la dificultat». Desactiva-ho per no mostrar èxit ni fallada.",
     "exclusion": "No repeteixis resultats: una cara que ha sortit no pot tornar a sortir fins que reinicieu l'element.",
     "noRepeat": "El sector que surt s'elimina fins que reinicieu la ruleta.",
     "sectors": "Cada sector és una porció de la ruleta. Dona-li una etiqueta, un emoji opcional, un color i un pes. Un sector amb pes 2 surt el doble de vegades que un amb pes 1. Puja d'1 en 1, però pots escriure decimals tu mateix (per exemple 0,5).",

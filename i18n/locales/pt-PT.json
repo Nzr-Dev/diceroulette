@@ -165,7 +165,12 @@
     "hexCode": "Código de cor",
     "copyCode": "Copiar código",
     "copied": "Código copiado",
-    "highlightColorsLink": "Alterar as cores de destaque"
+    "highlightColorsLink": "Alterar as cores de destaque",
+    "useDifficulty": "Usar dificuldade",
+    "difficultyTarget": "Número-alvo",
+    "difficultyRule": "Sucesso quando o resultado é",
+    "difficultyAtLeast": "Igual ou superior",
+    "difficultyAtMost": "Igual ou inferior"
   },
   "ops": {
     "sum": "Soma",
@@ -363,7 +368,7 @@
     "winner": "Coloca um anel no dado com o resultado mais alto ou mais baixo, ou nos dados que atingem a dificuldade.",
     "critical": "Um dado que mostre este valor ou mais brilha com a cor do crítico.",
     "fumble": "Um dado que mostre este valor ou menos brilha com a cor da falha crítica.",
-    "difficulty": "Número-alvo opcional. Se o definires, depois de cada lançamento a aplicação mostra «Sucesso» quando o resultado final é igual ou superior, e «Falha» quando é inferior. Também é usado pelo destaque do vencedor quando escolhes «Atinge a dificuldade». Deixa vazio para não mostrar sucesso nem falha.",
+    "difficulty": "Ativa para definir um número-alvo. Depois de cada lançamento, a aplicação mostra «Sucesso» ou «Falha» conforme a regra que escolheres: resultado igual ou superior ao alvo, ou igual ou inferior. O destaque do vencedor também o pode usar quando escolhes «Atinge a dificuldade». Desativa para não mostrar sucesso nem falha.",
     "exclusion": "Sem repetições: uma face que já saiu não pode sair outra vez até repores o elemento.",
     "noRepeat": "O setor que sai é removido até repores a roleta.",
     "sectors": "Cada setor é uma fatia da roleta. Dá-lhe uma etiqueta, um emoji opcional, uma cor e um peso. Um setor com peso 2 sai o dobro das vezes que um com peso 1. Sobe de 1 em 1, mas podes escrever decimais tu próprio (por exemplo 0,5).",

@@ -165,7 +165,12 @@
     "hexCode": "Litakóði",
     "copyCode": "Afrita kóða",
     "copied": "Kóði afritaður",
-    "highlightColorsLink": "Breyta áherslulitum"
+    "highlightColorsLink": "Breyta áherslulitum",
+    "useDifficulty": "Nota erfiðleikastig",
+    "difficultyTarget": "Markatala",
+    "difficultyRule": "Árangur þegar niðurstaðan er",
+    "difficultyAtLeast": "Jöfn eða hærri",
+    "difficultyAtMost": "Jöfn eða lægri"
   },
   "ops": {
     "sum": "Summa",
@@ -363,7 +368,7 @@
     "winner": "Setur hring á teninginn með hæstu eða lægstu niðurstöðuna, eða á teningana sem ná erfiðleikastiginu.",
     "critical": "Teningur sem sýnir þetta gildi eða hærra ljómar í lit krítísks kasts.",
     "fumble": "Teningur sem sýnir þetta gildi eða lægra ljómar í lit klúðurs.",
-    "difficulty": "Valfrjáls markatala. Ef þú stillir hana sýnir forritið eftir hvert kast „Árangur“ þegar lokaniðurstaðan er jöfn henni eða hærri og „Mistókst“ þegar hún er lægri. Hún er einnig notuð við auðkenningu sigurvegara þegar þú velur „Nær erfiðleikastigi“. Skildu reitinn eftir auðan til að sýna hvorki árangur né mistök.",
+    "difficulty": "Kveiktu á þessu til að stilla markatölu. Eftir hvert kast sýnir forritið „Árangur“ eða „Mistókst“ eftir þeirri reglu sem þú velur: niðurstaða jöfn markatölunni eða hærri, eða jöfn henni eða lægri. Auðkenning sigurvegara getur einnig notað hana þegar þú velur „Nær erfiðleikastigi“. Slökktu á þessu til að sýna hvorki árangur né mistök.",
     "exclusion": "Engar endurtekningar: hlið sem hefur komið upp getur ekki komið aftur fyrr en þú endurstillir hlutinn.",
     "noRepeat": "Reiturinn sem kemur upp er fjarlægður þar til þú endurstillir hjólið.",
     "sectors": "Hver reitur er sneið af hjólinu. Gefðu honum heiti, valfrjálst emoji, lit og vægi. Geiri með vægi 2 kemur upp tvisvar sinnum oftar en geiri með vægi 1. Hækkar um 1, en þú getur sjálf(ur) skrifað tugabrot (til dæmis 0,5).",

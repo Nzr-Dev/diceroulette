@@ -38,7 +38,7 @@ export function computeHighlights(dice: readonly DieInfo[], highlights: Highligh
       winnerTest = (value) => value === best
     } else if (highlights.difficulty !== undefined) {
       const target = highlights.difficulty
-      winnerTest = (value) => value >= target
+      winnerTest = highlights.difficultyMode === 'atMost' ? (value) => value <= target : (value) => value >= target
     }
   }
 

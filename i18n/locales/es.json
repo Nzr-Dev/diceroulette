@@ -165,7 +165,12 @@
     "hexCode": "Código de color",
     "copyCode": "Copiar código",
     "copied": "Código copiado",
-    "highlightColorsLink": "Cambiar colores de resaltado"
+    "highlightColorsLink": "Cambiar colores de resaltado",
+    "useDifficulty": "Usar dificultad",
+    "difficultyTarget": "Número objetivo",
+    "difficultyRule": "Éxito cuando el resultado es",
+    "difficultyAtLeast": "Igual o mayor",
+    "difficultyAtMost": "Igual o menor"
   },
   "ops": {
     "sum": "Suma",
@@ -363,7 +368,7 @@
     "winner": "Pone un anillo al dado con el resultado más alto o más bajo, o a los dados que alcanzan la dificultad.",
     "critical": "Un dado que muestra este valor o más brilla con el color de crítico.",
     "fumble": "Un dado que muestra este valor o menos brilla con el color de pifia.",
-    "difficulty": "Número objetivo opcional. Si lo pones, tras cada tirada la app muestra «Éxito» cuando el resultado final es igual o mayor, y «Fallo» cuando es menor. También lo usa el resaltado del ganador si eliges «alcanzar la dificultad». Déjalo vacío para no mostrar éxito ni fallo.",
+    "difficulty": "Actívala para fijar un número objetivo. Tras cada tirada la app muestra «Éxito» o «Fallo» según la regla que elijas: resultado igual o mayor que el objetivo, o igual o menor. El resaltado del ganador también la usa si eliges «alcanzar la dificultad». Desactívala para no mostrar éxito ni fallo.",
     "exclusion": "No repetir resultados: una cara que ya salió no puede volver a salir hasta que reinicies el elemento.",
     "noRepeat": "El sector que sale se quita hasta que reinicies la ruleta.",
     "sectors": "Cada sector es un trozo de la ruleta. Ponle texto, un emoji opcional, un color y un peso. Un sector con peso 2 sale el doble de veces que uno con peso 1. Sube de 1 en 1, pero puedes escribir decimales tú mismo (por ejemplo 0,5).",

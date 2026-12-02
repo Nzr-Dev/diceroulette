@@ -27,6 +27,15 @@ function removeGroupHere(id: string) {
 function addModifier() {
   if (draft.value.modifiers.length < LIMITS.maxModifiersPerElement) draft.value.modifiers.push({ id: crypto.randomUUID(), label: '', value: 1, enabled: true })
 }
+const difficultyItems = computed(() => [
+  { value: 'atLeast', label: t('editor.difficultyAtLeast') },
+  { value: 'atMost', label: t('editor.difficultyAtMost') },
+])
+/** The difficulty is on while it has a number. Turning it off removes the number, so no success or failure shows up. */
+const difficultyOn = computed(() => draft.value.highlights.difficulty !== undefined)
+function setDifficulty(on: boolean) {
+  draft.value.highlights.difficulty = on ? (draft.value.highlights.difficulty ?? 10) : undefined
+}
 const optional = (v: number | null | undefined) => v ?? undefined
 </script>
 
@@ -92,7 +101,7 @@ const optional = (v: number | null | undefined) => v ?? undefined
     <!-- Highlights -->
     <section class="space-y-3">
       <EditorHeading :title="t('editor.highlights')" help-id="highlights" />
-      <UButton size="xs" color="neutral" variant="link" icon="i-lucide-palette" class="px-0" :label="t('editor.highlightColorsLink')" @click="settingsOpen = true" />
+      <UButton block color="neutral" variant="outline" icon="i-lucide-palette" trailing-icon="i-lucide-chevron-right" class="justify-start" :label="t('editor.highlightColorsLink')" @click="settingsOpen = true" />
 
       <div class="flex items-center gap-3">
         <EditorSwitch v-model="draft.highlights.winner.enabled" :label="t('editor.winner')" help-id="winner" />
@@ -120,12 +129,17 @@ const optional = (v: number | null | undefined) => v ?? undefined
           @update:model-value="(v: number | null | undefined) => (draft.highlights.fumble.value = optional(v))"
         />
       </div>
-      <EditorField :label="t('editor.difficulty')" :help-id="'difficulty'">
-        <UInputNumber
-          :model-value="draft.highlights.difficulty ?? undefined"
-          @update:model-value="(v: number | null | undefined) => (draft.highlights.difficulty = optional(v))"
-        />
-      </EditorField>
+      <div class="space-y-2">
+        <EditorSwitch :model-value="difficultyOn" :label="t('editor.useDifficulty')" help-id="difficulty" @update:model-value="setDifficulty" />
+        <div v-if="difficultyOn" class="grid grid-cols-2 gap-3 ps-1">
+          <EditorField :label="t('editor.difficultyTarget')">
+            <UInputNumber :model-value="draft.highlights.difficulty ?? 0" class="w-full" @update:model-value="(v: number | null | undefined) => (draft.highlights.difficulty = v ?? 0)" />
+          </EditorField>
+          <EditorField :label="t('editor.difficultyRule')">
+            <USelect v-model="draft.highlights.difficultyMode" :items="difficultyItems" value-key="value" class="w-full" />
+          </EditorField>
+        </div>
+      </div>
     </section>
 
     <!-- Exclusion -->

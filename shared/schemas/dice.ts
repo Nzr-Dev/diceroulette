@@ -40,6 +40,8 @@ export const modifierSchema = z.object({
 
 export const OPERATIONS = ['sum', 'subtract', 'multiply', 'divide', 'max', 'min', 'average'] as const
 
+export const DIFFICULTY_MODES = ['atLeast', 'atMost'] as const
+
 export const WINNER_MODES = ['highest', 'lowest', 'success'] as const
 
 const toggleWithValueSchema = z.object({
@@ -57,6 +59,8 @@ export const highlightsSchema = z.object({
     .prefault({}),
   /** Target number for the «success» mode and for comparing against a difficulty. */
   difficulty: z.number().optional(),
+  /** Success when the result is equal or higher (default) or equal or lower than the difficulty. */
+  difficultyMode: z.enum(DIFFICULTY_MODES).default('atLeast'),
   critical: toggleWithValueSchema.prefault({}),
   fumble: toggleWithValueSchema.prefault({}),
 })

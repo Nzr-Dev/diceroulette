@@ -165,7 +165,12 @@
     "hexCode": "Kod koloru",
     "copyCode": "Kopiuj kod",
     "copied": "Skopiowano kod",
-    "highlightColorsLink": "Zmień kolory wyróżnienia"
+    "highlightColorsLink": "Zmień kolory wyróżnienia",
+    "useDifficulty": "Użyj poziomu trudności",
+    "difficultyTarget": "Liczba docelowa",
+    "difficultyRule": "Sukces, gdy wynik jest",
+    "difficultyAtLeast": "Równy lub wyższy",
+    "difficultyAtMost": "Równy lub niższy"
   },
   "ops": {
     "sum": "Suma",
@@ -363,7 +368,7 @@
     "winner": "Obwódka na kości z najwyższym lub najniższym wynikiem albo na kościach, które osiągnęły trudność.",
     "critical": "Kość z tą wartością lub wyższą świeci kolorem trafienia krytycznego.",
     "fumble": "Kość z tą wartością lub niższą świeci kolorem pecha.",
-    "difficulty": "Opcjonalna liczba docelowa. Jeśli ją ustawisz, po każdym rzucie aplikacja pokaże «Sukces», gdy wynik końcowy jest równy lub wyższy, oraz «Porażka», gdy jest niższy. Używa jej także wyróżnienie zwycięzcy, gdy wybierzesz «Osiąga poziom trudności». Zostaw puste, aby nie pokazywać sukcesu ani porażki.",
+    "difficulty": "Włącz, aby ustawić liczbę docelową. Po każdym rzucie aplikacja pokaże «Sukces» lub «Porażka» zależnie od wybranej reguły: wynik równy lub wyższy od liczby docelowej albo równy lub niższy. Może jej użyć także wyróżnienie zwycięzcy, gdy wybierzesz «Osiąga poziom trudności». Wyłącz, aby nie pokazywać sukcesu ani porażki.",
     "exclusion": "Bez powtórzeń: ścianka, która wypadła, nie wypadnie ponownie, dopóki nie zresetujesz elementu.",
     "noRepeat": "Sektor, który wypadnie, jest usuwany, dopóki nie zresetujesz koła.",
     "sectors": "Każdy sektor to wycinek koła. Nadaj mu etykietę, opcjonalne emoji, kolor i wagę. Sektor z wagą 2 wypada dwa razy częściej niż sektor z wagą 1. Zmienia się co 1, ale możesz sam wpisać ułamki (na przykład 0,5).",

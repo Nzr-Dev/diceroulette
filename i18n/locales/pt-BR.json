@@ -165,7 +165,12 @@
     "hexCode": "Código da cor",
     "copyCode": "Copiar código",
     "copied": "Código copiado",
-    "highlightColorsLink": "Alterar as cores de destaque"
+    "highlightColorsLink": "Alterar as cores de destaque",
+    "useDifficulty": "Usar dificuldade",
+    "difficultyTarget": "Número-alvo",
+    "difficultyRule": "Sucesso quando o resultado é",
+    "difficultyAtLeast": "Igual ou maior",
+    "difficultyAtMost": "Igual ou menor"
   },
   "ops": {
     "sum": "Soma",
@@ -363,7 +368,7 @@
     "winner": "Coloca um anel no dado com o maior ou o menor resultado, ou nos dados que alcançam a dificuldade.",
     "critical": "Um dado que mostre este valor ou mais brilha com a cor do crítico.",
     "fumble": "Um dado que mostre este valor ou menos brilha com a cor da falha crítica.",
-    "difficulty": "Número-alvo opcional. Se você definir, depois de cada rolagem o app mostra «Sucesso» quando o resultado final é igual ou maior, e «Falha» quando é menor. Ele também é usado pelo destaque do vencedor quando você escolhe «Atinge a dificuldade». Deixe vazio para não mostrar sucesso nem falha.",
+    "difficulty": "Ative para definir um número-alvo. Depois de cada rolagem, o app mostra «Sucesso» ou «Falha» conforme a regra que você escolher: resultado igual ou maior que o alvo, ou igual ou menor. O destaque do vencedor também pode usá-lo quando você escolhe «Atinge a dificuldade». Desative para não mostrar sucesso nem falha.",
     "exclusion": "Sem repetições: uma face que já saiu não pode sair de novo até você redefinir o elemento.",
     "noRepeat": "O setor sorteado é removido até você redefinir a roleta.",
     "sectors": "Cada setor é uma fatia da roleta. Dê a ele um rótulo, um emoji opcional, uma cor e um peso. Um setor com peso 2 sai o dobro de vezes que um com peso 1. Sobe de 1 em 1, mas você pode digitar decimais (por exemplo 0,5).",

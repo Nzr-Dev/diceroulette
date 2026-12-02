@@ -165,7 +165,12 @@
     "hexCode": "Codice colore",
     "copyCode": "Copia il codice",
     "copied": "Codice copiato",
-    "highlightColorsLink": "Cambia i colori di evidenziazione"
+    "highlightColorsLink": "Cambia i colori di evidenziazione",
+    "useDifficulty": "Usa la difficoltà",
+    "difficultyTarget": "Numero obiettivo",
+    "difficultyRule": "Successo quando il risultato è",
+    "difficultyAtLeast": "Pari o superiore",
+    "difficultyAtMost": "Pari o inferiore"
   },
   "ops": {
     "sum": "Somma",
@@ -363,7 +368,7 @@
     "winner": "Mette un anello sul dado con il risultato più alto o più basso, o sui dadi che raggiungono la difficoltà.",
     "critical": "Un dado che mostra questo valore o più brilla con il colore del critico.",
     "fumble": "Un dado che mostra questo valore o meno brilla con il colore del fallimento critico.",
-    "difficulty": "Numero obiettivo facoltativo. Se lo imposti, dopo ogni lancio l'app mostra «Successo» quando il risultato finale è pari o superiore, e «Fallimento» quando è inferiore. Viene usato anche dall'evidenziazione del vincitore quando scegli «Raggiunge la difficoltà». Lascialo vuoto per non mostrare né successo né fallimento.",
+    "difficulty": "Attivala per impostare un numero obiettivo. Dopo ogni lancio l'app mostra «Successo» o «Fallimento» in base alla regola che scegli: risultato pari o superiore all'obiettivo, oppure pari o inferiore. Può usarla anche l'evidenziazione del vincitore quando scegli «Raggiunge la difficoltà». Disattivala per non mostrare né successo né fallimento.",
     "exclusion": "Niente ripetizioni: una faccia già uscita non può uscire di nuovo finché non reimposti l'elemento.",
     "noRepeat": "Il settore estratto viene rimosso finché non reimposti la ruota.",
     "sectors": "Ogni settore è una fetta della ruota. Dagli un'etichetta, un'emoji facoltativa, un colore e un peso. Un settore con peso 2 esce il doppio delle volte di uno con peso 1. Sale di 1 in 1, ma puoi scrivere tu stesso i decimali (per esempio 0,5).",

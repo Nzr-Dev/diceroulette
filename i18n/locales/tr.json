@@ -165,7 +165,12 @@
     "hexCode": "Renk kodu",
     "copyCode": "Kodu kopyala",
     "copied": "Kod kopyalandı",
-    "highlightColorsLink": "Vurgu renklerini değiştir"
+    "highlightColorsLink": "Vurgu renklerini değiştir",
+    "useDifficulty": "Zorluğu kullan",
+    "difficultyTarget": "Hedef sayı",
+    "difficultyRule": "Başarılı sayılma koşulu",
+    "difficultyAtLeast": "Eşit veya yüksek",
+    "difficultyAtMost": "Eşit veya düşük"
   },
   "ops": {
     "sum": "Topla",
@@ -363,7 +368,7 @@
     "winner": "En yüksek ya da en düşük sonucu veren zara, ya da zorluğa ulaşan zarlara halka koyar.",
     "critical": "Bu değeri ya da daha yükseğini gösteren zar, kritik renkle parlar.",
     "fumble": "Bu değeri ya da daha düşüğünü gösteren zar, kritik başarısızlık rengiyle parlar.",
-    "difficulty": "İsteğe bağlı hedef sayı. Belirlersen, her atıştan sonra uygulama son sonuç bu sayıya eşit veya ondan yüksekse «Başarılı», düşükse «Başarısız» gösterir. «Zorluğa ulaşan» seçeneğini seçtiğinde kazananı vurgulama da bunu kullanır. Başarı veya başarısızlık gösterilmesin istiyorsan boş bırak.",
+    "difficulty": "Hedef sayı belirlemek için aç. Her atıştan sonra uygulama, seçtiğin kurala göre «Başarılı» veya «Başarısız» gösterir: sonuç hedefe eşit veya ondan yüksek, ya da eşit veya düşük. «Zorluğa ulaşan» seçeneğini seçtiğinde kazananı vurgulama da bunu kullanabilir. Başarı veya başarısızlık gösterilmesin istiyorsan kapat.",
     "exclusion": "Sonuçlar tekrarlanmaz: bir kez gelen yüz, öğeyi sıfırlayana kadar bir daha gelemez.",
     "noRepeat": "Çıkan dilim, çarkı sıfırlayana kadar kaldırılır.",
     "sectors": "Her dilim çarkın bir parçasıdır. Ona bir etiket, isteğe bağlı bir emoji, bir renk ve bir ağırlık ver. Ağırlığı 2 olan bir dilim, ağırlığı 1 olandan iki kat daha sık çıkar. 1'er 1'er artar, ancak ondalık sayıları kendiniz yazabilirsiniz (örneğin 0,5).",

@@ -150,6 +150,15 @@ describe('rollDice', () => {
     expect(out.roll.results[0]?.label).toBe('Heads')
     expect(out.roll.difficultyMet).toBeNull()
   })
+  it('difficulty can mean equal or lower', () => {
+    const el = dice({ highlights: { difficulty: 9, difficultyMode: 'atMost' } })
+    const high = rollDice(el, { rng: fixedRng([9]) })
+    const low = rollDice(el, { rng: fixedRng([8]) })
+    if (!high.ok || !low.ok) throw new Error()
+    // Mirror of the «equal or higher» test below: the verdicts are swapped.
+    expect(high.roll.difficultyMet).toBe(false)
+    expect(low.roll.difficultyMet).toBe(true)
+  })
   it('difficultyMet compares total with difficulty', () => {
     const el = dice({ highlights: { difficulty: 10 } })
     const hit = rollDice(el, { rng: fixedRng([9]) })

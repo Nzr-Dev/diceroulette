@@ -165,7 +165,12 @@
     "hexCode": "Code couleur",
     "copyCode": "Copier le code",
     "copied": "Code copié",
-    "highlightColorsLink": "Modifier les couleurs de surbrillance"
+    "highlightColorsLink": "Modifier les couleurs de surbrillance",
+    "useDifficulty": "Utiliser la difficulté",
+    "difficultyTarget": "Nombre cible",
+    "difficultyRule": "Réussite quand le résultat est",
+    "difficultyAtLeast": "Égal ou supérieur",
+    "difficultyAtMost": "Égal ou inférieur"
   },
   "ops": {
     "sum": "Somme",
@@ -363,7 +368,7 @@
     "winner": "Met un anneau sur le dé au résultat le plus haut ou le plus bas, ou sur les dés qui atteignent la difficulté.",
     "critical": "Un dé qui affiche cette valeur ou plus brille de la couleur de réussite critique.",
     "fumble": "Un dé qui affiche cette valeur ou moins brille de la couleur d'échec critique.",
-    "difficulty": "Nombre cible facultatif. Si vous le définissez, après chaque lancer l'application affiche «Réussite» quand le résultat final lui est égal ou supérieur, et «Échec» quand il est inférieur. Il sert aussi à la mise en évidence du gagnant quand vous choisissez «Atteint la difficulté». Laissez-le vide pour n'afficher ni réussite ni échec.",
+    "difficulty": "Activez-la pour définir un nombre cible. Après chaque lancer, l'application affiche «Réussite» ou «Échec» selon la règle choisie : résultat égal ou supérieur au nombre cible, ou égal ou inférieur. La mise en évidence du gagnant peut aussi l'utiliser quand vous choisissez «Atteint la difficulté». Désactivez-la pour n'afficher ni réussite ni échec.",
     "exclusion": "Pas de répétition : une face déjà sortie ne peut pas ressortir tant que vous ne réinitialisez pas l'élément.",
     "noRepeat": "Le secteur tiré est retiré jusqu'à la réinitialisation de la roue.",
     "sectors": "Chaque secteur est une part de la roue. Donnez-lui une étiquette, un émoji facultatif, une couleur et un poids. Un secteur de poids 2 sort deux fois plus souvent qu'un secteur de poids 1. Le pas est de 1, mais vous pouvez saisir des décimales vous-même (par exemple 0,5).",

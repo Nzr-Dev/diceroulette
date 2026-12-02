@@ -165,7 +165,12 @@
     "hexCode": "Farvekode",
     "copyCode": "Kopiér kode",
     "copied": "Koden er kopieret",
-    "highlightColorsLink": "Skift fremhævningsfarver"
+    "highlightColorsLink": "Skift fremhævningsfarver",
+    "useDifficulty": "Brug sværhedsgrad",
+    "difficultyTarget": "Målnummer",
+    "difficultyRule": "Succes, når resultatet er",
+    "difficultyAtLeast": "Lig med eller højere",
+    "difficultyAtMost": "Lig med eller lavere"
   },
   "ops": {
     "sum": "Sum",
@@ -363,7 +368,7 @@
     "winner": "Sætter en ring på terningen med det højeste eller laveste resultat, eller på de terninger, der når sværhedsgraden.",
     "critical": "En terning med denne værdi eller højere gløder med kritisk farve.",
     "fumble": "En terning med denne værdi eller lavere gløder med fiasko-farven.",
-    "difficulty": "Valgfrit målbeløb. Hvis du angiver det, viser appen efter hvert slag »Succes«, når slutresultatet er lig med eller højere end det, og »Mislykkedes«, når det er lavere. Det bruges også af vinderfremhævningen, når du vælger »Når sværhedsgraden«. Lad feltet stå tomt for ikke at vise succes eller fiasko.",
+    "difficulty": "Slå det til for at angive et målnummer. Efter hvert slag viser appen »Succes« eller »Mislykkedes« afhængigt af den regel, du vælger: resultat lig med eller højere end målet, eller lig med eller lavere. Vinderfremhævningen kan også bruge det, når du vælger »Når sværhedsgraden«. Slå det fra for ikke at vise succes eller fiasko.",
     "exclusion": "Ingen gentagelser: en side, der er slået, kan ikke slås igen, før du nulstiller elementet.",
     "noRepeat": "Det felt, der kommer op, fjernes, indtil du nulstiller hjulet.",
     "sectors": "Hvert felt er et stykke af hjulet. Giv det en tekst, en valgfri emoji, en farve og en vægt. En sektor med vægt 2 kommer op dobbelt så ofte som en med vægt 1. Det går op med 1, men du kan selv skrive decimaler (for eksempel 0,5).",
