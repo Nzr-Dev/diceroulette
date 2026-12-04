@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const NEW = ['tr', 'sv', 'da', 'nb', 'fi', 'is', 'ko', 'eu', 'gl', 'ro', 'bg', 'sr', 'hr', 'bs', 'sl', 'mk', 'sq', 'et', 'lv', 'lt', 'ka', 'hy']
+const NEW = ['tr', 'sv', 'da', 'nb', 'fi', 'is', 'ko', 'eu', 'gl', 'ro', 'bg', 'sr', 'hr', 'bs', 'sl', 'mk', 'sq', 'et', 'lv', 'lt', 'ka', 'hy', 'ja', 'zh-CN', 'zh-TW', 'id', 'ms', 'vi', 'th', 'km', 'lo', 'mn']
 const read = (code: string) => JSON.parse(readFileSync(`i18n/locales/${code}.json`, 'utf8')) as Record<string, unknown>
 
 function flatten(obj: Record<string, unknown>, prefix = ''): string[] {

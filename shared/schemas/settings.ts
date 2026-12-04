@@ -3,7 +3,8 @@ import { LIMITS } from './limits'
 import { colorSchema } from './common'
 
 export const LOCALES = ['es', 'ca', 'en', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ru', 'uk', 'el', 'tr', 'sv', 'da', 'nb', 'fi', 'is', 'ko',
-  'eu', 'gl', 'ro', 'bg', 'sr', 'hr', 'bs', 'sl', 'mk', 'sq', 'et', 'lv', 'lt', 'ka', 'hy'] as const
+  'eu', 'gl', 'ro', 'bg', 'sr', 'hr', 'bs', 'sl', 'mk', 'sq', 'et', 'lv', 'lt', 'ka', 'hy',
+  'ja', 'zh-CN', 'zh-TW', 'id', 'ms', 'vi', 'th', 'km', 'lo', 'mn'] as const
 export const THEMES = ['dark', 'light'] as const
 
 /** Glow colors of the dice. The winner ring follows the text color of the die unless a color is chosen. */
