@@ -119,6 +119,13 @@ export default defineNuxtConfig({
       { code: 'km', language: 'km-KH', name: 'ខ្មែរ', file: 'km.json' },
       { code: 'lo', language: 'lo-LA', name: 'ລາວ', file: 'lo.json' },
       { code: 'mn', language: 'mn-MN', name: 'Монгол', file: 'mn.json' },
+      { code: 'kk', language: 'kk-KZ', name: 'Қазақша', file: 'kk.json' },
+      { code: 'uz', language: 'uz-UZ', name: 'Oʻzbekcha', file: 'uz.json' },
+      { code: 'ky', language: 'ky-KG', name: 'Кыргызча', file: 'ky.json' },
+      { code: 'tk', language: 'tk-TM', name: 'Türkmençe', file: 'tk.json' },
+      { code: 'hi', language: 'hi-IN', name: 'हिन्दी', file: 'hi.json' },
+      { code: 'bn', language: 'bn-BD', name: 'বাংলা', file: 'bn.json' },
+      { code: 'am', language: 'am-ET', name: 'አማርኛ', file: 'am.json' },
     ],
     detectBrowserLanguage: {
       useCookie: true,
