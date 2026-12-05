@@ -12,7 +12,8 @@
     "lint": "nuxt prepare && eslint .",
     "lint:fix": "nuxt prepare && eslint . --fix",
     "typecheck": "nuxt typecheck",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.158",
@@ -37,6 +38,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
     "@types/node": "^26.6.6",
     "@vite-pwa/nuxt": "^2.0.3",
     "fake-indexeddb": "^6.2.8",

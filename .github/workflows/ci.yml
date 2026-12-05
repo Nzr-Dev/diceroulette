@@ -20,5 +20,23 @@ jobs:
       - run: pnpm prisma generate
         env:
           DATABASE_URL_UNPOOLED: postgresql://user:pass@localhost:5432/db
+      - run: pnpm lint
       - run: pnpm vitest run
       - run: pnpm tsc -p tsconfig.json
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      # Placeholder address: the app only reaches the database when someone signs in.
+      - run: pnpm test:e2e
+        env:
+          DATABASE_URL: postgresql://user:pass@localhost:5432/db
+          DATABASE_URL_UNPOOLED: postgresql://user:pass@localhost:5432/db

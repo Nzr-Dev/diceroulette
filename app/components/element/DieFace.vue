@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { readableTextColor, regularPolygonPoints, type Shape } from '#shared/engine'
+import { readableTextColor, regularPolygonPoints } from '#shared/engine'
+import type { Shape } from '#shared/schemas'
 
 /**
  * One die. Its own border (the color the player chose) is never touched. Critical and fumble are a glow
@@ -67,7 +68,8 @@ const shown = computed(() => (props.label.length > 8 ? `${props.label.slice(0, 7
       <circle v-else-if="shape === 'circle'" cx="50" cy="50" r="45" :fill="fill" :stroke="stroke" :stroke-width="borderWidth" :stroke-dasharray="placeholder ? '6 6' : undefined" />
       <polygon v-else :points="polygons[shape]" :fill="fill" :stroke="stroke" :stroke-width="borderWidth" stroke-linejoin="round" :stroke-dasharray="placeholder ? '6 6' : undefined" />
       <!-- Winner: a thinner copy of the shape, inside the border. -->
-      <g v-if="winner && !placeholder" 
+      <g
+v-if="winner && !placeholder" 
         :transform="ringTransform" fill="none" :stroke="ringColor" stroke-width="1.8" stroke-linejoin="round">
         <rect v-if="shape === 'square'" x="6" y="6" width="88" height="88" rx="12" vector-effect="non-scaling-stroke" />
         <circle v-else-if="shape === 'circle'" cx="50" cy="50" r="45" vector-effect="non-scaling-stroke" />

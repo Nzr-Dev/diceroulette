@@ -44,7 +44,7 @@ async function copy() {
       class="h-9 w-12 shrink-0 rounded border border-default bg-transparent p-0.5 cursor-pointer"
       :aria-label="label"
       @input="model = ($event.target as HTMLInputElement).value"
-    />
+    >
     <UInput
       :model-value="text"
       class="w-32"

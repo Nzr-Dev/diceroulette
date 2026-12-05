@@ -20,6 +20,7 @@ function rotate() {
     <!-- Turned for the players sitting at the sides or opposite. Sideways it needs a square box so the card keeps its shape. -->
     <div class="relative w-full" :class="sideways ? 'aspect-square' : ''">
       <div
+        data-testid="counter-body"
         class="flex items-center justify-center"
         :class="sideways ? 'absolute inset-0' : ''"
         :style="{ transform: element.rotation ? `rotate(${element.rotation}deg)` : undefined }"

@@ -26,7 +26,7 @@ describe('sectorPath', () => {
     expect(sectorPath(100, 0, 360)).toContain('A100 100 0 1 1 0 100')
   })
   it('only contains path commands and numbers', () => {
-    expect(sectorPath(96, 12.3456, 200.789)).toMatch(/^[MLAZ0-9 .\-]+$/)
+    expect(sectorPath(96, 12.3456, 200.789)).toMatch(/^[MLAZ0-9 .-]+$/)
   })
 })
 

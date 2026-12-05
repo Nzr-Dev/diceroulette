@@ -67,7 +67,7 @@ export async function decodeShare(data: string): Promise<string> {
     return new TextDecoder('utf-8', { fatal: true }).decode(await pipe(bytes, new DecompressionStream('deflate-raw'), LIMITS.maxTableBytes))
   } catch (error) {
     if (error instanceof Error && error.message === 'The shared data is too big') throw error
-    throw new Error('The shared data is not valid')
+    throw new Error('The shared data is not valid', { cause: error })
   }
 }
 

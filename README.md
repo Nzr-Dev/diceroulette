@@ -13,7 +13,7 @@ Dice, wheels, counters and timers for board games, role-playing games and card g
 - **Timers**: countdown and stopwatch with a visual alert.
 - **Share and export**: JSON file or link (the data travels after the `#` and never reaches a server). JSON is size-checked and validated before it is imported.
 - **Local first**: everything is saved in the browser (IndexedDB). It works offline and can be installed as an app (PWA). Optional Google account to sync the library between devices.
-- 53 languages, dark and light theme, accessible (checked with axe).
+- 53 languages, dark and light theme, accessible (checked with axe in the end-to-end tests).
 - Secure randomness (`crypto.getRandomValues`).
 
 ## Stack
@@ -32,6 +32,8 @@ Without `.env` everything works except the account. See [docs/ACCOUNT_SETUP.md](
 
 ```bash
 pnpm vitest run          # tests
+pnpm exec playwright install chromium   # once
+pnpm test:e2e            # end-to-end tests in a browser (also runs axe)
 pnpm tsc -p tsconfig.json
 pnpm build
 ```
@@ -60,7 +62,7 @@ Dados, ruletas, contadores y temporizadores para juegos de mesa, de rol y de car
 - **Temporizadores**: cuenta atrás y cronómetro con aviso visual.
 - **Compartir y exportar**: archivo JSON o enlace (los datos viajan tras el `#` y no llegan a ningún servidor). El JSON se valida y se comprueba su tamaño antes de importarlo.
 - **Primero local**: todo se guarda en el navegador (IndexedDB). Funciona sin conexión y se instala como app (PWA). Cuenta opcional de Google para sincronizar la biblioteca entre dispositivos.
-- 53 idiomas, tema oscuro y claro, accesible (comprobado con axe).
+- 53 idiomas, tema oscuro y claro, accesible (comprobado con axe en los tests de extremo a extremo).
 - Aleatoriedad segura (`crypto.getRandomValues`).
 
 ## Cómo empezar

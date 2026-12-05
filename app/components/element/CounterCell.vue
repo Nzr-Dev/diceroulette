@@ -33,6 +33,7 @@ function apply() {
       <button
         v-if="compact"
         type="button"
+        data-testid="counter-value"
         class="w-full text-center text-5xl font-bold tabular-nums rounded-lg focus-visible:outline-2 outline-info truncate"
         :style="numberColor ? { color: numberColor } : undefined"
         :aria-label="t('play.setValue')"
@@ -61,6 +62,7 @@ function apply() {
         <button
           v-if="!compact"
           type="button"
+          data-testid="counter-value"
           class="min-w-28 text-center text-6xl font-bold tabular-nums rounded-lg focus-visible:outline-2 outline-info"
           :style="numberColor ? { color: numberColor } : undefined"
           :aria-label="t('play.setValue')"

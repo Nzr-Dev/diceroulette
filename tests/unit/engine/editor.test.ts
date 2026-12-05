@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { addGroup, formulaOf, numberedFaces, removeGroup, sanitizeDice, validateElement } from '../../../shared/editor'
-import { createStandardDie } from '../../../shared/engine'
+import { addGroup, formulaOf, numberedFaces, removeGroup, sanitizeDice, validateElement, addSectors, joinDuration, sanitizeElement, sectorsFromLines, splitDuration } from '../../../shared/editor'
+import { createStandardDie, createCounter, createTimer, createWheel, startTimer } from '../../../shared/engine'
 import { LIMITS } from '../../../shared/schemas'
+
+
+
 
 describe('formulaOf', () => {
   it('shows groups and modifiers', () => {
@@ -57,9 +60,6 @@ describe('validateElement', () => {
     }
   })
 })
-
-import { addSectors, joinDuration, sanitizeElement, sectorsFromLines, splitDuration } from '../../../shared/editor'
-import { createCounter, createTimer, createWheel, startTimer } from '../../../shared/engine'
 
 describe('wheel helpers', () => {
   it('sectorsFromLines trims, skips blanks and caps length and count', () => {

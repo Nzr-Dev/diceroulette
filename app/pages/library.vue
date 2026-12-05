@@ -108,7 +108,7 @@ function syncInfo(id: string): { icon: string; label: string } | null {
         <h1 class="text-xl font-semibold me-auto">{{ t('nav.library') }}</h1>
         <UButton icon="i-lucide-upload" color="neutral" variant="outline" :label="t('library.import')" @click="fileInput?.click()" />
         <UButton icon="i-lucide-plus" :label="t('library.new')" @click="askNew" />
-        <input ref="fileInput" type="file" accept=".json,application/json" class="hidden" @change="onFile" />
+        <input ref="fileInput" type="file" accept=".json,application/json" class="hidden" @change="onFile" >
       </div>
 
       <AccountPanel />

@@ -27,10 +27,10 @@ const languageItems = computed(() =>
 const accountItems = computed(() => [
   [{ label: user.value?.name ?? '', description: user.value?.email, type: 'label' as const }],
   [
-    { label: t('account.syncNow'), icon: 'i-lucide-refresh-cw', onSelect: () => void syncNow() },
-    { label: t('account.signOut'), icon: 'i-lucide-log-out', onSelect: () => void signOut() },
+    { label: t('account.syncNow'), icon: 'i-lucide-refresh-cw', onSelect: (): void => void syncNow() },
+    { label: t('account.signOut'), icon: 'i-lucide-log-out', onSelect: (): void => void signOut() },
   ],
-  [{ label: t('account.deleteAccount'), icon: 'i-lucide-user-x', color: 'error' as const, onSelect: () => (deleteOpen.value = true) }],
+  [{ label: t('account.deleteAccount'), icon: 'i-lucide-user-x', color: 'error' as const, onSelect: (): void => { deleteOpen.value = true } }],
 ])
 
 const isDark = computed({
