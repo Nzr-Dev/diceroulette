@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Skaitītāji",
-      "text": "Skaitītāji skaita uz augšu vai leju ar pielāgotu soli, ierobežojumiem, decimāldaļām un brīdinājumiem. Turi pogu, lai atkārtotu. Apgriez skaitītāju par 180° spēlētājam, kas sēž pretī."
+      "text": "Skaitītāji skaita uz augšu vai leju ar pielāgotu soli, ierobežojumiem, decimāldaļām un brīdinājumiem. Turi pogu, lai atkārtotu. Pagriez skaitītāju ik par 90° spēlētājam, kas sēž pretī."
     },
     "timers": {
       "title": "Taimeri",

@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Räknare",
-      "text": "Räknare räknar upp eller ned med egna steg, gränser, decimaler och aviseringar. Håll in en knapp för att upprepa. Vänd en räknare 180° för spelaren mittemot dig."
+      "text": "Räknare räknar upp eller ned med egna steg, gränser, decimaler och aviseringar. Håll in en knapp för att upprepa. Vrid en räknare 90° i taget för spelaren mittemot dig."
     },
     "timers": {
       "title": "Timers",

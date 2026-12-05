@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Contadores",
-      "text": "Los contadores suben o bajan con pasos, límites, decimales y avisos a tu gusto. Mantén pulsado un botón para repetir. Gira un contador 180° para el jugador de enfrente."
+      "text": "Los contadores suben o bajan con pasos, límites, decimales y avisos a tu gusto. Mantén pulsado un botón para repetir. Gira un contador de 90° en 90° para el jugador de enfrente."
     },
     "timers": {
       "title": "Temporizadores",

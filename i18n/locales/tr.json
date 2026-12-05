@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Sayaçlar",
-      "text": "Sayaçlar özel adımlar, sınırlar, ondalıklar ve uyarılarla yukarı ya da aşağı sayar. Tekrarlamak için bir düğmeye basılı tut. Karşındaki oyuncu için sayacı 180° çevir."
+      "text": "Sayaçlar özel adımlar, sınırlar, ondalıklar ve uyarılarla yukarı ya da aşağı sayar. Tekrarlamak için bir düğmeye basılı tut. Karşındaki oyuncu için sayacı 90°'er çevir."
     },
     "timers": {
       "title": "Zamanlayıcılar",

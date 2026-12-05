@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Comptadors",
-      "text": "Els comptadors pugen o baixen amb passos, límits, decimals i avisos al teu gust. Mantén premut un botó per repetir. Gira un comptador 180° per al jugador del davant."
+      "text": "Els comptadors pugen o baixen amb passos, límits, decimals i avisos al teu gust. Mantén premut un botó per repetir. Gira un comptador de 90° en 90° per al jugador del davant."
     },
     "timers": {
       "title": "Temporitzadors",

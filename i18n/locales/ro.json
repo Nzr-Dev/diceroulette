@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Contoare",
-      "text": "Contoarele cresc sau scad cu pași, limite, zecimale și alerte personalizate. Ține apăsat un buton pentru a repeta. Rotește un contor cu 180° pentru jucătorul din față."
+      "text": "Contoarele cresc sau scad cu pași, limite, zecimale și alerte personalizate. Ține apăsat un buton pentru a repeta. Rotește un contor din 90° în 90° pentru jucătorul din față."
     },
     "timers": {
       "title": "Temporizatoare",

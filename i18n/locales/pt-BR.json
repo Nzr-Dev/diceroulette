@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Contadores",
-      "text": "Os contadores sobem ou descem com passos, limites, decimais e alertas à sua escolha. Segure um botão para repetir. Gire um contador 180° para o jogador da frente."
+      "text": "Os contadores sobem ou descem com passos, limites, decimais e alertas à sua escolha. Segure um botão para repetir. Gire um contador de 90° em 90° para o jogador da frente."
     },
     "timers": {
       "title": "Temporizadores",

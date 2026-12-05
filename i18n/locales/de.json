@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Zähler",
-      "text": "Zähler zählen hoch oder runter, mit eigenen Schritten, Grenzen, Dezimalstellen und Warnungen. Halte eine Taste gedrückt, um zu wiederholen. Drehe einen Zähler um 180° für den Spieler gegenüber."
+      "text": "Zähler zählen hoch oder runter, mit eigenen Schritten, Grenzen, Dezimalstellen und Warnungen. Halte eine Taste gedrückt, um zu wiederholen. Drehe einen Zähler in 90°-Schritten für den Spieler gegenüber."
     },
     "timers": {
       "title": "Timer",

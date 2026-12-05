@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Counters",
-      "text": "Counters count up or down with custom steps, limits, decimals and alerts. Hold a button to repeat. Flip a counter 180° for the player in front of you."
+      "text": "Counters count up or down with custom steps, limits, decimals and alerts. Hold a button to repeat. Rotate a counter in 90° steps for the player in front of you."
     },
     "timers": {
       "title": "Timers",

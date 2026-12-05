@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Laskurit",
-      "text": "Laskurit laskevat ylös tai alas omilla askelilla, rajoilla, desimaaleilla ja hälytyksillä. Pidä painiketta alhaalla toistaaksesi. Käännä laskuri 180° vastapäätä istuvalle pelaajalle."
+      "text": "Laskurit laskevat ylös tai alas omilla askelilla, rajoilla, desimaaleilla ja hälytyksillä. Pidä painiketta alhaalla toistaaksesi. Käännä laskuria 90° kerrallaan vastapäätä istuvalle pelaajalle."
     },
     "timers": {
       "title": "Ajastimet",

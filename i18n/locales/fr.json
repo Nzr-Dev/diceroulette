@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Compteurs",
-      "text": "Les compteurs montent ou descendent avec des pas, limites, décimales et alertes personnalisés. Maintenez un bouton pour répéter. Retournez un compteur de 180° pour le joueur en face de vous."
+      "text": "Les compteurs montent ou descendent avec des pas, limites, décimales et alertes personnalisés. Maintenez un bouton pour répéter. Faites pivoter un compteur par pas de 90° pour le joueur en face de vous."
     },
     "timers": {
       "title": "Minuteurs",

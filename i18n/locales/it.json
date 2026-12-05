@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Contatori",
-      "text": "I contatori salgono o scendono con passi, limiti, decimali e avvisi personalizzati. Tieni premuto un pulsante per ripetere. Ruota un contatore di 180° per il giocatore di fronte."
+      "text": "I contatori salgono o scendono con passi, limiti, decimali e avvisi personalizzati. Tieni premuto un pulsante per ripetere. Ruota un contatore a passi di 90° per il giocatore di fronte."
     },
     "timers": {
       "title": "Timer",

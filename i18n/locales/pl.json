@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Liczniki",
-      "text": "Liczniki liczą w górę lub w dół z własnymi krokami, limitami, miejscami po przecinku i alertami. Przytrzymaj przycisk, aby powtarzać. Obróć licznik o 180° dla gracza naprzeciwko."
+      "text": "Liczniki liczą w górę lub w dół z własnymi krokami, limitami, miejscami po przecinku i alertami. Przytrzymaj przycisk, aby powtarzać. Obracaj licznik co 90° dla gracza naprzeciwko."
     },
     "timers": {
       "title": "Timery",
