@@ -3,7 +3,6 @@ import { LIMITS } from '#shared/schemas/limits'
 
 const { t, n } = useI18n()
 const localePath = useLocalePath()
-const settingsOpen = useState('settings-open', () => false)
 useSeoMeta({ title: () => t('help.title'), description: () => t('help.intro') })
 
 /** Sections of the guide: each one is a heading plus a short text (all in the locale files). */
@@ -39,7 +38,6 @@ const limits = computed(() => [
       <h1 class="text-xl font-semibold">{{ t('help.title') }}</h1>
     </div>
     <p class="text-muted">{{ t('help.intro') }}</p>
-    <UButton color="neutral" variant="outline" icon="i-lucide-settings" :label="t('settings.open')" @click="settingsOpen = true" />
 
     <section v-for="s in sections" :key="s.key" class="space-y-1">
       <h2 class="flex items-center gap-2 font-semibold"><UIcon :name="s.icon" class="size-5" />{{ t(`help.${s.key}.title`) }}</h2>

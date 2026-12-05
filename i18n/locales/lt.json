@@ -60,12 +60,12 @@
     "apply": "Taikyti",
     "cancel": "Atšaukti",
     "timeUp": "Laikas baigėsi!",
-    "rotate": "Pasukti 90° (spausk dar kartą, kad sukti toliau)",
+    "rotate": "Pasukti 180°",
     "more": "+{n} daugiau",
     "remaining": "liko {n}",
     "keepAwake": "Laikyti ekraną įjungtą",
     "finalResult": "Galutinis rezultatas",
-    "rotateShort": "Pasukti 90°"
+    "rotateShort": "Pasukti 180°"
   },
   "add": {
     "wheel": "Ratas",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Skaitikliai",
-      "text": "Skaitikliai skaičiuoja aukštyn arba žemyn su pasirinktais žingsniais, ribomis, dešimtainėmis dalimis ir pranešimais. Laikyk mygtuką, kad kartotų. Sukite skaitiklį po 90°, kad jis būtų tinkamai matomas priešais sėdinčiam žaidėjui."
+      "text": "Skaitikliai skaičiuoja aukštyn arba žemyn su pasirinktais žingsniais, ribomis, dešimtainėmis dalimis ir pranešimais. Laikyk mygtuką, kad kartotų. Apversk skaitiklį 180°, kad jis būtų tinkamai matomas priešais sėdinčiam žaidėjui."
     },
     "timers": {
       "title": "Laikmačiai",

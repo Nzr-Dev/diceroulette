@@ -60,12 +60,12 @@
     "apply": "套用",
     "cancel": "取消",
     "timeUp": "時間到！",
-    "rotate": "旋轉90°（再次點選繼續旋轉）",
+    "rotate": "旋轉180°",
     "more": "還有{n}個",
     "remaining": "剩餘{n}",
     "keepAwake": "保持螢幕常亮",
     "finalResult": "最終結果",
-    "rotateShort": "旋轉90°"
+    "rotateShort": "旋轉180°"
   },
   "add": {
     "wheel": "轉盤",

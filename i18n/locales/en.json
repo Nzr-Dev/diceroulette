@@ -60,12 +60,12 @@
     "apply": "Apply",
     "cancel": "Cancel",
     "timeUp": "Time's up!",
-    "rotate": "Turn 90° (press again to keep turning)",
+    "rotate": "Turn 180°",
     "more": "+{n} more",
     "remaining": "{n} left",
     "keepAwake": "Keep screen on",
     "finalResult": "Final result",
-    "rotateShort": "Turn 90°"
+    "rotateShort": "Turn 180°"
   },
   "add": {
     "wheel": "Wheel",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Counters",
-      "text": "Counters count up or down with custom steps, limits, decimals and alerts. Hold a button to repeat. Rotate a counter in 90° steps for the player in front of you."
+      "text": "Counters count up or down with custom steps, limits, decimals and alerts. Hold a button to repeat. Flip a counter 180° for the player in front of you."
     },
     "timers": {
       "title": "Timers",

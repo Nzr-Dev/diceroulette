@@ -60,12 +60,12 @@
     "apply": "Uporabi",
     "cancel": "Prekliči",
     "timeUp": "Čas je potekel!",
-    "rotate": "Obrni za 90° (pritisni znova za nadaljnje obračanje)",
+    "rotate": "Obrni za 180°",
     "more": "+{n} več",
     "remaining": "Še {n}",
     "keepAwake": "Ohrani zaslon prižgan",
     "finalResult": "Končni rezultat",
-    "rotateShort": "Obrni za 90°"
+    "rotateShort": "Obrni za 180°"
   },
   "add": {
     "wheel": "Kolo",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Števci",
-      "text": "Števci štejejo navzgor ali navzdol z lastnimi koraki, omejitvami, decimalkami in opozorili. Drži gumb za ponavljanje. Obračaj števec po 90° za igralca nasproti."
+      "text": "Števci štejejo navzgor ali navzdol z lastnimi koraki, omejitvami, decimalkami in opozorili. Drži gumb za ponavljanje. Obrni števec za 180° za igralca nasproti."
     },
     "timers": {
       "title": "Časovniki",

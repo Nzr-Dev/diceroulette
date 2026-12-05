@@ -60,12 +60,12 @@
     "apply": "Ulan",
     "cancel": "Ret et",
     "timeUp": "Wagt gutardy!",
-    "rotate": "90° aýlat (aýlamagy dowam etmek üçin ýene basyň)",
+    "rotate": "180° aýlat",
     "more": "ýene +{n}",
     "remaining": "{n} galdy",
     "keepAwake": "Ekrany açyk sakla",
     "finalResult": "Jemleýji netije",
-    "rotateShort": "90° aýlat"
+    "rotateShort": "180° aýlat"
   },
   "add": {
     "wheel": "Tigir",

@@ -60,12 +60,12 @@
     "apply": "Använd",
     "cancel": "Avbryt",
     "timeUp": "Tiden är ute!",
-    "rotate": "Vrid 90° (tryck igen för att fortsätta vrida)",
+    "rotate": "Vrid 180°",
     "more": "+{n} till",
     "remaining": "{n} kvar",
     "keepAwake": "Håll skärmen på",
     "finalResult": "Slutresultat",
-    "rotateShort": "Vrid 90°"
+    "rotateShort": "Vrid 180°"
   },
   "add": {
     "wheel": "Hjul",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Räknare",
-      "text": "Räknare räknar upp eller ned med egna steg, gränser, decimaler och aviseringar. Håll in en knapp för att upprepa. Vrid en räknare 90° i taget för spelaren mittemot dig."
+      "text": "Räknare räknar upp eller ned med egna steg, gränser, decimaler och aviseringar. Håll in en knapp för att upprepa. Vänd en räknare 180° för spelaren mittemot dig."
     },
     "timers": {
       "title": "Timers",

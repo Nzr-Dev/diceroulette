@@ -60,12 +60,12 @@
     "apply": "ተግብር",
     "cancel": "ሰርዝ",
     "timeUp": "ጊዜው አብቅቷል!",
-    "rotate": "90° አሽከርክር (ለመቀጠል እንደገና ይጫኑ)",
+    "rotate": "180° አሽከርክር",
     "more": "+{n} ተጨማሪ",
     "remaining": "{n} ቀሪ",
     "keepAwake": "ማያ ገጹን ክፍት አድርግ",
     "finalResult": "የመጨረሻ ውጤት",
-    "rotateShort": "90° አሽከርክር"
+    "rotateShort": "180° አሽከርክር"
   },
   "add": {
     "wheel": "ጎማ",

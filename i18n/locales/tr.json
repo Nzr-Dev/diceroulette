@@ -60,12 +60,12 @@
     "apply": "Uygula",
     "cancel": "İptal",
     "timeUp": "Süre doldu!",
-    "rotate": "90° çevir (dönmeye devam etmek için tekrar bas)",
+    "rotate": "180° çevir",
     "more": "+{n} tane daha",
     "remaining": "{n} kaldı",
     "keepAwake": "Ekranı açık tut",
     "finalResult": "Nihai sonuç",
-    "rotateShort": "90° çevir"
+    "rotateShort": "180° çevir"
   },
   "add": {
     "wheel": "Çark",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Sayaçlar",
-      "text": "Sayaçlar özel adımlar, sınırlar, ondalıklar ve uyarılarla yukarı ya da aşağı sayar. Tekrarlamak için bir düğmeye basılı tut. Karşındaki oyuncu için sayacı 90°'er çevir."
+      "text": "Sayaçlar özel adımlar, sınırlar, ondalıklar ve uyarılarla yukarı ya da aşağı sayar. Tekrarlamak için bir düğmeye basılı tut. Karşındaki oyuncu için sayacı 180° çevir."
     },
     "timers": {
       "title": "Zamanlayıcılar",

@@ -60,12 +60,12 @@
     "apply": "Anwenden",
     "cancel": "Abbrechen",
     "timeUp": "Zeit abgelaufen!",
-    "rotate": "Um 90° drehen (nochmals drücken, um weiterzudrehen)",
+    "rotate": "Um 180° drehen",
     "more": "+{n} weitere",
     "remaining": "{n} übrig",
     "keepAwake": "Bildschirm anlassen",
     "finalResult": "Endergebnis",
-    "rotateShort": "Um 90° drehen"
+    "rotateShort": "Um 180° drehen"
   },
   "add": {
     "wheel": "Glücksrad",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Zähler",
-      "text": "Zähler zählen hoch oder runter, mit eigenen Schritten, Grenzen, Dezimalstellen und Warnungen. Halte eine Taste gedrückt, um zu wiederholen. Drehe einen Zähler in 90°-Schritten für den Spieler gegenüber."
+      "text": "Zähler zählen hoch oder runter, mit eigenen Schritten, Grenzen, Dezimalstellen und Warnungen. Halte eine Taste gedrückt, um zu wiederholen. Drehe einen Zähler um 180° für den Spieler gegenüber."
     },
     "timers": {
       "title": "Timer",

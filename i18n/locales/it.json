@@ -60,12 +60,12 @@
     "apply": "Applica",
     "cancel": "Annulla",
     "timeUp": "Tempo scaduto!",
-    "rotate": "Ruota di 90° (premi di nuovo per continuare a ruotare)",
+    "rotate": "Ruota di 180°",
     "more": "+{n} altri",
     "remaining": "Ne restano {n}",
     "keepAwake": "Tieni lo schermo acceso",
     "finalResult": "Risultato finale",
-    "rotateShort": "Ruota di 90°"
+    "rotateShort": "Ruota di 180°"
   },
   "add": {
     "wheel": "Ruota",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Contatori",
-      "text": "I contatori salgono o scendono con passi, limiti, decimali e avvisi personalizzati. Tieni premuto un pulsante per ripetere. Ruota un contatore a passi di 90° per il giocatore di fronte."
+      "text": "I contatori salgono o scendono con passi, limiti, decimali e avvisi personalizzati. Tieni premuto un pulsante per ripetere. Ruota un contatore di 180° per il giocatore di fronte."
     },
     "timers": {
       "title": "Timer",

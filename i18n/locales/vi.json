@@ -60,12 +60,12 @@
     "apply": "Áp dụng",
     "cancel": "Hủy",
     "timeUp": "Hết giờ!",
-    "rotate": "Xoay 90° (nhấn lần nữa để xoay tiếp)",
+    "rotate": "Xoay 180°",
     "more": "+{n} nữa",
     "remaining": "còn {n}",
     "keepAwake": "Giữ màn hình luôn sáng",
     "finalResult": "Kết quả cuối cùng",
-    "rotateShort": "Xoay 90°"
+    "rotateShort": "Xoay 180°"
   },
   "add": {
     "wheel": "Vòng quay",

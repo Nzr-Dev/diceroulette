@@ -60,12 +60,12 @@
     "apply": "应用",
     "cancel": "取消",
     "timeUp": "时间到！",
-    "rotate": "旋转90°（再次点击继续旋转）",
+    "rotate": "旋转180°",
     "more": "还有{n}个",
     "remaining": "剩余{n}",
     "keepAwake": "保持屏幕常亮",
     "finalResult": "最终结果",
-    "rotateShort": "旋转90°"
+    "rotateShort": "旋转180°"
   },
   "add": {
     "wheel": "转盘",

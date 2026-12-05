@@ -60,12 +60,12 @@
     "apply": "Aplikatu",
     "cancel": "Utzi",
     "timeUp": "Denbora amaitu da!",
-    "rotate": "Biratu 90° (sakatu berriro biraketak jarraitzeko)",
+    "rotate": "Biratu 180°",
     "more": "+{n} gehiago",
     "remaining": "{n} geratzen dira",
     "keepAwake": "Mantendu pantaila piztuta",
     "finalResult": "Azken emaitza",
-    "rotateShort": "Biratu 90°"
+    "rotateShort": "Biratu 180°"
   },
   "add": {
     "wheel": "Erruleta",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Kontagailuak",
-      "text": "Kontagailuek gora edo behera egiten dute urrats pertsonalizatuekin, mugekin, hamartarrekin eta alertekin. Eduki botoia sakatuta errepikatzeko. Biratu kontagailua 90°-ko urratsetan zure aurrean dagoen jokalariarentzat."
+      "text": "Kontagailuek gora edo behera egiten dute urrats pertsonalizatuekin, mugekin, hamartarrekin eta alertekin. Eduki botoia sakatuta errepikatzeko. Biratu kontagailua 180° zure aurrean dagoen jokalariarentzat."
     },
     "timers": {
       "title": "Tenporizadoreak",

@@ -60,12 +60,12 @@
     "apply": "Guna",
     "cancel": "Batal",
     "timeUp": "Masa tamat!",
-    "rotate": "Putar 90° (tekan lagi untuk terus memutar)",
+    "rotate": "Putar 180°",
     "more": "+{n} lagi",
     "remaining": "{n} lagi",
     "keepAwake": "Kekalkan skrin menyala",
     "finalResult": "Keputusan akhir",
-    "rotateShort": "Putar 90°"
+    "rotateShort": "Putar 180°"
   },
   "add": {
     "wheel": "Roda",

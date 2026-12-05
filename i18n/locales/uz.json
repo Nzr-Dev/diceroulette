@@ -60,12 +60,12 @@
     "apply": "Qo‘llash",
     "cancel": "Bekor qilish",
     "timeUp": "Vaqt tugadi!",
-    "rotate": "90° burish (burishda davom etish uchun yana bosing)",
+    "rotate": "180° burish",
     "more": "yana +{n}",
     "remaining": "{n} ta qoldi",
     "keepAwake": "Ekranni yoniq saqlash",
     "finalResult": "Yakuniy natija",
-    "rotateShort": "90° burish"
+    "rotateShort": "180° burish"
   },
   "add": {
     "wheel": "G‘ildirak",

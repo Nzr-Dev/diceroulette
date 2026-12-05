@@ -60,12 +60,12 @@
     "apply": "Appliquer",
     "cancel": "Annuler",
     "timeUp": "Temps écoulé !",
-    "rotate": "Tourner de 90° (appuyez à nouveau pour continuer à tourner)",
+    "rotate": "Tourner de 180°",
     "more": "+{n} de plus",
     "remaining": "{n} restant(s)",
     "keepAwake": "Garder l'écran allumé",
     "finalResult": "Résultat final",
-    "rotateShort": "Tourner de 90°"
+    "rotateShort": "Tourner de 180°"
   },
   "add": {
     "wheel": "Roue",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Compteurs",
-      "text": "Les compteurs montent ou descendent avec des pas, limites, décimales et alertes personnalisés. Maintenez un bouton pour répéter. Faites pivoter un compteur par pas de 90° pour le joueur en face de vous."
+      "text": "Les compteurs montent ou descendent avec des pas, limites, décimales et alertes personnalisés. Maintenez un bouton pour répéter. Retournez un compteur de 180° pour le joueur en face de vous."
     },
     "timers": {
       "title": "Minuteurs",

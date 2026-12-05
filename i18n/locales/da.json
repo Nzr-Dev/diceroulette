@@ -60,12 +60,12 @@
     "apply": "Anvend",
     "cancel": "Annuller",
     "timeUp": "Tiden er gået!",
-    "rotate": "Drej 90° (tryk igen for at blive ved med at dreje)",
+    "rotate": "Drej 180°",
     "more": "+{n} mere",
     "remaining": "{n} tilbage",
     "keepAwake": "Hold skærmen tændt",
     "finalResult": "Slutresultat",
-    "rotateShort": "Drej 90°"
+    "rotateShort": "Drej 180°"
   },
   "add": {
     "wheel": "Lykkehjul",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Tællere",
-      "text": "Tællere tæller op eller ned med egne trin, grænser, decimaler og advarsler. Hold en knap nede for at gentage. Drej en tæller 90° ad gangen til spilleren over for dig."
+      "text": "Tællere tæller op eller ned med egne trin, grænser, decimaler og advarsler. Hold en knap nede for at gentage. Vend en tæller 180° til spilleren over for dig."
     },
     "timers": {
       "title": "Timere",

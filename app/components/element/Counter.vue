@@ -10,7 +10,7 @@ const many = computed(() => count.value > 1)
 const sideways = computed(() => props.element.rotation === 90 || props.element.rotation === 270)
 
 function rotate() {
-  const next = ((props.element.rotation + 90) % 360) as CounterElement['rotation']
+  const next: CounterElement['rotation'] = props.element.rotation === 0 ? 180 : 0
   store.updateElement({ ...props.element, rotation: next })
 }
 </script>

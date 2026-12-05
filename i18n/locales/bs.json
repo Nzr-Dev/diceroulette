@@ -60,12 +60,12 @@
     "apply": "Primijeni",
     "cancel": "Otkaži",
     "timeUp": "Vrijeme je isteklo!",
-    "rotate": "Okreni za 90° (pritisni ponovo za nastavak okretanja)",
+    "rotate": "Okreni za 180°",
     "more": "+{n} više",
     "remaining": "Preostalo: {n}",
     "keepAwake": "Ne gasi ekran",
     "finalResult": "Konačni rezultat",
-    "rotateShort": "Okreni za 90°"
+    "rotateShort": "Okreni za 180°"
   },
   "add": {
     "wheel": "Kotač",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Brojači",
-      "text": "Brojači broje naviše ili naniže s prilagođenim koracima, ograničenjima, decimalama i upozorenjima. Drži dugme za ponavljanje. Okreći brojač za po 90° za igrača preko puta."
+      "text": "Brojači broje naviše ili naniže s prilagođenim koracima, ograničenjima, decimalama i upozorenjima. Drži dugme za ponavljanje. Okreni brojač za 180° za igrača preko puta."
     },
     "timers": {
       "title": "Tajmeri",

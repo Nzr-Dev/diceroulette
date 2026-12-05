@@ -60,12 +60,12 @@
     "apply": "Bruk",
     "cancel": "Avbryt",
     "timeUp": "Tiden er ute!",
-    "rotate": "Snu 90° (trykk igjen for å fortsette å snu)",
+    "rotate": "Snu 180°",
     "more": "+{n} til",
     "remaining": "{n} igjen",
     "keepAwake": "Hold skjermen på",
     "finalResult": "Sluttresultat",
-    "rotateShort": "Snu 90°"
+    "rotateShort": "Snu 180°"
   },
   "add": {
     "wheel": "Hjul",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Tellere",
-      "text": "Tellere teller opp eller ned med egne trinn, grenser, desimaler og varsler. Hold inne en knapp for å gjenta. Roter en teller 90° om gangen for spilleren som sitter overfor deg."
+      "text": "Tellere teller opp eller ned med egne trinn, grenser, desimaler og varsler. Hold inne en knapp for å gjenta. Snu en teller 180° for spilleren som sitter overfor deg."
     },
     "timers": {
       "title": "Tidtakere",

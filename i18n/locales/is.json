@@ -60,12 +60,12 @@
     "apply": "Nota",
     "cancel": "Hætta við",
     "timeUp": "Tíminn er búinn!",
-    "rotate": "Snúa um 90° (ýttu aftur til að halda áfram að snúa)",
+    "rotate": "Snúa um 180°",
     "more": "+{n} í viðbót",
     "remaining": "Eftir: {n}",
     "keepAwake": "Halda skjánum kveiktum",
     "finalResult": "Lokaniðurstaða",
-    "rotateShort": "Snúa um 90°"
+    "rotateShort": "Snúa um 180°"
   },
   "add": {
     "wheel": "Hjól",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Teljarar",
-      "text": "Teljarar telja upp eða niður með sérsniðnum skrefum, takmörkum, aukastöfum og viðvörunum. Haltu hnappi inni til að endurtaka. Snúðu teljara um 90° í einu fyrir leikmanninn á móti þér."
+      "text": "Teljarar telja upp eða niður með sérsniðnum skrefum, takmörkum, aukastöfum og viðvörunum. Haltu hnappi inni til að endurtaka. Snúðu teljara um 180° fyrir leikmanninn á móti þér."
     },
     "timers": {
       "title": "Tímamælar",

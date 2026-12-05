@@ -60,12 +60,12 @@
     "apply": "Aplicar",
     "cancel": "Cancel·lar",
     "timeUp": "S'ha acabat el temps!",
-    "rotate": "Girar 90° (prem un altre cop per seguir girant)",
+    "rotate": "Girar 180°",
     "more": "+{n} més",
     "remaining": "En queden {n}",
     "keepAwake": "Mantenir la pantalla encesa",
     "finalResult": "Resultat final",
-    "rotateShort": "Girar 90°"
+    "rotateShort": "Girar 180°"
   },
   "add": {
     "wheel": "Ruleta",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Comptadors",
-      "text": "Els comptadors pugen o baixen amb passos, límits, decimals i avisos al teu gust. Mantén premut un botó per repetir. Gira un comptador de 90° en 90° per al jugador del davant."
+      "text": "Els comptadors pugen o baixen amb passos, límits, decimals i avisos al teu gust. Mantén premut un botó per repetir. Gira un comptador 180° per al jugador del davant."
     },
     "timers": {
       "title": "Temporitzadors",

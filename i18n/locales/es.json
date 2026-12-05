@@ -60,12 +60,12 @@
     "apply": "Aplicar",
     "cancel": "Cancelar",
     "timeUp": "¡Se acabó el tiempo!",
-    "rotate": "Girar 90º (pulsa otra vez para seguir girando)",
+    "rotate": "Girar 180º",
     "more": "+{n} más",
     "remaining": "Quedan {n}",
     "keepAwake": "Mantener la pantalla encendida",
     "finalResult": "Resultado final",
-    "rotateShort": "Girar 90º"
+    "rotateShort": "Girar 180º"
   },
   "add": {
     "wheel": "Ruleta",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Contadores",
-      "text": "Los contadores suben o bajan con pasos, límites, decimales y avisos a tu gusto. Mantén pulsado un botón para repetir. Gira un contador de 90° en 90° para el jugador de enfrente."
+      "text": "Los contadores suben o bajan con pasos, límites, decimales y avisos a tu gusto. Mantén pulsado un botón para repetir. Gira un contador 180° para el jugador de enfrente."
     },
     "timers": {
       "title": "Temporizadores",

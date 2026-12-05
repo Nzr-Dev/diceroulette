@@ -60,12 +60,12 @@
     "apply": "Käytä",
     "cancel": "Peruuta",
     "timeUp": "Aika loppui!",
-    "rotate": "Käännä 90° (paina uudelleen jatkaaksesi kääntämistä)",
+    "rotate": "Käännä 180°",
     "more": "+{n} lisää",
     "remaining": "{n} jäljellä",
     "keepAwake": "Pidä näyttö päällä",
     "finalResult": "Lopputulos",
-    "rotateShort": "Käännä 90°"
+    "rotateShort": "Käännä 180°"
   },
   "add": {
     "wheel": "Pyörä",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Laskurit",
-      "text": "Laskurit laskevat ylös tai alas omilla askelilla, rajoilla, desimaaleilla ja hälytyksillä. Pidä painiketta alhaalla toistaaksesi. Käännä laskuria 90° kerrallaan vastapäätä istuvalle pelaajalle."
+      "text": "Laskurit laskevat ylös tai alas omilla askelilla, rajoilla, desimaaleilla ja hälytyksillä. Pidä painiketta alhaalla toistaaksesi. Käännä laskuri 180° vastapäätä istuvalle pelaajalle."
     },
     "timers": {
       "title": "Ajastimet",

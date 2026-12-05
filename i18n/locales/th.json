@@ -60,12 +60,12 @@
     "apply": "ใช้",
     "cancel": "ยกเลิก",
     "timeUp": "หมดเวลา!",
-    "rotate": "หมุน 90° (กดอีกครั้งเพื่อหมุนต่อ)",
+    "rotate": "หมุน 180°",
     "more": "+{n} รายการ",
     "remaining": "เหลือ {n}",
     "keepAwake": "เปิดหน้าจอไว้",
     "finalResult": "ผลลัพธ์สุดท้าย",
-    "rotateShort": "หมุน 90°"
+    "rotateShort": "หมุน 180°"
   },
   "add": {
     "wheel": "วงล้อ",

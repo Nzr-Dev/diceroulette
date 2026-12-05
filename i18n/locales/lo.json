@@ -60,12 +60,12 @@
     "apply": "ນຳໃຊ້",
     "cancel": "ຍົກເລີກ",
     "timeUp": "ໝົດເວລາ!",
-    "rotate": "ໝູນ 90° (ກົດອີກຄັ້ງເພື່ອໝູນຕໍ່)",
+    "rotate": "ໝູນ 180°",
     "more": "+{n} ເພີ່ມເຕີມ",
     "remaining": "ເຫຼືອ {n}",
     "keepAwake": "ເປີດໜ້າຈໍໄວ້",
     "finalResult": "ຜົນລັບສຸດທ້າຍ",
-    "rotateShort": "ໝູນ 90°"
+    "rotateShort": "ໝູນ 180°"
   },
   "add": {
     "wheel": "ວົງລໍ້",

@@ -60,12 +60,12 @@
     "apply": "Zastosuj",
     "cancel": "Anuluj",
     "timeUp": "Koniec czasu!",
-    "rotate": "Obróć o 90° (naciśnij ponownie, aby obracać dalej)",
+    "rotate": "Obróć o 180°",
     "more": "+{n} więcej",
     "remaining": "Zostało {n}",
     "keepAwake": "Nie wygaszaj ekranu",
     "finalResult": "Wynik końcowy",
-    "rotateShort": "Obróć o 90°"
+    "rotateShort": "Obróć o 180°"
   },
   "add": {
     "wheel": "Koło",
@@ -264,7 +264,7 @@
     },
     "counters": {
       "title": "Liczniki",
-      "text": "Liczniki liczą w górę lub w dół z własnymi krokami, limitami, miejscami po przecinku i alertami. Przytrzymaj przycisk, aby powtarzać. Obracaj licznik co 90° dla gracza naprzeciwko."
+      "text": "Liczniki liczą w górę lub w dół z własnymi krokami, limitami, miejscami po przecinku i alertami. Przytrzymaj przycisk, aby powtarzać. Obróć licznik o 180° dla gracza naprzeciwko."
     },
     "timers": {
       "title": "Timery",
