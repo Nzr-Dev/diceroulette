@@ -126,6 +126,8 @@ export default defineNuxtConfig({
       { code: 'hi', language: 'hi-IN', name: 'हिन्दी', file: 'hi.json' },
       { code: 'bn', language: 'bn-BD', name: 'বাংলা', file: 'bn.json' },
       { code: 'am', language: 'am-ET', name: 'አማርኛ', file: 'am.json' },
+      { code: 'ar', language: 'ar', name: 'العربية', file: 'ar.json', dir: 'rtl' },
+      { code: 'fa', language: 'fa-IR', name: 'فارسی', file: 'fa.json', dir: 'rtl' },
     ],
     detectBrowserLanguage: {
       useCookie: true,

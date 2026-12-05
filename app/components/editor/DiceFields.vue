@@ -101,7 +101,7 @@ const optional = (v: number | null | undefined) => v ?? undefined
     <!-- Highlights -->
     <section class="space-y-3">
       <EditorHeading :title="t('editor.highlights')" help-id="highlights" />
-      <UButton block color="neutral" variant="outline" icon="i-lucide-palette" trailing-icon="i-lucide-chevron-right" class="justify-start" :label="t('editor.highlightColorsLink')" @click="settingsOpen = true" />
+      <UButton block color="neutral" variant="outline" icon="i-lucide-palette" trailing-icon="i-lucide-chevron-right" class="justify-start" :ui="{ trailingIcon: 'rtl:-scale-x-100' }" :label="t('editor.highlightColorsLink')" @click="settingsOpen = true" />
 
       <div class="flex items-center gap-3">
         <EditorSwitch v-model="draft.highlights.winner.enabled" :label="t('editor.winner')" help-id="winner" />

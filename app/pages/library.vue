@@ -122,7 +122,7 @@ function syncInfo(id: string): { icon: string; label: string } | null {
             <span class="block font-medium">{{ t('library.quickTitle') }}</span>
             <span class="block text-sm text-muted">{{ t('library.quickHelp') }}</span>
           </span>
-          <UIcon name="i-lucide-chevron-right" class="size-5 shrink-0 text-muted" />
+          <UIcon name="i-lucide-chevron-right" class="size-5 shrink-0 text-muted rtl:-scale-x-100" />
         </NuxtLink>
       </UCard>
 
@@ -159,7 +159,7 @@ function syncInfo(id: string): { icon: string; label: string } | null {
       </UCard>
 
       <section v-if="library.trash.length" class="space-y-2 pt-4">
-        <UButton color="neutral" variant="ghost" :icon="trashOpen ? 'i-lucide-chevron-down' : 'i-lucide-chevron-right'" :label="`${t('library.trash')} (${library.trash.length})`" @click="trashOpen = !trashOpen" />
+        <UButton color="neutral" variant="ghost" :icon="trashOpen ? 'i-lucide-chevron-down' : 'i-lucide-chevron-right'" :label="`${t('library.trash')} (${library.trash.length})`" :ui="{ leadingIcon: 'rtl:-scale-x-100' }" @click="trashOpen = !trashOpen" />
         <div v-if="trashOpen" class="space-y-2">
           <p class="text-sm text-muted">{{ t('library.trashHelp') }}</p>
           <div v-for="table in library.trash" :key="table.id" class="flex items-center gap-2 rounded-lg border border-default px-3 py-2">

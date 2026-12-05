@@ -17,7 +17,7 @@ useSeoMeta({ title: () => shown.value.doc.title })
 <template>
   <article class="space-y-5">
     <div class="flex items-center gap-2">
-      <UButton :to="localePath('/')" icon="i-lucide-arrow-left" color="neutral" variant="ghost" :aria-label="t('library.back')" />
+      <UButton :to="localePath('/')" icon="i-lucide-arrow-left" class="rtl:-scale-x-100" color="neutral" variant="ghost" :aria-label="t('library.back')" />
       <h1 class="text-xl font-semibold">{{ shown.doc.title }}</h1>
     </div>
     <p class="text-sm text-muted">{{ t('legal.updated', { date }) }}</p>
