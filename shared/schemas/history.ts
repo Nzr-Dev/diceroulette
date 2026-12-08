@@ -7,26 +7,26 @@ import { wheelResultSchema } from './wheel'
 const common = {
   tableId: idSchema,
   at: isoDateSchema,
-  /** Free text, no player profiles: whoever the user typed. */
+  /** Texto libre, sin perfiles de jugadores: lo que haya escrito el usuario. */
   player: nameSchema.optional(),
 }
 
 const elementInfo = {
   elementId: idSchema,
-  /** Name of the element at the moment of the roll. */
+  /** Nombre del elemento en el momento de la tirada. */
   elementName: nameSchema,
 }
 
-/** One element inside a «roll all». */
+/** Un elemento dentro de una acción «tirar todo». */
 export const rolledItemSchema = z.discriminatedUnion('kind', [
   z.object({ ...elementInfo, kind: z.literal('dice'), roll: lastRollSchema }),
   z.object({ ...elementInfo, kind: z.literal('wheel'), result: wheelResultSchema }),
 ])
 
 /**
- * One line of the history. The history lives only on the device, in its own
- * local store, outside the table JSON (so it is never exported or synced).
- * «Roll all» is ONE line with every result inside, so it counts once against the limit.
+ * Una línea del historial. El historial solo está en el dispositivo, en su propio
+ * almacenamiento local, fuera del JSON de la tabla (por lo que nunca se exporta ni se sincroniza).
+ * «Tirar todo» ocupa UNA línea con todos los resultados, así que cuenta una sola vez para el límite.
  */
 export const historyEntrySchema = z.discriminatedUnion('kind', [
   z.object({ ...common, ...elementInfo, kind: z.literal('dice'), roll: lastRollSchema }),

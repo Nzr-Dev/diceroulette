@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DEFAULT_HIGHLIGHT_COLORS } from '#shared/schemas'
 
-/** Preferences of this device: glow colors of the dice. They are not sent to the account. */
+/** Preferencias de este dispositivo: colores del brillo de los dados. No se envían a la cuenta. */
 const open = useState('settings-open', () => false)
 const { t } = useI18n()
 const store = useSettingsStore()
@@ -22,7 +22,7 @@ const isDefault = computed(
 </script>
 
 <template>
-  <!-- Also opened from the element editor (a side panel): it must stay on top of it. -->
+  <!-- También se abre desde el editor de elementos (un panel lateral): debe quedar por encima de él. -->
   <UModal v-model:open="open" :title="t('settings.title')" :description="t('settings.description')" :ui="{ overlay: 'z-[60]', content: 'z-[60]' }">
     <template #body>
       <div class="space-y-5">

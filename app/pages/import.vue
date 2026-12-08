@@ -16,8 +16,8 @@ type State =
 const state = ref<State>({ kind: 'loading' })
 const adding = ref(false)
 
-// The data is in the part after «#»: it never reaches the server. It is shown to the person
-// for confirmation before anything is saved.
+// Los datos están en la parte que sigue a «#»: nunca llegan al servidor. Se muestran a la persona
+// para que confirme antes de guardar nada.
 onMounted(async () => {
   await settings.load()
   const data = new URLSearchParams(location.hash.slice(1)).get('t')

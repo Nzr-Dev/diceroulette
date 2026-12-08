@@ -7,7 +7,7 @@ import {
   type SyncResponse,
 } from './protocol'
 
-/** A stored table. `sizeBytes` is what counts against the account limit. */
+/** Una tabla almacenada. `sizeBytes` es lo que cuenta para el límite de la cuenta. */
 export interface StoredTable {
   id: string
   revision: number
@@ -16,41 +16,41 @@ export interface StoredTable {
 }
 
 /**
- * What the sync logic needs from the database. The real one (Prisma + Postgres) and the
- * in-memory one used by the tests implement this same interface.
- * Every call inside `transaction` must see a consistent state.
+ * Lo que la lógica de sincronización necesita de la base de datos. La implementación real (Prisma + Postgres) y la
+ * que se usa en memoria en las pruebas implementan esta misma interfaz.
+ * Cada llamada dentro de `transaction` debe ver un estado coherente.
  */
 export interface SyncTx {
-  /** The table with this id if it belongs to the account. `taken` is true if it exists but belongs to someone else. */
+  /** La tabla con este identificador si pertenece a la cuenta. `taken` es true si existe, pero pertenece a otra persona. */
   getTable(userId: string, id: string): Promise<{ stored: StoredTable | null; taken: boolean }>
-  /** Total bytes stored by the account, deleted tables included. */
+  /** Bytes totales almacenados por la cuenta, incluidas las tablas eliminadas. */
   totalBytes(userId: string): Promise<number>
-  /** Next number of the account counter (increments it). */
+  /** Siguiente número del contador de la cuenta (lo incrementa). */
   nextRevision(userId: string): Promise<number>
-  /** Current value of the account counter. */
+  /** Valor actual del contador de la cuenta. */
   currentRevision(userId: string): Promise<number>
   putTable(userId: string, stored: StoredTable): Promise<void>
-  /** Tables with revision > cursor, ordered by revision, at most `limit` of them. */
+  /** Tablas con revision > cursor, ordenadas por revisión, hasta un máximo de `limit`. */
   listSince(userId: string, cursor: number, limit: number): Promise<StoredTable[]>
-  /** Removes for good the tables deleted before `before` (ISO date). */
+  /** Elimina definitivamente las tablas borradas antes de `before` (fecha ISO). */
   purgeDeleted(userId: string, before: string): Promise<void>
 }
 
 export interface SyncStore {
   /**
-   * Runs `fn` as one transaction for this account. The store must lock the account first, so two
-   * syncs of the same account run one after the other (otherwise both could pass the conflict check
-   * and one would silently overwrite the other).
+   * Ejecuta `fn` como una transacción para esta cuenta. El almacenamiento debe bloquear primero la cuenta, para que dos
+   * sincronizaciones de la misma cuenta se ejecuten una después de otra (de lo contrario, ambas podrían superar la comprobación
+   * de conflictos y una sobrescribiría silenciosamente a la otra).
    */
   transaction<T>(userId: string, fn: (tx: SyncTx) => Promise<T>): Promise<T>
 }
 
-/** Days a deleted table is kept on the server (same as the local trash). */
+/** Días que se conserva una tabla eliminada en el servidor (igual que en la papelera local). */
 export const SERVER_TRASH_DAYS = 30
 
 /**
- * Handles one sync request of one account. The caller must have checked who the user is:
- * `userId` is never taken from the request body.
+ * Gestiona una solicitud de sincronización de una cuenta. Quien llama debe haber comprobado quién es el usuario:
+ * `userId` nunca se obtiene del cuerpo de la solicitud.
  */
 export async function applySync(
   store: SyncStore,
@@ -70,12 +70,12 @@ export async function applySync(
 
       const parsed = parseTable(change.table)
       if (!parsed.success) {
-        // The only failure that is not «invalid» is a table that is too big.
+        // El único error que no es «inválido» es que una tabla sea demasiado grande.
         reject(/too big|bytes|limit/i.test(parsed.error) ? 'tooBig' : 'invalid')
         continue
       }
       const table = parsed.data
-      // The quick table is a scratchpad of each device: it never goes to the server.
+      // La tabla rápida es un espacio provisional de cada dispositivo: nunca se envía al servidor.
       if (table.id !== change.id || table.isQuick) {
         reject('invalid')
         continue
@@ -83,7 +83,7 @@ export async function applySync(
 
       const { stored, taken } = await tx.getTable(userId, change.id)
       if (taken) {
-        // The id belongs to another account. Do not say so: just refuse.
+        // El identificador pertenece a otra cuenta. No lo reveles: simplemente rechaza la solicitud.
         reject('invalid')
         continue
       }
@@ -99,7 +99,7 @@ export async function applySync(
       }
       const newTotal = total - (stored?.sizeBytes ?? 0) + sizeBytes
       if (newTotal > LIMITS.maxAccountBytes && sizeBytes > (stored?.sizeBytes ?? 0)) {
-        // Going over the limit blocks growth only: shrinking or deleting is always allowed.
+        // Superar el límite solo impide aumentar el tamaño: siempre se permite reducirlo o eliminar datos.
         reject('quota')
         continue
       }

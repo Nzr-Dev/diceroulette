@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Optional #RRGGBB color. The native picker only ever returns that format. */
+/** Color #RRGGBB opcional. El selector nativo siempre devuelve ese formato. */
 const model = defineModel<string | undefined>()
 const props = defineProps<{ label: string; defaultLabel?: string; helpId?: string }>()
 const { t } = useI18n()

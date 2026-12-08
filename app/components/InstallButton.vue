@@ -1,10 +1,10 @@
 <script setup lang="ts">
-/** Shows «Install» only when the browser says the app can be installed. */
+/** Muestra «Instalar» solo cuando el navegador indica que se puede instalar la aplicación. */
 const { t } = useI18n()
 const { $pwa } = useNuxtApp()
 const toast = useToast()
 
-// Tell the person once that it now works without a connection.
+// Avisa una sola vez de que ya funciona sin conexión.
 watch(
   () => $pwa?.offlineReady,
   (ready) => {

@@ -7,8 +7,8 @@ function rangeOf(db: DiceRouletteDb, tableId: string) {
 }
 
 /**
- * Adds a line to the history of a table and keeps only the last `limit` lines.
- * The history is local only: it is never exported or synced.
+ * Añade una línea al historial de una tabla y conserva solo las últimas `limit` líneas.
+ * El historial es solo local: nunca se exporta ni se sincroniza.
  */
 export async function addHistory(
   db: DiceRouletteDb,
@@ -24,12 +24,12 @@ export async function addHistory(
   })
 }
 
-/** Newest first. */
+/** Primero, el más reciente. */
 export async function listHistory(db: DiceRouletteDb, tableId: string, max: number = LIMITS.defaultHistoryEntries) {
   return rangeOf(db, tableId).reverse().limit(max).toArray()
 }
 
-/** Removes every line of a table. */
+/** Elimina todas las líneas de una tabla. */
 export async function deleteHistory(db: DiceRouletteDb, tableId: string): Promise<void> {
   await rangeOf(db, tableId).delete()
 }

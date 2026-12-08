@@ -1,4 +1,4 @@
 import { useAuth } from '../../utils/auth'
 
-// Every /api/auth/* request (sign in, callback, session, sign out...) is handled by Better Auth.
+// Better Auth gestiona todas las solicitudes /api/auth/* (inicio de sesión, callback, sesión, cierre de sesión...).
 export default defineEventHandler((event) => useAuth().handler(toWebRequest(event)))

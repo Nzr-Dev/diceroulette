@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Title of a group of settings, with its help (see EditorField). */
+/** Título de un grupo de ajustes, con ayuda (consulta EditorField). */
 defineProps<{ title: string; helpId?: string }>()
 const { t } = useI18n()
 const show = useEditorHelp()

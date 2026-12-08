@@ -1,6 +1,6 @@
 /**
- * Keeps the screen on while the person plays (so the phone does not go dark on the table).
- * The choice is remembered on this device. Browsers that cannot do it just hide the switch.
+ * Mantiene la pantalla encendida mientras se juega (para que el teléfono no se apague sobre la mesa).
+ * La opción se recuerda en este dispositivo. Los navegadores que no lo admiten simplemente ocultan el interruptor.
  */
 const KEY = 'diceroulette:keepAwake'
 
@@ -20,7 +20,7 @@ export function useWakeLock() {
     try {
       localStorage.setItem(KEY, value ? '1' : '0')
     } catch {
-      /* private mode: it just will not be remembered */
+      /* modo privado: simplemente no se recordará */
     }
   }
 
@@ -52,7 +52,7 @@ export function useWakeLock() {
     }
   }
 
-  // The system drops the lock when the tab is hidden; take it again when it comes back.
+  // El sistema libera el bloqueo al ocultar la pestaña; vuelve a activarlo cuando se muestra de nuevo.
   function onVisible() {
     if (document.visibilityState === 'visible' && remembered() && !sentinel) void acquire()
   }

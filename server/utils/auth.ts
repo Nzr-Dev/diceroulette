@@ -3,7 +3,7 @@ import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { usePrisma } from './prisma'
 
 /**
- * Accounts: Google sign-in only. Secrets come from environment variables (never from the code):
+ * Cuentas: solo inicio de sesión con Google. Los secretos se obtienen de variables de entorno (nunca del código):
  * BETTER_AUTH_SECRET, BETTER_AUTH_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET.
  */
 let instance: ReturnType<typeof createAuth> | undefined
@@ -17,7 +17,7 @@ function createAuth() {
     baseURL: process.env.BETTER_AUTH_URL,
     secret: process.env.BETTER_AUTH_SECRET,
     socialProviders: { google: { clientId, clientSecret } },
-    // The person can delete their account (GDPR): their tables in the cloud go with it.
+    // La persona puede eliminar su cuenta (RGPD): sus tablas en la nube también se eliminan.
     user: { deleteUser: { enabled: true } },
   })
 }

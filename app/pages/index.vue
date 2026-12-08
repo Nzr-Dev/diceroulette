@@ -5,7 +5,7 @@ const settings = useSettingsStore()
 
 useSeoMeta({ title: () => t('home.title'), description: () => t('home.description') })
 
-// The quick table lives in the browser (IndexedDB), so it is opened on the client only.
+// La tabla rápida está en el navegador (IndexedDB), así que solo se abre en el cliente.
 const ready = ref(false)
 onMounted(async () => {
   await settings.load()

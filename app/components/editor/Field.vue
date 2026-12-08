@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** A form field with its help: a «?» next to the label, or the text under the field when «Show help» is on. */
+/** Campo de formulario con ayuda: un «?» junto a la etiqueta o el texto debajo del campo cuando está activado «Mostrar ayuda». */
 defineProps<{ label: string; helpId?: string }>()
 const { t } = useI18n()
 const show = useEditorHelp()

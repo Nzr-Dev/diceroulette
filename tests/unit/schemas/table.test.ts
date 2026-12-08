@@ -48,7 +48,7 @@ describe('table', () => {
   })
 
   it('rejects a table bigger than the size limit', () => {
-    // Many valid dice with the biggest allowed labels go past 1 MB.
+    // Muchos dados válidos con las etiquetas más largas permitidas superan 1 MB.
     const bigFaces = Array.from({ length: 200 }, (_, i) => ({ id: uuid(), label: 'x'.repeat(100), value: i }))
     const elements = Array.from({ length: 60 }, () => makeDice({ groups: [{ id: uuid(), count: 1, faces: bigFaces }] }))
     const result = parseTable(makeTable({ elements }))

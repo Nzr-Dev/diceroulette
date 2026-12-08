@@ -7,14 +7,14 @@ const { t } = useI18n()
 const orNull = (v: number | null | undefined) => v ?? null
 
 const operatorItems = computed(() => COLOR_RULE_OPERATORS.map((value) => ({ value, label: t(`editor.rule_${value}`) })))
-/** Marks a rule that repeats the kind and value of an earlier one: it would collide, so it is not allowed. */
+/** Marca una regla que repite el tipo y el valor de otra anterior: entraría en conflicto, así que no está permitida. */
 function clashes(index: number): boolean {
   const rule = draft.value.colorRules[index]
   return !!rule && draft.value.colorRules.some((other, i) => i < index && other.op === rule.op && other.value === rule.value)
 }
 function addRule() {
   if (draft.value.colorRules.length >= LIMITS.maxAlertsPerCounter) return
-  // A value that is not used yet, so the new rule does not collide with another one.
+  // Un valor que aún no se usa, para que la nueva regla no entre en conflicto con otra.
   const used = new Set(draft.value.colorRules.filter((r) => r.op === 'eq').map((r) => r.value))
   let value = 0
   while (used.has(value)) value += 1

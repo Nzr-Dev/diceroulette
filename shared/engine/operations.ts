@@ -5,10 +5,10 @@ export type OperationResult =
   | { ok: false; error: 'noValues' | 'divisionByZero' }
 
 /**
- * Combines the numeric values of a roll.
- * - sum / multiply / max / min / average: use all the values.
- * - subtract / divide: start with the first value and subtract / divide by the rest, in order.
- * Faces without a numeric value must be filtered out before calling this.
+ * Combina los valores numéricos de una tirada.
+ * - sum / multiply / max / min / average: usa todos los valores.
+ * - subtract / divide: empieza por el primer valor y resta o divide por los demás, en orden.
+ * Antes de llamar a esta función, hay que filtrar las caras sin valor numérico.
  */
 export function applyOperation(operation: Operation, values: readonly number[]): OperationResult {
   const [first, ...rest] = values

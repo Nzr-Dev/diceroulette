@@ -2,7 +2,7 @@
 import { counterColor, counterValueAt, reachedAlerts } from '#shared/engine'
 import type { CounterElement } from '#shared/schemas'
 
-/** One counter (number with − and +). An element with several counters shows one cell each. */
+/** Un contador (número con − y +). Un elemento con varios contadores muestra una celda para cada uno. */
 const props = defineProps<{ element: CounterElement; index: number; compact?: boolean }>()
 const { t, locale } = useI18n()
 const store = useTableStore()

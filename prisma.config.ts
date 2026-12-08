@@ -1,8 +1,8 @@
 import 'dotenv/config'
 import { defineConfig, env } from 'prisma/config'
 
-// The Prisma command line (migrate, generate) uses the DIRECT Neon address (without «-pooler»).
-// The app itself uses the pooled one (DATABASE_URL) through the driver adapter in server/utils/prisma.ts.
+// La línea de comandos de Prisma (migrate, generate) usa la dirección DIRECTA de Neon (sin «-pooler»).
+// La aplicación usa la dirección agrupada (DATABASE_URL) mediante el adaptador de controlador en server/utils/prisma.ts.
 export default defineConfig({
   schema: 'prisma/schema.prisma',
   datasource: {

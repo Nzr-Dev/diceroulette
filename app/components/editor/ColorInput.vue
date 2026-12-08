@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * Color chooser: the native picker plus the color code (#RRGGBB) as text, to type, paste or copy.
- * Only a valid code changes the color.
+ * Selector de color: el selector nativo y el código de color (#RRGGBB) como texto para escribir, pegar o copiar.
+ * Solo un código válido cambia el color.
  */
 const model = defineModel<string>({ required: true })
 defineProps<{ label: string }>()
@@ -11,7 +11,7 @@ const toast = useToast()
 const text = ref(model.value)
 watch(model, (value) => (text.value = value))
 
-/** Accepts «#abc», «abc», «#aabbcc» or «aabbcc». */
+/** Acepta «#abc», «abc», «#aabbcc» o «aabbcc». */
 function normalize(raw: string): string | null {
   const value = raw.trim().replace(/^#/, '')
   if (/^[0-9a-fA-F]{3}$/.test(value)) return `#${[...value].map((c) => c + c).join('').toLowerCase()}`
@@ -31,7 +31,7 @@ async function copy() {
     await navigator.clipboard.writeText(model.value)
     toast.add({ title: t('editor.copied'), color: 'success', icon: 'i-lucide-check' })
   } catch {
-    /* clipboard blocked: the code can still be selected by hand */
+    /* portapapeles bloqueado: el código aún se puede seleccionar manualmente */
   }
 }
 </script>

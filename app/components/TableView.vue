@@ -6,14 +6,14 @@ const store = useTableStore()
 const toast = useToast()
 
 
-// Saves before the tab is hidden or closed (phones kill tabs without warning).
+// Guarda antes de ocultar o cerrar la pestaña (los teléfonos pueden cerrarlas sin avisar).
 function onHide() {
   if (document.visibilityState === 'hidden') void store.flush()
 }
 onMounted(() => document.addEventListener('visibilitychange', onHide))
 onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHide))
 
-// One tick per second for the timers; the time itself comes from Date.now().
+// Un pulso por segundo para los temporizadores; la hora se obtiene de Date.now().
 let interval: ReturnType<typeof setInterval> | undefined
 onMounted(() => {
   interval = setInterval(() => {
@@ -29,7 +29,7 @@ const library = useLibraryStore()
 const localePath = useLocalePath()
 const editing = computed(() => store.mode === 'edit')
 
-// Reordering: drag the grip in edit mode (the up/down buttons of each card do the same without dragging).
+// Reordenación: arrastra el control en el modo de edición (los botones arriba/abajo de cada tarjeta hacen lo mismo sin arrastrar).
 const listEl = ref<HTMLElement>()
 let sortable: { destroy: () => void } | undefined
 async function setupSort() {
@@ -44,7 +44,7 @@ async function setupSort() {
     onEnd(evt) {
       const { oldIndex, newIndex, item, from } = evt
       if (oldIndex === undefined || newIndex === undefined || oldIndex === newIndex) return
-      // Vue owns the DOM: put the card back where it was and let the state move it.
+      // Vue controla el DOM: devuelve la tarjeta a su sitio y deja que el estado la mueva.
       item.remove()
       from.insertBefore(item, from.children[oldIndex] ?? null)
       store.moveElement(oldIndex, newIndex)
@@ -99,7 +99,7 @@ async function saveToLibrary() {
         </UInput>
         <h1 v-else class="text-xl font-semibold truncate">{{ store.table.name }}</h1>
       </div>
-      <!-- Every page needs a heading for screen readers; the quick table and the edit-mode name field have none visible. -->
+      <!-- Todas las páginas necesitan un encabezado para los lectores de pantalla; la tabla rápida y el campo de nombre del modo de edición no tienen uno visible. -->
       <h1 v-if="store.table.isQuick || editing" class="sr-only">{{ store.table.isQuick ? t('home.quickTable') : store.table.name }}</h1>
 
       <TableToolbar @roll-all="rollEverything" />

@@ -1,38 +1,38 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
-/* Light: soft gray with black elements. Dark: almost black with white elements. */
+/* Claro: gris suave con elementos negros. Oscuro: casi negro con elementos blancos. */
 :root {
   --ui-bg: #f4f4f5;
-  /* Darker than the default so muted text keeps enough contrast on the soft gray (WCAG AA). */
+  /* Más oscuro que el valor predeterminado para que el texto atenuado conserve suficiente contraste sobre el gris suave (WCAG AA). */
   --ui-text-muted: var(--color-zinc-600);
 }
 
 :root:not(.dark) {
-  /* Strong lines: darker than the default so borders and inputs are easy to see on the soft gray. */
+  /* Líneas marcadas: más oscuras que el valor predeterminado para que los bordes y campos se distingan sobre el gris suave. */
   --ui-border: var(--color-zinc-400);
   --ui-border-muted: var(--color-zinc-300);
   --ui-border-accented: var(--color-zinc-500);
-  /* Red text on the pale red alert background needs a darker red in light mode. */
+  /* El texto rojo sobre el fondo rojo pálido de alerta necesita un tono más oscuro en el tema claro. */
   --ui-error: var(--color-red-700);
 }
 
 .dark {
   --ui-bg: #0b0b0d;
   --ui-text-muted: var(--color-zinc-400);
-  /* Strong lines: lighter than the default so borders stand out on the almost black background. */
+  /* Líneas marcadas: más claras que el valor predeterminado para que los bordes destaquen sobre el fondo casi negro. */
   --ui-border: var(--color-zinc-600);
   --ui-border-muted: var(--color-zinc-700);
   --ui-border-accented: var(--color-zinc-500);
 }
 
 body {
-  /* Phones: no accidental zoom or pull-to-refresh while playing. */
+  /* Teléfonos: evita el zoom accidental y la actualización al arrastrar mientras se juega. */
   overscroll-behavior-y: contain;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Short, simple animations. Turned off for people who asked for less motion. */
+/* Animaciones breves y sencillas. Se desactivan para quienes han solicitado menos movimiento. */
 @keyframes dr-shake {
   0%, 100% { transform: translateX(0) rotate(0); }
   20% { transform: translateX(-4px) rotate(-6deg); }
@@ -43,7 +43,7 @@ body {
 @keyframes dr-pulse {
   50% { opacity: 0.45; }
 }
-/* A die rolls in from the side, spinning, and slows down until it stops. */
+/* Un dado aparece desde un lado girando y va más despacio hasta detenerse. */
 @keyframes dr-roll {
   0% { transform: translateX(-56px) rotate(-540deg); opacity: 0; }
   20% { opacity: 1; }

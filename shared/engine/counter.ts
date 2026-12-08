@@ -1,18 +1,18 @@
 import type { CounterElement } from '../schemas'
 import { normalizeZero } from './rounding'
 
-/** Removes floating point noise: 0.1 + 0.2 becomes 0.3. */
+/** Elimina los errores de precisión de coma flotante: 0.1 + 0.2 pasa a ser 0.3. */
 function cleanFloat(value: number): number {
   return Number(value.toFixed(10))
 }
 
-/** Value of the counter at `index` (0 is the first one). Missing values start at the initial value. */
+/** Valor del contador en `index` (0 es el primero). Los valores que faltan empiezan en el valor inicial. */
 export function counterValueAt(counter: CounterElement, index = 0): number {
   if (index === 0) return counter.value
   return counter.extra?.[index - 1] ?? counter.initial
 }
 
-/** Sets the value of one counter, keeping it inside the minimum, the maximum and the counter's own rules. */
+/** Establece el valor de un contador, respetando los mínimos, máximos y sus propias reglas. */
 export function setCounterValue(counter: CounterElement, value: number, index = 0): CounterElement {
   let next = cleanFloat(value)
   if (!counter.allowDecimals) next = Math.round(next)
@@ -27,31 +27,31 @@ export function setCounterValue(counter: CounterElement, value: number, index = 
   return { ...counter, extra }
 }
 
-/** Adds (direction 1) or subtracts (direction -1) one step. The multiplier is for long presses. */
+/** Suma (dirección 1) o resta (dirección -1) un paso. El multiplicador se usa al mantener pulsado. */
 export function stepCounter(counter: CounterElement, direction: 1 | -1, multiplier = 1, index = 0): CounterElement {
   return setCounterValue(counter, counterValueAt(counter, index) + direction * counter.step * multiplier, index)
 }
 
-/** One counter goes back to the initial value. */
+/** Devuelve un contador a su valor inicial. */
 export function resetCounterAt(counter: CounterElement, index: number): CounterElement {
   return setCounterValue(counter, counter.initial, index)
 }
 
-/** Every counter of the element goes back to the initial value. */
+/** Devuelve cada contador del elemento a su valor inicial. */
 export function resetCounter(counter: CounterElement): CounterElement {
   return { ...setCounterValue(counter, counter.initial), extra: Array.from({ length: Math.max(counter.count - 1, 0) }, () => setCounterValue(counter, counter.initial).value) }
 }
 
-/** Alerts whose value is the current value of the counter at `index`, for example the alert for 0. */
+/** Alertas cuyo valor coincide con el valor actual del contador en `index`, por ejemplo, la alerta para 0. */
 export function reachedAlerts(counter: CounterElement, index = 0): CounterElement['alerts'] {
   const value = counterValueAt(counter, index)
   return counter.alerts.filter((alert) => alert.value === value)
 }
 
 /**
- * Color of the number for the current value, or undefined for the default.
- * «Equal to» wins over ranges. Between several ranges that match, the one whose value is closest to
- * the counter's value wins (so «at most 5» beats «at most 10» when the counter is at 3).
+ * Color del número para el valor actual, o undefined para usar el predeterminado.
+ * «Igual a» prevalece sobre los rangos. Si coinciden varios rangos, prevalece el cuyo valor esté más cerca
+ * del contador (así que «como máximo 5» prevalece sobre «como máximo 10» si el contador está en 3).
  */
 export function counterColor(counter: Pick<CounterElement, 'value' | 'color' | 'colorRules'>): string | undefined {
   const rules = counter.colorRules ?? []

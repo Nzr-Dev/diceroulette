@@ -1,7 +1,7 @@
 /**
- * After a new deploy the old JavaScript files disappear from the server. A page that was opened before
- * the deploy then fails to load parts of itself on demand (for example the emoji picker) and does nothing.
- * When that happens, reload once to get the new version. The flag stops a reload loop if the problem stays.
+ * Tras un nuevo despliegue, los archivos JavaScript antiguos desaparecen del servidor. Una página que se abrió antes
+ * del despliegue puede fallar al cargar partes bajo demanda (por ejemplo, el selector de emojis) y quedarse sin responder.
+ * En ese caso, recarga una vez para obtener la nueva versión. La marca evita un bucle de recargas si el problema persiste.
  */
 export default defineNuxtPlugin(() => {
   window.addEventListener('vite:preloadError', (event) => {
@@ -11,7 +11,7 @@ export default defineNuxtPlugin(() => {
       if (Date.now() - last < 30_000) return
       sessionStorage.setItem('dr-chunk-reload', String(Date.now()))
     } catch {
-      // Without sessionStorage we cannot guard against a loop, so do nothing.
+      // Sin sessionStorage no podemos evitar un bucle, así que no hacemos nada.
       return
     }
     window.location.reload()

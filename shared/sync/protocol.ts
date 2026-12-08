@@ -3,26 +3,26 @@ import { idSchema } from '../schemas/common'
 import { tableSchema, type GameTable } from '../schemas/table'
 
 /**
- * Sync protocol between a device and the server.
+ * Protocolo de sincronización entre un dispositivo y el servidor.
  *
- * - The server keeps ONE counter per account. Every time a table is saved, it gets the next
- *   number as its `revision`. A device remembers the highest number it has seen (`cursor`),
- *   so «what changed since I last asked?» is simply «revision > cursor».
- * - A device sends the revision it last saw of each table (`baseRevision`). If the server has a
- *   newer one, somebody else changed the table first: that is a conflict.
- * - Conflicts never lose data: the server version wins and the device keeps its own version as a copy.
+ * - El servidor mantiene UN contador por cuenta. Cada vez que se guarda una tabla, recibe el siguiente
+ *   número como `revision`. Un dispositivo recuerda el número más alto que ha visto (`cursor`),
+ *   así que «¿qué ha cambiado desde la última vez que pregunté?» equivale a «revision > cursor».
+ * - Un dispositivo envía la última revisión que vio de cada tabla (`baseRevision`). Si el servidor tiene una
+ *   más reciente, alguien modificó primero la tabla: hay un conflicto.
+ * - Los conflictos nunca provocan pérdida de datos: prevalece la versión del servidor y el dispositivo conserva la suya como copia.
  */
 
-/** Most tables a device sends in one request (the request body also has a size limit). */
+/** Número máximo de tablas que un dispositivo envía en una solicitud (el cuerpo de la solicitud también tiene un límite de tamaño). */
 export const MAX_CHANGES_PER_REQUEST = 20
-/** Most tables the server returns in one response; the device asks again while `hasMore` is true. */
+/** Número máximo de tablas que devuelve el servidor en una respuesta; el dispositivo vuelve a preguntar mientras `hasMore` sea true. */
 export const MAX_REMOTE_PER_RESPONSE = 20
 
 export const changeSchema = z.object({
   id: idSchema,
-  /** Revision of this table the device last saw, or null if it never synced it. */
+  /** Revisión de esta tabla que el dispositivo vio por última vez, o null si nunca la sincronizó. */
   baseRevision: z.number().int().nonnegative().nullable(),
-  /** The table as JSON. It is validated again on the server; a deleted table carries `deletedAt`. */
+  /** La tabla como JSON. El servidor la vuelve a validar; una tabla eliminada incluye `deletedAt`. */
   table: z.unknown(),
 })
 export type Change = z.infer<typeof changeSchema>
@@ -34,13 +34,13 @@ export const syncRequestSchema = z.object({
 export type SyncRequest = z.infer<typeof syncRequestSchema>
 
 export type ConflictReason =
-  /** The server has a newer version. */
+  /** El servidor tiene una versión más reciente. */
   | 'stale'
-  /** The table is bigger than the limit per table. */
+  /** La tabla supera el límite de tamaño por tabla. */
   | 'tooBig'
-  /** The account would go over its storage limit. */
+  /** La cuenta superaría su límite de almacenamiento. */
   | 'quota'
-  /** Not a valid table. */
+  /** La tabla no es válida. */
   | 'invalid'
 
 export interface RemoteTable {
@@ -49,15 +49,15 @@ export interface RemoteTable {
 }
 
 export type SyncResponse = {
-  /** Tables the server accepted, with their new revision. */
+  /** Tablas aceptadas por el servidor, con su nueva revisión. */
   applied: { id: string; revision: number }[]
-  /** Tables the server did not accept. For `stale`, `server` is the version that won. */
+  /** Tablas que el servidor no aceptó. En el caso de `stale`, `server` es la versión que prevaleció. */
   conflicts: { id: string; reason: ConflictReason; server?: RemoteTable }[]
-  /** Tables changed on the server since the cursor (the ones just applied are not repeated). */
+  /** Tablas modificadas en el servidor desde el cursor (no se repiten las que se acaban de aplicar). */
   remote: RemoteTable[]
-  /** New cursor to send next time. */
+  /** Nuevo cursor que se enviará la próxima vez. */
   cursor: number
-  /** True if there are more changes to download: ask again. */
+  /** True si quedan más cambios por descargar: vuelve a preguntar. */
   hasMore: boolean
 }
 

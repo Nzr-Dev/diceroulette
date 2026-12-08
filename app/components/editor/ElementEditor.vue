@@ -18,7 +18,7 @@ const open = computed({
   },
 })
 
-// A copy to edit: nothing changes in the table until «Save».
+// Una copia para editar: nada cambia en la tabla hasta que se pulsa «Guardar».
 watch(
   editingId,
   (id) => {

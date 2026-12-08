@@ -1,2 +1,2 @@
-/** Name typed by the person who is playing; goes into the history. Free text, no profiles. */
+/** Nombre escrito por quien juega; se añade al historial. Texto libre, sin perfiles. */
 export const usePlayer = () => useState<string>('player', () => '')

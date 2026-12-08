@@ -5,20 +5,20 @@ import { isoDateSchema } from './common'
 export const TIMER_MODES = ['countdown', 'stopwatch'] as const
 export const TIMER_STATUSES = ['idle', 'running', 'paused', 'finished'] as const
 
-/** Fields specific to the timer type (the common ones are in element.ts). */
+/** Campos específicos del tipo temporizador (los comunes están en element.ts). */
 export const timerFields = {
-  /** countdown = timer that counts down, stopwatch = counts up. */
+  /** countdown = cuenta atrás; stopwatch = cuenta hacia delante. */
   mode: z.enum(TIMER_MODES).default('countdown'),
-  /** Only for the countdown. */
+  /** Solo para la cuenta atrás. */
   durationSeconds: z.int().min(1).max(LIMITS.maxTimerSeconds).optional(),
   status: z.enum(TIMER_STATUSES).default('idle'),
-  /** Time accumulated before the current run, in milliseconds. */
+  /** Tiempo acumulado antes de la ejecución actual, en milisegundos. */
   elapsedMs: z.number().min(0).default(0),
-  /** When the current run started. Null if it is not running. */
+  /** Momento en que comenzó la ejecución actual. Null si no está en marcha. */
   startedAt: isoDateSchema.nullable().default(null),
 }
 
-/** Cross-field rules that apply to the whole timer. */
+/** Reglas entre campos que se aplican al temporizador completo. */
 export function checkTimer(
   timer: { mode: string; durationSeconds?: number; status: string; startedAt: string | null },
   ctx: z.RefinementCtx,

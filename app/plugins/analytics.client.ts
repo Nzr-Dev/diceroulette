@@ -1,13 +1,13 @@
 import { injectAnalytics } from '@vercel/analytics/nuxt/runtime'
 
 /**
- * Visit statistics with Vercel Web Analytics: no cookies, nothing stored in the browser, and only
- * aggregated data (see the privacy page). It does nothing while developing, only on the deployed site.
- * It follows page changes inside the app too.
+ * Estadísticas de visitas con Vercel Web Analytics: sin cookies, sin datos guardados en el navegador y solo
+ * datos agregados (consulta la página de privacidad). No hace nada durante el desarrollo, solo en el sitio publicado.
+ * También registra los cambios de página dentro de la aplicación.
  */
 export default defineNuxtPlugin(() => {
   injectAnalytics({
-    // Shared tables travel in the part of the link after «#». Never send that (or any query) to the statistics.
+    // Las tablas compartidas viajan en la parte del enlace que sigue a «#». Nunca envíes eso (ni ninguna consulta) a las estadísticas.
     beforeSend: (event) => {
       const url = new URL(event.url)
       url.hash = ''

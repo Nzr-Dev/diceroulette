@@ -1,6 +1,6 @@
 /**
- * For the + and − buttons: one step on press, and while held, repeated steps that get
- * bigger after a while (multiplier 10 after about 2.5 seconds).
+ * Para los botones + y −: un paso al pulsar y, mientras se mantienen pulsados, pasos repetidos
+ * que aumentan al cabo de un tiempo (multiplicador 10 después de unos 2,5 segundos).
  */
 export function useHoldRepeat(action: (multiplier: number) => void) {
   let delay: ReturnType<typeof setTimeout> | undefined

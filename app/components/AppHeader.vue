@@ -1,12 +1,12 @@
 <script setup lang="ts">
-/** Very top of every page: logo, library, account, help, language and theme. Icons only on mobile. */
+/** Parte superior de todas las páginas: logotipo, biblioteca, cuenta, ayuda, idioma y tema. En móviles, solo iconos. */
 const { t, locale, locales, setLocale } = useI18n()
 const localePath = useLocalePath()
 const colorMode = useColorMode()
 const { user, signInOpen, deleteOpen, signOut } = useAccount()
 const { syncNow } = useSync()
 
-/** Sorted alphabetically by the name of each language in its own language. */
+/** Ordenados alfabéticamente según el nombre de cada idioma en ese mismo idioma. */
 const sorted = computed(() =>
   locales.value
     .map((l) => ({ code: l.code as string, name: l.name ?? l.code }))

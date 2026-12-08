@@ -1,21 +1,21 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type { GameTable, HistoryEntry, Settings } from '#shared/schemas'
 
-/** Sync bookkeeping of a table. Kept apart from the table so it is never exported. */
+/** Metadatos de sincronización de una tabla. Se mantienen aparte para que nunca se exporten con ella. */
 export interface TableMeta {
   id: string
-  /** Revision number given by the server at the last sync. Null if it never synced. */
+  /** Número de revisión asignado por el servidor en la última sincronización. Null si nunca se sincronizó. */
   serverRevision: number | null
-  /** True when the table changed on this device since the last sync. */
+  /** Indica si la tabla cambió en este dispositivo desde la última sincronización. */
   dirty: boolean
 }
 
-/** Where this device is in the sync with the account. Only one row, key 'sync'. */
+/** Estado de sincronización de este dispositivo con la cuenta. Solo hay una fila, con la clave 'sync'. */
 export interface SyncStateRow {
   key: 'sync'
-  /** Account this device last synced with. */
+  /** Cuenta con la que se sincronizó este dispositivo por última vez. */
   userId: string
-  /** Highest server revision seen. */
+  /** Revisión más alta recibida del servidor. */
   cursor: number
 }
 
@@ -25,9 +25,9 @@ export interface SettingsRow {
   value: Partial<Settings>
 }
 
-/** Local database (IndexedDB). Everything works without an account. */
+/** Base de datos local (IndexedDB). Todo funciona sin una cuenta. */
 export class DiceRouletteDb extends Dexie {
-  // `tables` is already a Dexie property, hence `gameTables`.
+  // `tables` ya es una propiedad de Dexie, por eso se usa `gameTables`.
   gameTables!: EntityTable<GameTable, 'id'>
   tableMeta!: EntityTable<TableMeta, 'id'>
   history!: EntityTable<HistoryRow, 'id'>
@@ -42,7 +42,7 @@ export class DiceRouletteDb extends Dexie {
       history: '++id, [tableId+id]',
       settings: 'key',
     })
-    // Version 2: sync state (cursor of the account). Existing data is untouched.
+    // Versión 2: estado de sincronización (cursor de la cuenta). Los datos existentes no se modifican.
     this.version(2).stores({
       gameTables: 'id, updatedAt, deletedAt',
       tableMeta: 'id',

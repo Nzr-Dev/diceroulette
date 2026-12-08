@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Small «?» that opens a short explanation of one setting. */
+/** «?» pequeño que abre una breve explicación de un ajuste. */
 defineProps<{ id: string }>()
 const { t } = useI18n()
 </script>

@@ -43,13 +43,13 @@ function makeTx(db: Prisma.TransactionClient): SyncTx {
   }
 }
 
-/** SyncStore on Postgres. Each sync is one transaction that first locks the account row. */
+/** SyncStore en Postgres. Cada sincronización es una transacción que primero bloquea la fila de la cuenta. */
 export function createPrismaSyncStore(prisma: PrismaClient): SyncStore {
   return {
     transaction: (userId, fn) =>
       prisma.$transaction(
         async (db) => {
-          // Row lock: a second sync of the same account waits here until this one ends.
+          // Bloqueo de fila: una segunda sincronización de la misma cuenta espera aquí hasta que termine esta.
           await db.$queryRaw`SELECT id FROM "user" WHERE id = ${userId} FOR UPDATE`
           return fn(makeTx(db))
         },

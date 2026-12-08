@@ -11,22 +11,22 @@ function buildDie(name: string, faces: { label: string; value: number }[], newId
     id: newId(),
     type: 'dice',
     name,
-    // New dice start showing every die on its own; the user turns the operation on if they want it.
+    // Los dados nuevos muestran cada dado por separado; el usuario activa la operación si quiere.
     useOperation: false,
     groups: [{ id: newId(), count: 1, faces: faces.map((face) => ({ id: newId(), ...face })) }],
     ...extra,
   })
 }
 
-/** A standard die: d4, d6, d8, d10, d12, d20, d100... with faces numbered from 1. */
+/** Un dado estándar: d4, d6, d8, d10, d12, d20, d100… con caras numeradas desde 1. */
 export function createStandardDie(sides: number, newId: NewId = defaultNewId): DiceElement {
   const faces = Array.from({ length: sides }, (_, i) => ({ label: String(i + 1), value: i + 1 }))
-  // The d20 comes with critical (20) and fumble (1) switched on, as most role-playing games use it.
+  // El d20 incluye crítico (20) y pifia (1) activados, como se usa en la mayoría de los juegos de rol.
   const highlights = sides === 20 ? { critical: { enabled: true }, fumble: { enabled: true } } : {}
   return buildDie(`d${sides}`, faces, newId, { highlights })
 }
 
-/** Fate / Fudge die: two minus faces, two blank faces and two plus faces. */
+/** Dado Fate/Fudge: dos caras con menos, dos en blanco y dos con más. */
 export function createFudgeDie(newId: NewId = defaultNewId): DiceElement {
   const faces = [
     { label: '-', value: -1 },

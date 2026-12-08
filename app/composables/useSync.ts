@@ -2,7 +2,7 @@ import type { SyncResponse } from '#shared/sync'
 import { runSync, type SyncResult } from '~/sync/client'
 import { authClient } from '~/utils/authClient'
 
-/** Shared by the whole app: one sync at a time, one status. */
+/** Compartido por toda la aplicación: una sincronización a la vez y un único estado. */
 const state = reactive({
   status: 'idle' as 'idle' | 'syncing' | 'error' | 'offline' | 'other-account',
   lastSyncedAt: null as string | null,
@@ -51,7 +51,7 @@ export function useSync() {
     }
   }
 
-  /** Starts the automatic sync (call once, from the layout): on sign-in, when coming back, and every so often. */
+  /** Inicia la sincronización automática (se llama una vez desde el diseño): al iniciar sesión, al volver y periódicamente. */
   function start() {
     if (started) return
     started = true
@@ -72,7 +72,7 @@ export function useSync() {
       if (document.visibilityState !== 'visible' || !session.value.data?.user) return
       ticks++
       const dirty = (await getDb().tableMeta.filter((m) => m.dirty).count()) > 0
-      // Upload changes within 30 seconds; look for changes from other devices every 5 minutes.
+      // Sube los cambios en 30 segundos; busca cambios de otros dispositivos cada 5 minutos.
       if (dirty || ticks % 10 === 0) void syncNow()
     }, 30_000)
   }

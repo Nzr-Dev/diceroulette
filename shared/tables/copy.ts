@@ -5,7 +5,7 @@ type NewId = () => string
 
 const defaultNewId: NewId = () => globalThis.crypto.randomUUID()
 
-/** Gives every `id` in the value (at any depth) a new identifier. Other fields are untouched. */
+/** Asigna un identificador nuevo a cada `id` del valor, a cualquier profundidad. Los demás campos no se modifican. */
 function withNewIds<T>(value: T, newId: NewId): T {
   if (Array.isArray(value)) return value.map((item) => withNewIds(item, newId)) as T
   if (value !== null && typeof value === 'object') {
@@ -19,8 +19,8 @@ function withNewIds<T>(value: T, newId: NewId): T {
 }
 
 /**
- * Element without any play state: no last result, nothing excluded, counter at its
- * initial value, timer stopped. A copied element always arrives clean.
+ * Elemento sin estado de juego: sin último resultado ni exclusiones, el contador en su
+ * valor inicial y el temporizador detenido. Un elemento copiado siempre queda limpio.
  */
 export function cleanElement(element: Element): Element {
   switch (element.type) {
@@ -39,14 +39,14 @@ export function cleanElement(element: Element): Element {
   }
 }
 
-/** Copy of an element: clean, with new ids, so it can go into any table. */
+/** Copia de un elemento: limpia y con identificadores nuevos, para poder incluirla en cualquier tabla. */
 export function copyElement(element: Element, newId: NewId = defaultNewId): Element {
   return withNewIds(cleanElement(element), newId)
 }
 
 /**
- * Copy of a whole table (duplicate, or import of a shared one): new ids, clean elements,
- * not the quick table, not deleted. The name is passed in because the "copy" label is translated.
+ * Copia de una tabla completa (duplicado o importación de una compartida): identificadores nuevos, elementos limpios,
+ * no es la tabla rápida ni está eliminada. El nombre se pasa como argumento porque la etiqueta «copia» se traduce.
  */
 export function copyTable(
   table: GameTable,

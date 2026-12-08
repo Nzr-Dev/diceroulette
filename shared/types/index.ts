@@ -1,6 +1,6 @@
 /**
- * Types of the project. They come from the Zod schemas, so the types and the
- * validation can never get out of sync.
+ * Tipos del proyecto. Proceden de los esquemas de Zod, así que los tipos y la
+ * validación nunca pueden quedar desincronizados.
  */
 export type {
   GameTable,

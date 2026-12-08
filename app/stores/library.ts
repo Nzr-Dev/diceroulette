@@ -7,13 +7,13 @@ import {
 } from '../db'
 import { getDb } from './context'
 
-/** The library: the list of tables of this device. */
+/** La biblioteca: lista de tablas de este dispositivo. */
 export const useLibraryStore = defineStore('library', () => {
   const tables = ref<GameTable[]>([])
   const trash = ref<GameTable[]>([])
-  /** Sync state of each table: has it reached the account, and is there a change waiting to go. */
+  /** Estado de sincronización de cada tabla: si llegó a la cuenta y si hay cambios pendientes de enviar. */
   const meta = ref<Record<string, { serverRevision: number | null; dirty: boolean }>>({})
-  /** The table deleted last, so the «Undo» button knows what to bring back. */
+  /** Última tabla eliminada, para que el botón «Deshacer» sepa cuál recuperar. */
   const lastDeletedId = ref<string | null>(null)
 
   async function load(): Promise<void> {
@@ -43,7 +43,7 @@ export const useLibraryStore = defineStore('library', () => {
     return done
   }
 
-  /** «Undo» of the last deletion, or of a given table from the trash. */
+  /** «Deshacer» la última eliminación o recuperar una tabla concreta de la papelera. */
   async function undoRemove(id: string | null = lastDeletedId.value): Promise<boolean> {
     if (!id) return false
     const done = await undoDeleteTable(getDb(), id)

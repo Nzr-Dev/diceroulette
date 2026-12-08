@@ -17,7 +17,7 @@ function rotate() {
 
 <template>
   <div class="mt-3 space-y-3">
-    <!-- Turned for the players sitting at the sides or opposite. Sideways it needs a square box so the card keeps its shape. -->
+    <!-- Girado para quienes juegan sentados a los lados o enfrente. En horizontal necesita un contenedor cuadrado para que la tarjeta conserve su forma. -->
     <div class="relative w-full" :class="sideways ? 'aspect-square' : ''">
       <div
         data-testid="counter-body"

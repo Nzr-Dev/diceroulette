@@ -7,7 +7,7 @@ export * from './settingsRepo'
 
 let instance: DiceRouletteDb | undefined
 
-/** The one database of the app. IndexedDB only exists in the browser, so call this on the client. */
+/** Única base de datos de la aplicación. IndexedDB solo existe en el navegador, así que debe llamarse en el cliente. */
 export function useDb(): DiceRouletteDb {
   instance ??= new DiceRouletteDb()
   return instance

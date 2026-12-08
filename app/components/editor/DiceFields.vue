@@ -31,7 +31,7 @@ const difficultyItems = computed(() => [
   { value: 'atLeast', label: t('editor.difficultyAtLeast') },
   { value: 'atMost', label: t('editor.difficultyAtMost') },
 ])
-/** The difficulty is on while it has a number. Turning it off removes the number, so no success or failure shows up. */
+/** La dificultad está activada mientras tenga un número. Al desactivarla, se elimina el número y no se muestra éxito ni fallo. */
 const difficultyOn = computed(() => draft.value.highlights.difficulty !== undefined)
 function setDifficulty(on: boolean) {
   draft.value.highlights.difficulty = on ? (draft.value.highlights.difficulty ?? 10) : undefined
@@ -41,7 +41,7 @@ const optional = (v: number | null | undefined) => v ?? undefined
 
 <template>
   <div class="space-y-6">
-    <!-- Appearance -->
+    <!-- Apariencia -->
     <section class="space-y-3">
       <h3 class="font-semibold">{{ t('editor.appearance') }}</h3>
       <div class="grid grid-cols-2 gap-3">
@@ -57,7 +57,7 @@ const optional = (v: number | null | undefined) => v ?? undefined
       </div>
     </section>
 
-    <!-- Groups -->
+    <!-- Grupos -->
     <section class="space-y-3">
       <EditorHeading :title="t('editor.groups')" help-id="groups" />
       <EditorGroupEditor
@@ -71,7 +71,7 @@ const optional = (v: number | null | undefined) => v ?? undefined
       <UButton color="neutral" variant="outline" icon="i-lucide-plus" :label="t('editor.addGroup')" :disabled="draft.groups.length >= LIMITS.maxGroupsPerElement" @click="addGroupHere" />
     </section>
 
-    <!-- Modifiers, operation, format -->
+    <!-- Modificadores, operación, formato -->
     <section class="space-y-3">
       <EditorHeading :title="t('editor.modifiers')" help-id="modifiers" />
       <div v-for="(m, i) in draft.modifiers" :key="m.id" class="flex items-center gap-2">
@@ -99,7 +99,7 @@ const optional = (v: number | null | undefined) => v ?? undefined
 
     </section>
 
-    <!-- Highlights -->
+    <!-- Resaltados -->
     <section class="space-y-3">
       <EditorHeading :title="t('editor.highlights')" help-id="highlights" />
       <UButton block color="neutral" variant="outline" icon="i-lucide-palette" trailing-icon="i-lucide-chevron-right" class="justify-start" :ui="{ trailingIcon: 'rtl:-scale-x-100' }" :label="t('editor.highlightColorsLink')" @click="settingsOpen = true" />
@@ -143,7 +143,7 @@ const optional = (v: number | null | undefined) => v ?? undefined
       </div>
     </section>
 
-    <!-- Exclusion -->
+    <!-- Exclusión -->
     <section class="space-y-2">
       <EditorSwitch v-model="draft.exclusion.enabled" :label="t('editor.exclusion')" help-id="exclusion" />
     </section>

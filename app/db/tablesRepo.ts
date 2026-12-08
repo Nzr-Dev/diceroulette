@@ -7,9 +7,9 @@ type NewId = () => string
 const defaultNewId: NewId = () => globalThis.crypto.randomUUID()
 
 /**
- * Tables saved by an older version miss the fields added later (modifier switches, color rules…).
- * On reading, they go through the schema, which fills them with their defaults. A table that does not
- * pass is returned as it is, so nothing is lost.
+ * A las tablas guardadas por una versión anterior les faltan los campos añadidos después (interruptores de modificadores, reglas de color…).
+ * Al leerlas, pasan por el esquema, que completa los valores predeterminados. Si una tabla no
+ * lo supera, se devuelve tal cual para no perder nada.
  */
 function upgraded(table: GameTable): GameTable {
   const parsed = parseTable(table)
@@ -18,12 +18,12 @@ function upgraded(table: GameTable): GameTable {
 
 export type SaveResult = { ok: true; table: GameTable } | { ok: false; error: string }
 
-/** Days a deleted table stays recoverable before it is removed for good. */
+/** Días durante los que se puede recuperar una tabla eliminada antes de borrarla definitivamente. */
 export const TRASH_DAYS = 30
 
 /**
- * Validates and saves a table. Always goes through the schema (also checks the size limit),
- * refreshes `updatedAt` and marks the table as changed since the last sync.
+ * Valida y guarda una tabla. Siempre pasa por el esquema (que también comprueba el límite de tamaño),
+ * actualiza `updatedAt` y marca la tabla como modificada desde la última sincronización.
  */
 export async function saveTable(db: DiceRouletteDb, table: GameTable, now = new Date()): Promise<SaveResult> {
   const parsed = parseTable({ ...table, updatedAt: now.toISOString() })
@@ -58,7 +58,7 @@ export async function createTable(
   )
 }
 
-/** One table, or undefined if it does not exist or is in the trash (unless asked). */
+/** Una tabla, o undefined si no existe o está en la papelera (salvo que se solicite). */
 export async function getTable(
   db: DiceRouletteDb,
   id: string,
@@ -69,19 +69,19 @@ export async function getTable(
   return upgraded(table)
 }
 
-/** The library: tables that are not deleted and not the quick table, ordered by name. */
+/** La biblioteca: tablas no eliminadas ni rápidas, ordenadas por nombre. */
 export async function listTables(db: DiceRouletteDb): Promise<GameTable[]> {
   const all = await db.gameTables.toArray()
   return all.filter((t) => t.deletedAt === null && !t.isQuick).map(upgraded).sort((a, b) => a.name.localeCompare(b.name))
 }
 
-/** Tables in the trash, most recently deleted first. */
+/** Tablas de la papelera, empezando por la eliminada más recientemente. */
 export async function listDeletedTables(db: DiceRouletteDb): Promise<GameTable[]> {
   const all = await db.gameTables.toArray()
   return all.filter((t) => t.deletedAt !== null).map(upgraded).sort((a, b) => (b.deletedAt ?? '').localeCompare(a.deletedAt ?? ''))
 }
 
-/** The quick table of the home page: a normal table with a mark. Created the first time. */
+/** Tabla rápida de la página de inicio: una tabla normal con una marca. Se crea la primera vez. */
 export async function getQuickTable(db: DiceRouletteDb, name: string, options: { newId?: NewId; now?: Date } = {}) {
   const quick = (await db.gameTables.toArray())
     .filter((t) => t.isQuick && t.deletedAt === null)
@@ -92,7 +92,7 @@ export async function getQuickTable(db: DiceRouletteDb, name: string, options: {
   return created.table
 }
 
-/** Moves a table to the trash. The quick table cannot be deleted. Returns false if nothing was deleted. */
+/** Mueve una tabla a la papelera. La tabla rápida no se puede eliminar. Devuelve false si no se eliminó nada. */
 export async function deleteTable(db: DiceRouletteDb, id: string, now = new Date()): Promise<boolean> {
   const table = await getTable(db, id)
   if (!table || table.isQuick) return false
@@ -100,7 +100,7 @@ export async function deleteTable(db: DiceRouletteDb, id: string, now = new Date
   return result.ok
 }
 
-/** «Undo»: takes a table out of the trash. */
+/** «Deshacer»: saca una tabla de la papelera. */
 export async function undoDeleteTable(db: DiceRouletteDb, id: string, now = new Date()): Promise<boolean> {
   const table = await getTable(db, id, { includeDeleted: true })
   if (!table || table.deletedAt === null) return false
@@ -109,8 +109,8 @@ export async function undoDeleteTable(db: DiceRouletteDb, id: string, now = new 
 }
 
 /**
- * Removes for good the tables that have been in the trash longer than TRASH_DAYS, with their history.
- * A table that already synced keeps its mark until it syncs again, so the deletion reaches the other devices.
+ * Elimina definitivamente las tablas que llevan en la papelera más tiempo que TRASH_DAYS, junto con su historial.
+ * Una tabla ya sincronizada conserva su marca hasta volver a sincronizarse, para que la eliminación llegue a los demás dispositivos.
  */
 export async function purgeDeletedTables(db: DiceRouletteDb, now = new Date()): Promise<number> {
   const limit = now.getTime() - TRASH_DAYS * 86_400_000
@@ -140,7 +140,7 @@ export async function duplicateTable(
   return saveTable(db, copyTable(table, options), options.now)
 }
 
-/** The table as JSON text, ready to download. */
+/** La tabla como texto JSON, lista para descargar. */
 export async function exportTable(db: DiceRouletteDb, id: string): Promise<string | undefined> {
   const table = await getTable(db, id)
   if (!table) return undefined
@@ -148,9 +148,9 @@ export async function exportTable(db: DiceRouletteDb, id: string): Promise<strin
 }
 
 /**
- * Imports a table from text (a JSON file, or the data of a shared URL).
- * The text is checked for size BEFORE parsing, then validated with the schema, and the result is
- * saved as a new copy with new ids: an import never overwrites anything.
+ * Importa una tabla desde texto (un archivo JSON o los datos de un enlace compartido).
+ * Se comprueba el tamaño del texto ANTES de analizarlo, luego se valida con el esquema y el resultado se
+ * guarda como una copia nueva con identificadores nuevos: importar nunca sobrescribe nada.
  */
 export async function importTable(
   db: DiceRouletteDb,
@@ -171,14 +171,14 @@ export async function importTable(
   return saveTable(db, copyTable(parsed.data, options), options.now)
 }
 
-/** Called after a successful sync: stores the server revision and clears the changed mark. */
+/** Se llama tras una sincronización correcta: guarda la revisión del servidor y quita la marca de cambios. */
 export async function markSynced(db: DiceRouletteDb, id: string, serverRevision: number): Promise<void> {
   await db.tableMeta.put({ id, serverRevision, dirty: false })
 }
 
 /**
- * Stores a table that came from the server exactly as it is (no new `updatedAt`) and marks it as synced.
- * It is validated again: the server is trusted, but a bug or an old format must not break the local data.
+ * Guarda una tabla recibida del servidor exactamente como está (sin asignar un nuevo `updatedAt`) y la marca como sincronizada.
+ * Se vuelve a validar: se confía en el servidor, pero un error o un formato antiguo no deben dañar los datos locales.
  */
 export async function applyRemoteTable(db: DiceRouletteDb, table: unknown, serverRevision: number): Promise<SaveResult> {
   const parsed = parseTable(table)
@@ -190,12 +190,12 @@ export async function applyRemoteTable(db: DiceRouletteDb, table: unknown, serve
   return { ok: true, table: parsed.data }
 }
 
-/** Tables with changes that were not uploaded yet. */
+/** Tablas con cambios que todavía no se han subido. */
 export async function listDirtyTableIds(db: DiceRouletteDb): Promise<string[]> {
   return (await db.tableMeta.filter((m) => m.dirty).primaryKeys()) as string[]
 }
 
-/** Renames a table (the quick one too). */
+/** Cambia el nombre de una tabla (también de la rápida). */
 export async function renameTable(db: DiceRouletteDb, id: string, name: string, now = new Date()): Promise<SaveResult> {
   const table = await getTable(db, id)
   if (!table) return { ok: false, error: 'Table not found' }

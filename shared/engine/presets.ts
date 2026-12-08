@@ -4,7 +4,7 @@ import type { CounterElement, TimerElement, WheelElement } from '../schemas'
 type NewId = () => string
 const defaultNewId: NewId = () => globalThis.crypto.randomUUID()
 
-/** A wheel with the given option labels, all with weight 1. */
+/** Una ruleta con las etiquetas de opción indicadas, todas con peso 1. */
 export function createWheel(name: string, labels: string[], newId: NewId = defaultNewId): WheelElement {
   return wheelElementSchema.parse({
     id: newId(),
@@ -14,12 +14,12 @@ export function createWheel(name: string, labels: string[], newId: NewId = defau
   })
 }
 
-/** A counter that starts at `initial`. */
+/** Un contador que empieza en `initial`. */
 export function createCounter(name: string, initial = 0, newId: NewId = defaultNewId): CounterElement {
   return counterElementSchema.parse({ id: newId(), type: 'counter', name, value: initial, initial })
 }
 
-/** A countdown (with `seconds`) or a stopwatch (without). */
+/** Una cuenta atrás (con `seconds`) o un cronómetro (sin ese parámetro). */
 export function createTimer(name: string, seconds?: number, newId: NewId = defaultNewId): TimerElement {
   return timerElementSchema.parse({
     id: newId(),

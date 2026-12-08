@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** A switch with its help (see EditorField). */
+/** Interruptor con ayuda (consulta EditorField). */
 const model = defineModel<boolean>({ required: true })
 defineProps<{ label: string; helpId?: string }>()
 const { t } = useI18n()

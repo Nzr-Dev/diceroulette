@@ -7,7 +7,7 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
-  // Dark by default; the user can switch to light and the browser remembers it.
+  // Oscuro de forma predeterminada; se puede cambiar a claro y el navegador lo recuerda.
   colorMode: { preference: 'dark', fallback: 'dark' },
 
   app: {
@@ -20,13 +20,13 @@ export default defineNuxtConfig({
     },
   },
 
-  // The home page is built ahead of time: it is the offline fallback and loads faster.
+  // La página de inicio se genera por adelantado: es la alternativa sin conexión y carga más rápido.
   routeRules: { '/': { prerender: true } },
-  // An empty app shell: any other page opened offline starts from it and the app draws the right page.
+  // Una estructura vacía de la aplicación: cualquier otra página abierta sin conexión parte de ella y la aplicación dibuja la página correspondiente.
   nitro: { prerender: { routes: ['/200.html'] } },
 
-  // Installable and usable offline. The tables live on the device, so once the app files
-  // are cached everything works without a connection.
+  // Se puede instalar y usar sin conexión. Las tablas se guardan en el dispositivo, así que, una vez
+  // almacenados en caché los archivos de la aplicación, todo funciona sin conexión.
   pwa: {
     registerType: 'autoUpdate',
     manifest: {
@@ -54,9 +54,9 @@ export default defineNuxtConfig({
           warnings: [],
         }),
       ],
-      // /api/ must reach the server: Google sends the person back to /api/auth/callback/google.
+      // /api/ debe llegar al servidor: Google devuelve a la persona a /api/auth/callback/google.
       navigateFallbackDenylist: [/^\/api\//, /^\/_nuxt\//, /^\/_i18n\//, /\.\w+$/],
-      // The module already adds Nuxt's own build files; the translations are added here.
+      // El módulo ya añade los archivos de compilación de Nuxt; aquí se añaden las traducciones.
       globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}', '_i18n/**/*.json'],
       cleanupOutdatedCaches: true,
     },
@@ -64,8 +64,8 @@ export default defineNuxtConfig({
     devOptions: { enabled: false },
   },
 
-  // The `shared/` folder is also used by the server later, so it keeps no Vue code.
-  // Public address of the site (no final slash). Set NUXT_PUBLIC_SITE_URL in Vercel; used for links in search engines.
+  // El servidor también usa la carpeta `shared/`, por eso no contiene código de Vue.
+  // Dirección pública del sitio (sin barra final). Configura NUXT_PUBLIC_SITE_URL en Vercel; se usa en los enlaces de los buscadores.
   runtimeConfig: { public: { siteUrl: process.env.NUXT_PUBLIC_SITE_URL ?? 'http://localhost:3000' } },
 
   i18n: {

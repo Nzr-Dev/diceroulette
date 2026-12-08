@@ -4,7 +4,7 @@ import { settingsSchema, type Settings } from '#shared/schemas'
 import { getSettings, updateSettings } from '../db'
 import { getDb } from './context'
 
-/** Preferences of this device (theme, language, history size). */
+/** Preferencias de este dispositivo (tema, idioma y tamaño del historial). */
 export const useSettingsStore = defineStore('settings', () => {
   const settings = ref<Settings>(settingsSchema.parse({}))
   const loaded = ref(false)

@@ -4,7 +4,7 @@ const NOW = '2026-11-19T20:00:00.000Z'
 
 export const uuid = () => randomUUID()
 
-/** A standard die with `sides` faces numbered from 1. */
+/** Un dado estándar con `sides` caras numeradas desde 1. */
 export function makeGroup(sides = 6, count = 1) {
   return {
     id: uuid(),

@@ -12,7 +12,7 @@ import { addHistory, clearHistory, getQuickTable, getTable, listHistory, saveTab
 import { getDb, plain } from './context'
 import { useSettingsStore } from './settings'
 
-/** Milliseconds to wait after the last change before saving. */
+/** Milisegundos que se esperan tras el último cambio antes de guardar. */
 export const AUTOSAVE_MS = 300
 const MAX_UNDO = 20
 
@@ -20,22 +20,22 @@ export type Mode = 'play' | 'edit'
 export type Result = { ok: true } | { ok: false; error: string }
 export type PlayFailure = 'notFound' | 'disabled' | 'exhausted' | 'notRollable'
 
-/** The table that is open: play, edit, and save by itself. */
+/** Tabla abierta: se puede usar, editar y guardar automáticamente. */
 export const useTableStore = defineStore('table', () => {
   const table = ref<GameTable | null>(null)
   const mode = ref<Mode>('play')
   const history = ref<HistoryRow[]>([])
   const saveError = ref<string | null>(null)
   const dirty = ref(false)
-  /** Elements removed in this session, newest last, for «Undo». */
+  /** Elementos eliminados durante esta sesión, con el más reciente al final, para «Deshacer». */
   const removed = ref<{ element: Element; index: number }[]>([])
-  /** Raised by «roll all»: every element in `ids` plays its roll animation at the same time. */
+  /** Se activa con «tirar todo»: cada elemento de `ids` ejecuta su animación de tirada al mismo tiempo. */
   const rollAllAnimation = ref<{ n: number; ids: string[] }>({ n: 0, ids: [] })
 
   let timeout: ReturnType<typeof setTimeout> | undefined
   let queue: Promise<void> = Promise.resolve()
 
-  // ---------- saving ----------
+  // ---------- guardado ----------
 
   function scheduleSave(): void {
     dirty.value = true
@@ -43,7 +43,7 @@ export const useTableStore = defineStore('table', () => {
     timeout = setTimeout(() => void flush(), AUTOSAVE_MS)
   }
 
-  /** Saves now, if there is anything to save. Waits for saves already running. */
+  /** Guarda ahora si hay algo que guardar. Espera a que terminen los guardados en curso. */
   function flush(): Promise<void> {
     if (timeout) clearTimeout(timeout)
     timeout = undefined
@@ -62,7 +62,7 @@ export const useTableStore = defineStore('table', () => {
     return queue
   }
 
-  // ---------- opening and closing ----------
+  // ---------- apertura y cierre ----------
 
   async function load(id: string): Promise<boolean> {
     await close()
@@ -73,7 +73,7 @@ export const useTableStore = defineStore('table', () => {
     return true
   }
 
-  /** Opens the quick table of the home page (created the first time). */
+  /** Abre la tabla rápida de la página de inicio (se crea la primera vez). */
   async function loadQuick(name: string): Promise<void> {
     await close()
     const quick = await getQuickTable(getDb(), name)
@@ -90,7 +90,7 @@ export const useTableStore = defineStore('table', () => {
     saveError.value = null
   }
 
-  // ---------- helpers ----------
+  // ---------- utilidades ----------
 
   function indexOf(id: string): number {
     return table.value?.elements.findIndex((e) => e.id === id) ?? -1
@@ -107,7 +107,7 @@ export const useTableStore = defineStore('table', () => {
     scheduleSave()
   }
 
-  /** Applies a function to one element and stores the result. The engine only sees plain data. */
+  /** Aplica una función a un elemento y guarda el resultado. El motor solo recibe datos simples. */
   function change(id: string, fn: (element: Element) => Element): boolean {
     const current = find(id)
     if (!current) return false
@@ -121,7 +121,7 @@ export const useTableStore = defineStore('table', () => {
     if (table.value) history.value = await listHistory(getDb(), table.value.id, limit)
   }
 
-  // ---------- table ----------
+  // ---------- tabla ----------
 
   function rename(name: string): void {
     if (!table.value) return
@@ -133,7 +133,7 @@ export const useTableStore = defineStore('table', () => {
     mode.value = next
   }
 
-  // ---------- elements (edit mode) ----------
+  // ---------- elementos (modo de edición) ----------
 
   function addElement(element: unknown): Result {
     if (!table.value) return { ok: false, error: 'No table is open' }
@@ -146,7 +146,7 @@ export const useTableStore = defineStore('table', () => {
     return { ok: true }
   }
 
-  /** Replaces an element with an edited version (the editor sends the whole element). */
+  /** Sustituye un elemento por su versión editada (el editor envía el elemento completo). */
   function updateElement(element: unknown): Result {
     const parsed = elementSchema.safeParse(element)
     if (!parsed.success) return { ok: false, error: 'Invalid element' }
@@ -166,7 +166,7 @@ export const useTableStore = defineStore('table', () => {
     return true
   }
 
-  /** «Undo» of the last removed element: it goes back to its place. */
+  /** «Deshacer» la última eliminación: el elemento vuelve a su sitio. */
   function undoRemoveElement(): boolean {
     const last = removed.value.pop()
     if (!last || !table.value) return false
@@ -189,7 +189,7 @@ export const useTableStore = defineStore('table', () => {
     return change(id, (e) => ({ ...e, enabled: !e.enabled }))
   }
 
-  /** Turns a modifier of a dice element on or off (it counts from the next roll). */
+  /** Activa o desactiva un modificador de un elemento de dados (se aplica a partir de la próxima tirada). */
   function toggleModifier(elementId: string, modifierId: string): boolean {
     return change(elementId, (e) => {
       if (e.type !== 'dice') return e
@@ -197,7 +197,7 @@ export const useTableStore = defineStore('table', () => {
     })
   }
 
-  /** Copies elements (one or several) to another table of the library, clean. */
+  /** Copia uno o varios elementos, limpios, a otra tabla de la biblioteca. */
   async function copyElementsTo(ids: string[], targetTableId: string): Promise<Result> {
     const sources = ids.flatMap((id) => {
       const element = find(id)
@@ -218,9 +218,9 @@ export const useTableStore = defineStore('table', () => {
     return saved.ok ? { ok: true } : { ok: false, error: saved.error }
   }
 
-  // ---------- play ----------
+  // ---------- juego ----------
 
-  /** Rolls a dice element or spins a wheel. The history gets a line. */
+  /** Lanza un elemento de dados o hace girar una ruleta. Añade una línea al historial. */
   async function roll(id: string, options: { player?: string } = {}): Promise<{ ok: true } | { ok: false; reason: PlayFailure }> {
     const element = find(id)
     if (!table.value || !element) return { ok: false, reason: 'notFound' }
@@ -245,7 +245,7 @@ export const useTableStore = defineStore('table', () => {
     return { ok: false, reason: 'notRollable' }
   }
 
-  /** «Roll all»: every enabled die and wheel. */
+  /** «Tirar todo»: cada dado y ruleta habilitados. */
   async function rollEverything(options: { player?: string } = {}) {
     if (!table.value) return { rolled: 0, skipped: [] as { elementId: string; reason: 'disabled' | 'exhausted' }[] }
     const result = rollAll(plain(table.value.elements))
@@ -253,7 +253,7 @@ export const useTableStore = defineStore('table', () => {
     scheduleSave()
     rollAllAnimation.value = { n: rollAllAnimation.value.n + 1, ids: result.rolled.map((r) => r.elementId) }
     const player = options.player?.trim() || undefined
-    // ONE history line for the whole «roll all», with the player's name and every result inside.
+    // UNA línea de historial para todo «tirar todo», con el nombre de quien juega y todos los resultados.
     const items: RolledItem[] = []
     for (const entry of result.rolled) {
       const element = find(entry.elementId)
@@ -268,7 +268,7 @@ export const useTableStore = defineStore('table', () => {
     return { rolled: result.rolled.length, skipped: result.skipped }
   }
 
-  /** Puts one element back to its start: exclusion list, wheel sectors, counter value, timer. */
+  /** Restablece un elemento: lista de exclusión, sectores de la ruleta, valor del contador o temporizador. */
   function resetElement(id: string): boolean {
     return change(id, (e) => {
       switch (e.type) {
@@ -280,14 +280,14 @@ export const useTableStore = defineStore('table', () => {
     })
   }
 
-  /** Restarts the whole table: every element clean, as in a new game. History is kept. */
+  /** Reinicia toda la tabla: limpia cada elemento, como en una partida nueva. Conserva el historial. */
   function resetAll(): void {
     if (!table.value) return
     table.value.elements = plain(table.value.elements).map(cleanElement)
     scheduleSave()
   }
 
-  // ---------- counters ----------
+  // ---------- contadores ----------
 
   function step(id: string, direction: 1 | -1, multiplier = 1, index = 0): boolean {
     return change(id, (e) => (e.type === 'counter' ? stepCounter(e, direction, multiplier, index) : e))
@@ -297,12 +297,12 @@ export const useTableStore = defineStore('table', () => {
     return change(id, (e) => (e.type === 'counter' ? setCounterValue(e, value, index) : e))
   }
 
-  /** Puts ONE counter of a multi-counter element back to the initial value. */
+  /** Restablece UN contador de un elemento con varios contadores a su valor inicial. */
   function resetCounterAtIndex(id: string, index: number): boolean {
     return change(id, (e) => (e.type === 'counter' ? resetCounterAt(e, index) : e))
   }
 
-  // ---------- timers ----------
+  // ---------- temporizadores ----------
 
   function start(id: string, nowMs = Date.now()): boolean {
     return change(id, (e) => (e.type === 'timer' ? startTimer(e, nowMs) : e))
@@ -312,7 +312,7 @@ export const useTableStore = defineStore('table', () => {
     return change(id, (e) => (e.type === 'timer' ? pauseTimer(e, nowMs) : e))
   }
 
-  /** Call on every tick of the screen. Returns the timers that just finished (to show the warning). */
+  /** Se llama en cada pulso de la pantalla. Devuelve los temporizadores que acaban de terminar (para mostrar el aviso). */
   function tick(nowMs = Date.now()): string[] {
     const finished: string[] = []
     for (const element of table.value?.elements ?? []) {
@@ -326,7 +326,7 @@ export const useTableStore = defineStore('table', () => {
     return finished
   }
 
-  // ---------- history ----------
+  // ---------- historial ----------
 
   async function clearTableHistory(): Promise<void> {
     if (!table.value) return

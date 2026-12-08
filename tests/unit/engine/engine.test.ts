@@ -155,7 +155,7 @@ describe('rollDice', () => {
     const high = rollDice(el, { rng: fixedRng([9]) })
     const low = rollDice(el, { rng: fixedRng([8]) })
     if (!high.ok || !low.ok) throw new Error()
-    // Mirror of the «equal or higher» test below: the verdicts are swapped.
+    // Inverso de la prueba «igual o superior» de abajo: los resultados se intercambian.
     expect(high.roll.difficultyMet).toBe(false)
     expect(low.roll.difficultyMet).toBe(true)
   })
@@ -225,7 +225,7 @@ describe('rollDice without operation', () => {
       { rng: fixedRng([3, 1]) },
     )
     if (!out.ok) throw new Error('expected ok')
-    // 4 + 1 = 5 reaches it; 2 + 1 = 3 does not.
+    // 4 + 1 = 5 lo alcanza; 2 + 1 = 3 no.
     expect(out.roll.results.map((r) => r.isWinner)).toEqual([true, false])
   })
 

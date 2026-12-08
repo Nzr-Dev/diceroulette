@@ -2,15 +2,15 @@ import type { DiceElement } from '../schemas'
 
 export interface ExclusionStatus {
   enabled: boolean
-  /** Faces that can still come out, added up over all the groups. Null if exclusion is off. */
+  /** Caras que aún pueden salir, sumadas entre todos los grupos. Null si la exclusión está desactivada. */
   remaining: number | null
-  /** True when the next roll is not possible until the user resets. */
+  /** True cuando no es posible hacer la siguiente tirada hasta que el usuario restablezca el elemento. */
   exhausted: boolean
 }
 
 /**
- * Where the exclusion list stands. The list is shared by the whole element, like drawing
- * from a bag. A roll is impossible as soon as one group has fewer faces left than dice to roll.
+ * Estado de la lista de exclusión. La lista se comparte entre todo el elemento, como al sacar
+ * de una bolsa. No se puede tirar si a algún grupo le quedan menos caras que dados por lanzar.
  */
 export function exclusionStatus(element: DiceElement): ExclusionStatus {
   if (!element.exclusion.enabled) return { enabled: false, remaining: null, exhausted: false }
@@ -26,7 +26,7 @@ export function exclusionStatus(element: DiceElement): ExclusionStatus {
   return { enabled: true, remaining, exhausted }
 }
 
-/** Puts every face back in the bag. Does not touch any other element. */
+/** Devuelve todas las caras a la bolsa. No modifica ningún otro elemento. */
 export function resetExclusion(element: DiceElement): DiceElement {
   return { ...element, exclusion: { ...element.exclusion, usedFaceIds: [] } }
 }

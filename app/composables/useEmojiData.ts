@@ -1,10 +1,10 @@
-/** Emoji data: one small file per language, loaded only when the picker opens. Everything is bundled (works offline). */
+/** Datos de emojis: un archivo pequeño por idioma, que se carga al abrir el selector. Todo está incluido en el paquete (funciona sin conexión). */
 type EmojiGroup = [string, string][] // [emoji, lowercase search text]
 
 const loaders = import.meta.glob<EmojiGroup[]>('../assets/emoji/*.json', { import: 'default' })
 const cache = new Map<string, EmojiGroup[]>()
 
-/** Languages with their own emoji names. The others (Catalan, Greek, Turkish, Icelandic…) use English names. */
+/** Idiomas con nombres de emojis propios. Los demás (catalán, griego, turco, islandés…) usan los nombres en inglés. */
 const FILE: Record<string, string> = { 'pt-PT': 'pt', 'pt-BR': 'pt' }
 
 export async function loadEmojiGroups(locale: string): Promise<EmojiGroup[]> {
@@ -20,7 +20,7 @@ export async function loadEmojiGroups(locale: string): Promise<EmojiGroup[]> {
 const RECENT_KEY = 'dr-emoji-recent'
 const MAX_RECENT = 24
 
-/** Last used emojis, in this browser only. Storage can fail (private window): then there are simply no recents. */
+/** Últimos emojis usados, solo en este navegador. El almacenamiento puede fallar (ventana privada): en ese caso, no hay recientes. */
 export function readRecentEmojis(): string[] {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]')
@@ -35,6 +35,6 @@ export function rememberEmoji(emoji: string): void {
     const next = [emoji, ...readRecentEmojis().filter((e) => e !== emoji)].slice(0, MAX_RECENT)
     localStorage.setItem(RECENT_KEY, JSON.stringify(next))
   } catch {
-    /* no storage: nothing to remember */
+    /* sin almacenamiento: no hay nada que recordar */
   }
 }

@@ -1,8 +1,8 @@
 /**
- * Colors with a fixed meaning (and always an icon next to them, for color blindness):
- *   green  = success, critical      red    = error, fumble
- *   yellow = warning, tie           blue   = information, selection, focus
- * Primary is neutral: white elements on dark, black elements on light.
+ * Colores con un significado fijo (y siempre con un icono al lado, para personas con daltonismo):
+ *   verde  = éxito, crítico          rojo    = error, pifia
+ *   amarillo = aviso, empate          azul   = información, selección, foco
+ * El color principal es neutro: elementos blancos en el tema oscuro, negros en el claro.
  */
 export default defineAppConfig({
   ui: {

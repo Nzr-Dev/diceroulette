@@ -3,9 +3,9 @@ import { readableTextColor, regularPolygonPoints } from '#shared/engine'
 import type { Shape } from '#shared/schemas'
 
 /**
- * One die. Its own border (the color the player chose) is never touched. Critical and fumble are a glow
- * AROUND the die. The winner gets a thin ring INSIDE the border, in the text color, so it can be seen
- * together with a critical.
+ * Un dado. Su propio borde (el color elegido por quien juega) nunca se modifica. Los resultados críticos y las pifias se indican con un brillo
+ * ALREDEDOR del dado. El ganador recibe un anillo fino DENTRO del borde, del color del texto, para que se vea
+ * también cuando el resultado es crítico.
  */
 const props = withDefaults(
   defineProps<{
@@ -17,14 +17,14 @@ const props = withDefaults(
     critical?: boolean
     fumble?: boolean
     winner?: boolean
-    /** Does not reach the difficulty: shown faded so the dice that do stand out. */
+    /** No alcanza la dificultad: se muestra atenuado para que destaquen los dados que sí la alcanzan. */
     dimmed?: boolean
     textColor?: string
-    /** Glow colors (device settings). The winner ring follows the text color when `winnerColor` is not set. */
+    /** Colores del brillo (ajustes del dispositivo). El anillo del ganador sigue el color del texto si no se define `winnerColor`. */
     criticalColor?: string
     fumbleColor?: string
     winnerColor?: string | null
-    /** Empty die shown before the first roll, so the card keeps its size. */
+    /** Dado vacío que se muestra antes de la primera tirada para que la tarjeta conserve su tamaño. */
     placeholder?: boolean
   }>(),
   { shape: 'square', borderWidth: 2 },
@@ -38,13 +38,13 @@ const polygons: Partial<Record<Shape, string>> = {
   octagon: regularPolygonPoints(8),
 }
 
-/** Critical (green) and fumble (red) never happen together: the die glows with that color. */
+/** Un resultado crítico (verde) y una pifia (rojo) nunca coinciden: el dado brilla con el color correspondiente. */
 const glowColor = computed(() => (props.critical ? (props.criticalColor ?? 'var(--ui-success)') : props.fumble ? (props.fumbleColor ?? 'var(--ui-error)') : undefined))
 const glow = computed(() =>
   glowColor.value ? `drop-shadow(0 0 2px ${glowColor.value}) drop-shadow(0 0 3px ${glowColor.value}) drop-shadow(0 0 6px ${glowColor.value})` : undefined,
 )
 
-// The ring is the same shape, smaller, around the center of the shape (a triangle's center is lower).
+// El anillo tiene la misma forma, es más pequeño y rodea el centro de la figura (el centro de un triángulo está más abajo).
 const ringTransform = computed(() => {
   const cy = props.shape === 'triangle' ? 62 : 50
   return `translate(50 ${cy}) scale(0.78) translate(-50 -${cy})`
@@ -52,7 +52,7 @@ const ringTransform = computed(() => {
 
 const stroke = computed(() => props.borderColor ?? 'var(--ui-border-accented)')
 const fill = computed(() => (props.placeholder ? 'transparent' : (props.color ?? 'var(--ui-bg-elevated)')))
-// Text color: with a custom color pick black or white by contrast; otherwise the theme text color.
+// Color del texto: con un color personalizado, elige negro o blanco según el contraste; si no, usa el color de texto del tema.
 const textColor = computed(() =>
   props.textColor && !props.placeholder ? props.textColor : props.color && !props.placeholder ? readableTextColor(props.color) : 'var(--ui-text-highlighted)',
 )
@@ -67,7 +67,7 @@ const shown = computed(() => (props.label.length > 8 ? `${props.label.slice(0, 7
       <rect v-if="shape === 'square'" x="6" y="6" width="88" height="88" rx="12" :fill="fill" :stroke="stroke" :stroke-width="borderWidth" :stroke-dasharray="placeholder ? '6 6' : undefined" />
       <circle v-else-if="shape === 'circle'" cx="50" cy="50" r="45" :fill="fill" :stroke="stroke" :stroke-width="borderWidth" :stroke-dasharray="placeholder ? '6 6' : undefined" />
       <polygon v-else :points="polygons[shape]" :fill="fill" :stroke="stroke" :stroke-width="borderWidth" stroke-linejoin="round" :stroke-dasharray="placeholder ? '6 6' : undefined" />
-      <!-- Winner: a thinner copy of the shape, inside the border. -->
+      <!-- Ganador: una copia más fina de la figura, dentro del borde. -->
       <g
 v-if="winner && !placeholder" 
         :transform="ringTransform" fill="none" :stroke="ringColor" stroke-width="1.8" stroke-linejoin="round">

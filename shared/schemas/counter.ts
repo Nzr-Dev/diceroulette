@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { LIMITS } from './limits'
 import { colorSchema, idSchema, labelSchema } from './common'
 
-/** Alert shown when the counter reaches a value, for example 0. */
+/** Alerta que se muestra cuando el contador llega a un valor, por ejemplo, 0. */
 export const counterAlertSchema = z.object({
   id: idSchema,
   value: z.number(),
@@ -12,7 +12,7 @@ export const counterAlertSchema = z.object({
 
 export const COLOR_RULE_OPERATORS = ['eq', 'gte', 'lte'] as const
 
-/** Changes the color of the number when the value matches: equal to, at least or at most a value. Only looks. */
+/** Cambia el color del número cuando el valor coincide: igual a, como mínimo o como máximo un valor. Solo es visual. */
 export const counterColorRuleSchema = z.object({
   id: idSchema,
   op: z.enum(COLOR_RULE_OPERATORS).default('eq'),
@@ -20,29 +20,29 @@ export const counterColorRuleSchema = z.object({
   color: colorSchema,
 })
 
-/** Fields specific to the counter type (the common ones are in element.ts). */
+/** Campos específicos del tipo contador (los comunes están en element.ts). */
 export const counterFields = {
   value: z.number().default(0),
-  /** How many counters the element holds. All of them share the same rules, colors and limits. */
+  /** Número de contadores del elemento. Todos comparten las mismas reglas, colores y límites. */
   count: z.number().int().min(1).max(LIMITS.maxCountersPerElement).default(1),
-  /** Values of the 2nd, 3rd… counters. The first one is `value`. Missing ones start at `initial`. */
+  /** Valores de los contadores 2.º, 3.º… El primero es `value`. Los que falten empiezan en `initial`. */
   extra: z.array(z.number()).max(LIMITS.maxCountersPerElement).default([]),
   initial: z.number().default(0),
-  /** Null means no limit. */
+  /** Null significa que no hay límite. */
   min: z.number().nullable().default(null),
   max: z.number().nullable().default(null),
   step: z.number().positive().default(1),
   allowNegative: z.boolean().default(true),
   allowDecimals: z.boolean().default(false),
-  /** Color of the number. Without it, the text color of the theme. */
+  /** Color del número. Si no se indica, se usa el color de texto del tema. */
   color: colorSchema.optional(),
   colorRules: z.array(counterColorRuleSchema).max(LIMITS.maxAlertsPerCounter).default([]),
   alerts: z.array(counterAlertSchema).max(LIMITS.maxAlertsPerCounter).default([]),
-  /** Turns the counter 90º at a time, for players sitting at the sides or opposite each other. */
+  /** Gira el contador en incrementos de 90º para quienes juegan sentados a los lados o enfrente. */
   rotation: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]).default(0),
 }
 
-/** Cross-field rules that apply to the whole counter. */
+/** Reglas entre campos que se aplican al contador completo. */
 export function checkCounter(
   counter: {
     value: number
@@ -55,7 +55,7 @@ export function checkCounter(
   ctx: z.RefinementCtx,
 ): void {
   const { value, min, max, allowNegative, allowDecimals } = counter
-  // Two rules of the same kind for the same value would collide.
+  // Dos reglas del mismo tipo para el mismo valor entrarían en conflicto.
   const seen = new Set<string>()
   for (const [i, rule] of (counter.colorRules ?? []).entries()) {
     const key = `${rule.op}:${rule.value}`

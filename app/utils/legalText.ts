@@ -1,7 +1,7 @@
 /**
- * Legal texts. They are plain data (title + paragraphs) and the page prints them as text, never as HTML.
- * Only English and Spanish exist: other languages show the English text.
- * {email} and {site} are replaced when shown.
+ * Textos legales. Son datos simples (título y párrafos) y la página los muestra como texto, nunca como HTML.
+ * Solo existen en inglés y español: los demás idiomas muestran el texto en inglés.
+ * {email} y {site} se sustituyen al mostrarlos.
  */
 export interface LegalSection {
   title: string
@@ -209,7 +209,7 @@ export const LEGAL_TEXT: Record<LegalLang, Record<LegalKind, LegalDocument>> = {
   },
 }
 
-/** Text for a language: Spanish and Catalan speakers get Spanish, everyone else English. */
+/** Texto según el idioma: quienes hablan español o catalán ven español; el resto, inglés. */
 export function legalDocument(kind: LegalKind, locale: string): { doc: LegalDocument; lang: LegalLang } {
   const lang: LegalLang = locale === 'es' || locale === 'ca' ? 'es' : 'en'
   return { doc: LEGAL_TEXT[lang][kind], lang }

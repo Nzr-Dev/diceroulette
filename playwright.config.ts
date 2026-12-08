@@ -6,7 +6,7 @@ export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  // The dev server compiles pages on first visit, which can take a while.
+  // El servidor de desarrollo compila las páginas en la primera visita, lo que puede tardar un poco.
   timeout: 60_000,
   expect: { timeout: 20_000 },
   retries: process.env.CI ? 1 : 0,
@@ -14,13 +14,13 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${port}`,
     trace: 'on-first-retry',
-    // PW_CHANNEL=chrome uses the Chrome that is already installed, so nothing has to be downloaded.
+    // PW_CHANNEL=chrome usa Chrome, que ya está instalado, así que no hay que descargar nada.
     channel: process.env.PW_CHANNEL || undefined,
   },
-  // Phone first: this is a mobile app.
+  // Primero el teléfono: es una aplicación móvil.
   projects: [{ name: 'mobile', use: { ...devices['Pixel 7'] } }],
-  // In CI: build the app and serve the production version (the same thing that goes to Vercel).
-  // On your computer: the normal dev server, which needs no build.
+  // En CI: compila la aplicación y sirve la versión de producción (la misma que se publica en Vercel).
+  // En tu equipo: el servidor de desarrollo habitual, que no necesita compilación.
   webServer: {
     command: process.env.CI ? 'pnpm build && node .output/server/index.mjs' : `pnpm exec nuxt dev --port ${port}`,
     env: { PORT: String(port) },

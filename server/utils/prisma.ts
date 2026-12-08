@@ -2,8 +2,8 @@ import { PrismaNeon } from '@prisma/adapter-neon'
 import { PrismaClient } from '../generated/prisma/client'
 
 /**
- * One Prisma client per server instance. It talks to Neon through the pooled address
- * (DATABASE_URL, the one with «-pooler»). Nothing here ever runs in the browser.
+ * Un cliente de Prisma por instancia del servidor. Se comunica con Neon mediante la dirección agrupada
+ * (DATABASE_URL, la que contiene «-pooler»). Nada de esto se ejecuta en el navegador.
  */
 let client: PrismaClient | undefined
 

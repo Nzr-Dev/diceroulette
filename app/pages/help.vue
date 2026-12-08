@@ -5,7 +5,7 @@ const { t, n } = useI18n()
 const localePath = useLocalePath()
 useSeoMeta({ title: () => t('help.title'), description: () => t('help.intro') })
 
-/** Sections of the guide: each one is a heading plus a short text (all in the locale files). */
+/** Secciones de la guía: cada una es un título y un texto breve (todo está en los archivos de idioma). */
 const sections = [
   { key: 'tables', icon: 'i-lucide-layout-grid' },
   { key: 'dice', icon: 'i-lucide-dice-5' },
@@ -18,7 +18,7 @@ const sections = [
 
 const megabytes = (bytes: number) => `${n(bytes / 1_000_000)} MB`
 
-/** The numbers come from the same constants the app validates with, so they never go out of date. */
+/** Los números proceden de las mismas constantes que usa la aplicación para validar, así que nunca quedan desactualizados. */
 const limits = computed(() => [
   { key: 'elements', value: n(LIMITS.maxElementsPerTable) },
   { key: 'dicePerGroup', value: n(LIMITS.maxDicePerGroup) },

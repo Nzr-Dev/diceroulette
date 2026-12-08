@@ -3,13 +3,13 @@ import { MAX_CHANGES_PER_REQUEST, type ConflictReason, type RemoteTable, type Sy
 import { jsonSizeBytes, type GameTable } from '#shared/schemas'
 import { applyRemoteTable, saveTable, type DiceRouletteDb } from '../db'
 
-/** How the app talks to the server. In the app it is a `fetch` to /api/sync; the tests pass a fake. */
+/** Cómo se comunica la aplicación con el servidor. En la aplicación es un `fetch` a /api/sync; las pruebas proporcionan uno simulado. */
 export type SyncTransport = (request: SyncRequest) => Promise<SyncResponse>
 
 export interface SyncOptions {
-  /** Name of the copy that keeps the local version after a conflict (translated by the app). */
+  /** Nombre de la copia que conserva la versión local tras un conflicto (traducido por la aplicación). */
   conflictName: (name: string) => string
-  /** Upload the tables of this device even if it last synced with a different account. */
+  /** Sube las tablas de este dispositivo aunque la última sincronización fuera con otra cuenta. */
   adoptLocal?: boolean
   now?: () => Date
   newId?: () => string
@@ -20,15 +20,15 @@ export type SyncResult =
       status: 'done'
       pushed: number
       pulled: number
-      /** Copies created because both the device and the server changed the same table. */
+      /** Copias creadas porque el dispositivo y el servidor cambiaron la misma tabla. */
       conflictCopies: number
-      /** Tables the server refused (too big, over the storage limit...). They stay on this device. */
+      /** Tablas rechazadas por el servidor (demasiado grandes, por encima del límite de almacenamiento...). Se quedan en este dispositivo. */
       rejected: { id: string; reason: ConflictReason }[]
     }
-  /** This device last synced with another account: ask the user what to do with its local tables. */
+  /** Este dispositivo se sincronizó por última vez con otra cuenta: pregunta al usuario qué hacer con sus tablas locales. */
   | { status: 'other-account' }
 
-/** JSON with sorted keys, so two equal tables always give the same text. */
+/** JSON con las claves ordenadas para que dos tablas iguales siempre produzcan el mismo texto. */
 function stable(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`
   if (value !== null && typeof value === 'object') {
@@ -40,12 +40,12 @@ function stable(value: unknown): string {
   return JSON.stringify(value)
 }
 
-/** Same table apart from the modification date (which changes on every save). */
+/** Misma tabla, salvo por la fecha de modificación (que cambia en cada guardado). */
 function sameContent(a: GameTable, b: GameTable): boolean {
   return stable({ ...a, updatedAt: '' }) === stable({ ...b, updatedAt: '' })
 }
 
-/** Most bytes of tables sent in one request (the server body limit is a few MB). */
+/** Máximo de bytes de tablas enviados en una solicitud (el límite del cuerpo del servidor es de unos pocos MB). */
 const MAX_BATCH_BYTES = 3_000_000
 const MAX_ROUNDS = 100
 
@@ -61,8 +61,8 @@ export async function runSync(
   if (state && state.userId !== userId && !options.adoptLocal) return { status: 'other-account' }
 
   if (!state || state.userId !== userId) {
-    // First sync with this account: everything on the device is new for the server.
-    // (The quick table is a scratchpad of the device and is never uploaded.)
+    // Primera sincronización con esta cuenta: el servidor aún no conoce nada de este dispositivo.
+    // (La tabla rápida es un espacio provisional del dispositivo y nunca se sube.)
     state = { key: 'sync', userId, cursor: 0 }
     await db.transaction('rw', db.gameTables, db.tableMeta, db.syncState, async () => {
       for (const t of await db.gameTables.toArray()) {
@@ -73,10 +73,10 @@ export async function runSync(
   }
 
   const result = { status: 'done' as const, pushed: 0, pulled: 0, conflictCopies: 0, rejected: [] as { id: string; reason: ConflictReason }[] }
-  /** Tables the server refused in this run: do not send them again until the next sync. */
+  /** Tablas rechazadas por el servidor en esta ejecución: no volver a enviarlas hasta la siguiente sincronización. */
   const refused = new Set<string>()
 
-  /** The server version wins; if the device had unsent changes, they are kept as a copy. */
+  /** Prevalece la versión del servidor; si el dispositivo tenía cambios sin enviar, se conservan en una copia. */
   async function takeServerVersion(remote: RemoteTable): Promise<void> {
     const local = await db.gameTables.get(remote.table.id)
     const meta = await db.tableMeta.get(remote.table.id)
@@ -97,7 +97,7 @@ export async function runSync(
       const table = await db.gameTables.get(id)
       const meta = await db.tableMeta.get(id)
       if (!table || table.isQuick) {
-        // Nothing to send: clear the mark so it does not stay «changed» forever.
+        // No hay nada que enviar: quita la marca para que no permanezca como «modificada» para siempre.
         if (meta) await db.tableMeta.put({ ...meta, dirty: false })
         continue
       }
@@ -113,7 +113,7 @@ export async function runSync(
     for (const applied of response.applied) {
       const sent = batch.find((b) => b.id === applied.id)
       const current = await db.gameTables.get(applied.id)
-      // If the table changed again while the request was in flight, keep it marked as changed.
+      // Si la tabla volvió a cambiar mientras la solicitud estaba en curso, déjala marcada como modificada.
       const unchanged = !!sent && !!current && current.updatedAt === sent.table.updatedAt
       await db.tableMeta.put({ id: applied.id, serverRevision: applied.revision, dirty: !unchanged })
       result.pushed++

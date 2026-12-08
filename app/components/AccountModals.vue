@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** The sign-in window and the «delete account» confirmation. They live once, in the header. */
+/** Ventana de inicio de sesión y confirmación de «eliminar cuenta». Se incluyen una sola vez, en el encabezado. */
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { busy, signInOpen, deleteOpen, signIn, deleteAccount } = useAccount()

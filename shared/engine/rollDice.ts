@@ -10,11 +10,11 @@ export type RollFailure = 'disabled' | 'exhausted'
 export type RollOutcome =
   | {
       ok: true
-      /** The roll, ready to be shown and added to the history. */
+      /** La tirada, lista para mostrarse y añadirse al historial. */
       roll: LastRoll
-      /** The element with the roll saved as `lastRoll` and the exclusion list updated. */
+      /** El elemento con la tirada guardada en `lastRoll` y la lista de exclusión actualizada. */
       element: DiceElement
-      /** True when exclusion is on and the next roll will not be possible until a reset. */
+      /** True si la exclusión está activada y no se podrá volver a tirar hasta restablecer el elemento. */
       exhaustedAfter: boolean
     }
   | { ok: false; reason: RollFailure }
@@ -25,8 +25,8 @@ export interface RollOptions {
 }
 
 /**
- * Rolls one dice element. It does not change the element it receives: it returns a new one.
- * The result is decided here, at the moment of the roll. The animation only shows it.
+ * Lanza un elemento de dados. No modifica el elemento recibido: devuelve uno nuevo.
+ * El resultado se decide aquí, en el momento de la tirada. La animación solo lo muestra.
  */
 export function rollDice(element: DiceElement, options: RollOptions = {}): RollOutcome {
   const rng = options.rng ?? cryptoRng
@@ -47,7 +47,7 @@ export function rollDice(element: DiceElement, options: RollOptions = {}): RollO
     const groupMin = numeric.length > 0 ? Math.min(...numeric) : null
     const groupMax = numeric.length > 0 ? Math.max(...numeric) : null
 
-    // With exclusion, the dice of the group are drawn from the faces that are still in the bag.
+    // Con la exclusión activada, los dados del grupo se extraen de las caras que quedan en la bolsa.
     const pool = useExclusion ? group.faces.filter((face) => !used.has(face.id)) : group.faces
 
     for (let i = 0; i < group.count; i++) {
@@ -58,7 +58,7 @@ export function rollDice(element: DiceElement, options: RollOptions = {}): RollO
         used.add(face.id)
         pool.splice(index, 1)
       }
-      // Without an operation, the modifiers go to every die on its own.
+      // Sin una operación, los modificadores se aplican por separado a cada dado.
       const modified = !combine && face.value !== undefined && modifiersTotal !== 0 ? roundResult(face.value + modifiersTotal, element.numberFormat) : undefined
       results.push({
         groupId: group.id,

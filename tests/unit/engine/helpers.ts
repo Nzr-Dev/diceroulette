@@ -1,6 +1,6 @@
 import type { Rng } from '../../../shared/engine'
 
-/** Rng that returns the given numbers in order (and repeats the last one). For int(), the value is taken modulo maxExclusive. */
+/** Rng que devuelve los números indicados en orden (y repite el último). Para int(), el valor se toma módulo maxExclusive. */
 export function fixedRng(values: number[], floats: number[] = [0]): Rng {
   let i = 0
   let f = 0
@@ -15,7 +15,7 @@ export function fixedRng(values: number[], floats: number[] = [0]): Rng {
   }
 }
 
-/** Small deterministic generator (mulberry32) for tests that need many rolls. */
+/** Generador determinista pequeño (mulberry32) para pruebas que necesitan muchas tiradas. */
 export function seededRng(seed: number): Rng {
   let s = seed >>> 0
   const next = () => {

@@ -1,6 +1,6 @@
 import { authClient } from '~/utils/authClient'
 
-/** Sign in, sign out and delete account, shared by the header, the modals and the library panel. */
+/** Inicia y cierra sesión y elimina la cuenta; lo comparten el encabezado, los diálogos y el panel de la biblioteca. */
 export function useAccount() {
   const { t } = useI18n()
   const toast = useToast()
@@ -12,7 +12,7 @@ export function useAccount() {
 
   async function signIn() {
     busy.value = true
-    // Google takes the person away and brings them back to this same page.
+    // Google redirige a la persona y la devuelve a esta misma página.
     await authClient.signIn.social({ provider: 'google', callbackURL: window.location.href })
     busy.value = false
   }
@@ -32,7 +32,7 @@ export function useAccount() {
       toast.add({ title: t('account.deleteFailed'), color: 'error', icon: 'i-lucide-circle-alert' })
       return
     }
-    // The tables stay on this device, but they no longer belong to any account.
+    // Las tablas permanecen en este dispositivo, pero dejan de estar vinculadas a una cuenta.
     const db = getDb()
     await db.transaction('rw', db.tableMeta, db.syncState, async () => {
       await db.syncState.clear()

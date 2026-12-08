@@ -77,7 +77,7 @@ describe('sync', () => {
     expect(r).toMatchObject({ conflictCopies: 1 })
     const names = (await listTables(b)).map((x) => x.name).sort()
     expect(names).toEqual(['From A', 'From B (conflict)'])
-    // The copy reaches the server too.
+    // La copia también llega al servidor.
     await runSync(a, transportFor('u1'), 'u1', opts)
     expect((await listTables(a)).map((x) => x.name).sort()).toEqual(names)
   })
@@ -112,7 +112,7 @@ describe('sync', () => {
     const { transportFor, server } = setup()
     const t = await createTable(a, 'Secret')
     await runSync(a, transportFor('u1'), 'u1', opts)
-    // u2 sends a table with the same id.
+    // u2 envía una tabla con el mismo identificador.
     const id = t.ok ? t.table.id : ''
     const evil = await applySync(server.store, 'u2', { cursor: 0, changes: [{ id, baseRevision: null, table: { ...(t.ok ? t.table : {}), name: 'Hacked' } }] })
     expect(evil.conflicts).toEqual([{ id, reason: 'invalid' }])
@@ -129,7 +129,7 @@ describe('sync', () => {
 
     const big = { ...table, name: 'Y'.repeat(50) , elements: [] }
     const original = L.maxAccountBytes
-    // Fill the account to the limit with fake rows, then try to add one more table.
+    // Llena la cuenta hasta el límite con filas ficticias y luego intenta añadir una tabla más.
     ;(server.counters).set('u1', 1)
     server.rows.set('filler', { userId: 'u1', stored: { id: 'filler', revision: 1, sizeBytes: original, table: big } })
     const over = await applySync(server.store, 'u1', { cursor: 1, changes: [{ id: table.id, baseRevision: null, table }] })

@@ -10,17 +10,17 @@ export type RollAllEntry =
   | { elementId: string; type: 'wheel'; outcome: Success<SpinOutcome> }
 
 export interface RollAllResult {
-  /** All the elements of the table, in the same order, with the rolled ones updated. */
+  /** Todos los elementos de la tabla, en el mismo orden, con los que se tiraron actualizados. */
   elements: Element[]
-  /** Elements that were rolled. */
+  /** Elementos en los que se tiró. */
   rolled: RollAllEntry[]
-  /** Dice and wheels that did not roll: disabled, or with no options left (exclusion). */
+  /** Dados y ruletas que no se lanzaron: desactivados o sin opciones disponibles (exclusión). */
   skipped: { elementId: string; reason: 'disabled' | 'exhausted' }[]
 }
 
 /**
- * «Roll all»: rolls every enabled dice element and spins every enabled wheel.
- * Counters and timers are not rolled. Disabled elements are skipped.
+ * «Tirar todo»: lanza cada elemento de dados habilitado y hace girar cada ruleta habilitada.
+ * Los contadores y temporizadores no se lanzan. Se omiten los elementos desactivados.
  */
 export function rollAll(elements: readonly Element[], options: { rng?: Rng; now?: Date } = {}): RollAllResult {
   const next: Element[] = []

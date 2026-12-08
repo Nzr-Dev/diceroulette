@@ -9,7 +9,7 @@ const player = usePlayer()
 
 const RADIUS = 96
 const SPIN_MS = 3000
-// Neutral by default: red, green and yellow keep their fixed meaning for results.
+// Neutro de forma predeterminada: rojo, verde y amarillo conservan su significado fijo para los resultados.
 const FILLS = ['#3f3f46', '#71717a']
 
 const angles = computed(() => sectorAngles(props.element.sectors.map((s) => s.weight)))
@@ -20,7 +20,7 @@ const spinning = ref(false)
 let timer: ReturnType<typeof setTimeout> | undefined
 onBeforeUnmount(() => clearTimeout(timer))
 
-// Starts showing the last result, if there is one.
+// Empieza mostrando el último resultado, si lo hay.
 onMounted(() => {
   const last = props.element.lastResult
   const index = last ? props.element.sectors.findIndex((s) => s.id === last.sectorId) : -1
@@ -30,7 +30,7 @@ onMounted(() => {
 
 const justChosen = ref<string | null>(null)
 function isUsed(id: string): boolean {
-  // The sector that just came out stays normal until the wheel stops.
+  // El sector que acaba de salir se mantiene normal hasta que la ruleta se detiene.
   return props.element.usedSectorIds.includes(id) && !(spinning.value && id === justChosen.value)
 }
 
@@ -41,7 +41,7 @@ async function spin() {
   animateToResult()
 }
 
-// «Roll all»: every wheel spins together with the rest of the table.
+// «Tirar todo»: todas las ruletas giran junto con el resto de la tabla.
 watch(
   () => store.rollAllAnimation.n,
   () => {
@@ -49,7 +49,7 @@ watch(
   },
 )
 
-/** The result is already saved in the element: this only shows the wheel turning towards it. */
+/** El resultado ya está guardado en el elemento: aquí solo se muestra la ruleta girando hasta él. */
 function animateToResult() {
   const chosenId = store.table?.elements.find((e) => e.id === props.element.id && e.type === 'wheel')
   const lastId = chosenId && chosenId.type === 'wheel' ? chosenId.lastResult?.sectorId : undefined
@@ -57,7 +57,7 @@ function animateToResult() {
   const angle = angles.value[index]
   if (!angle) return
   justChosen.value = lastId ?? null
-  // The result is already decided. Only the stopping point inside the sector is random, to look natural.
+  // El resultado ya está decidido. Solo es aleatorio el punto de detención dentro del sector, para que parezca natural.
   const offset = (cryptoRng.float() - 0.5) * 0.7 * (angle.end - angle.start)
   if (prefersReducedMotion()) {
     rotation.value = restRotation(angle.mid)
@@ -110,7 +110,7 @@ const lastLabel = computed(() => props.element.lastResult?.label)
           <circle r="6" :fill="element.borderColor ?? 'var(--ui-bg)'" />
         </g>
         <circle r="97" fill="none" :stroke="element.borderColor ?? 'var(--ui-text-muted)'" stroke-width="2.5" />
-        <!-- Pointer, fixed at the top -->
+        <!-- Indicador, fijo en la parte superior -->
         <polygon points="-8,-108 8,-108 0,-90" fill="var(--ui-error)" stroke="var(--ui-bg)" stroke-width="1.5" />
       </svg>
     </div>

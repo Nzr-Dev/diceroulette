@@ -2,7 +2,7 @@
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-// Automatic sync with the account (does nothing if there is no account). Only in the browser.
+// Sincronización automática con la cuenta (no hace nada si no hay una cuenta). Solo en el navegador.
 onMounted(() => useSync().start())
 
 useHead({

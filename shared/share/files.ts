@@ -1,4 +1,4 @@
-/** Safe file name for an exported table: «My Game!» → «my-game.diceroulette.json». */
+/** Nombre de archivo seguro para una tabla exportada: «My Game!» → «my-game.diceroulette.json». */
 export function exportFileName(name: string): string {
   const slug = name
     .normalize('NFKD')

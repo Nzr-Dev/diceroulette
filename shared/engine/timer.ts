@@ -1,19 +1,19 @@
 import type { TimerElement } from '../schemas'
 
 /**
- * Timer logic without any clock of its own: the caller passes the current time in
- * milliseconds (Date.now()). That makes it easy to test, and the timer stays correct
- * even if the browser slows down a background tab.
+ * Lógica del temporizador sin reloj propio: quien llama proporciona la hora actual en
+ * milisegundos (Date.now()). Así es fácil probarlo y el temporizador sigue siendo preciso
+ * aunque el navegador ralentice una pestaña en segundo plano.
  */
 
-/** Time elapsed so far, including the current run. */
+/** Tiempo transcurrido hasta ahora, incluida la ejecución actual. */
 export function timerElapsedMs(timer: TimerElement, nowMs: number): number {
   const currentRun =
     timer.status === 'running' && timer.startedAt !== null ? Math.max(0, nowMs - Date.parse(timer.startedAt)) : 0
   return timer.elapsedMs + currentRun
 }
 
-/** What the screen shows: time left in a countdown, time elapsed in a stopwatch. */
+/** Lo que muestra la pantalla: tiempo restante en una cuenta atrás, tiempo transcurrido en un cronómetro. */
 export function timerDisplayMs(timer: TimerElement, nowMs: number): number {
   const elapsed = timerElapsedMs(timer, nowMs)
   if (timer.mode === 'stopwatch') return elapsed
@@ -34,7 +34,7 @@ export function resetTimer(timer: TimerElement): TimerElement {
   return { ...timer, status: 'idle', elapsedMs: 0, startedAt: null }
 }
 
-/** Call it on every tick: marks a countdown as finished when its time is up. */
+/** Se llama en cada pulso: marca la cuenta atrás como terminada cuando se agota el tiempo. */
 export function tickTimer(timer: TimerElement, nowMs: number): TimerElement {
   if (timer.mode === 'countdown' && timer.status === 'running' && timerDisplayMs(timer, nowMs) <= 0) {
     return { ...timer, status: 'finished', elapsedMs: (timer.durationSeconds ?? 0) * 1000, startedAt: null }

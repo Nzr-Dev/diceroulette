@@ -7,14 +7,14 @@ export type SpinOutcome =
   | {
       ok: true
       result: NonNullable<WheelElement['lastResult']>
-      /** The wheel with the result saved and, if it does not repeat, the sector marked as used. */
+      /** La ruleta con el resultado guardado y, si no se repite, el sector marcado como usado. */
       element: WheelElement
       exhaustedAfter: boolean
     }
   | { ok: false; reason: SpinFailure }
 
 export interface WheelStatus {
-  /** Sectors that can still come out. Null if the wheel can repeat. */
+  /** Sectores que aún pueden salir. Null si los sectores se pueden repetir. */
   remaining: number | null
   exhausted: boolean
 }
@@ -26,14 +26,14 @@ export function wheelStatus(wheel: WheelElement): WheelStatus {
   return { remaining, exhausted: remaining === 0 }
 }
 
-/** Puts every sector back on the wheel. */
+/** Devuelve todos los sectores a la ruleta. */
 export function resetWheel(wheel: WheelElement): WheelElement {
   return { ...wheel, usedSectorIds: [] }
 }
 
 /**
- * Spins the wheel. A sector with weight 2 comes out twice as often as one with weight 1.
- * It does not change the wheel it receives: it returns a new one.
+ * Hace girar la ruleta. Un sector con peso 2 sale el doble de veces que uno con peso 1.
+ * No modifica la ruleta recibida: devuelve una nueva.
  */
 export function spinWheel(wheel: WheelElement, options: { rng?: Rng; now?: Date } = {}): SpinOutcome {
   const rng = options.rng ?? cryptoRng

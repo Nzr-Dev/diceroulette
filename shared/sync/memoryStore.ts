@@ -1,6 +1,6 @@
 import type { StoredTable, SyncStore, SyncTx } from './server'
 
-/** In-memory SyncStore: used by the tests, and handy for trying the sync without a database. */
+/** SyncStore en memoria: se usa en las pruebas y permite probar la sincronización sin una base de datos. */
 export function createMemorySyncStore() {
   const rows = new Map<string, { userId: string; stored: StoredTable }>()
   const counters = new Map<string, number>()

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { loadEmojiGroups, readRecentEmojis, rememberEmoji } from '~/composables/useEmojiData'
 
-/** Accessible emoji picker in a window: search, categories and recents. System emojis, no external requests. */
+/** Selector de emojis accesible en una ventana: búsqueda, categorías y recientes. Usa emojis del sistema, sin solicitudes externas. */
 const open = defineModel<boolean>('open', { required: true })
 const emit = defineEmits<{ select: [emoji: string] }>()
 const { t, locale } = useI18n()

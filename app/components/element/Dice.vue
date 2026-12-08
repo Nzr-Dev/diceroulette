@@ -6,7 +6,7 @@ const props = defineProps<{ element: DiceElement }>()
 const { t } = useI18n()
 const store = useTableStore()
 const player = usePlayer()
-/** «Reach the difficulty» does not draw the winner ring: the dice that fail are faded instead. */
+/** «Alcanzar la dificultad» no dibuja el anillo de ganador: en su lugar, atenúa los dados que fallan. */
 const successWinner = computed(() => {
   const h = props.element.highlights
   return h.winner.enabled && h.winner.mode === 'success' && h.difficulty !== undefined
@@ -14,7 +14,7 @@ const successWinner = computed(() => {
 const colors = computed(() => useSettingsStore().settings.highlightColors)
 
 const MAX_FACES_SHOWN = 60
-/** Dice that start rolling one after another, so they do not all move in sync. */
+/** Los dados empiezan a girar uno tras otro para que no se muevan todos al mismo tiempo. */
 const STAGGER_MS = 35
 const MAX_STAGGERED = 12
 const ROLL_MS = 700
@@ -25,16 +25,16 @@ onBeforeUnmount(() => clearTimeout(timer))
 
 const status = computed(() => exclusionStatus(props.element))
 const roll = computed(() => props.element.lastRoll)
-/** How many dice the element throws. It comes from the element, not from the last roll, so the card never changes size. */
+/** Cuántos dados lanza el elemento. Se obtiene del elemento, no de la última tirada, para que la tarjeta nunca cambie de tamaño. */
 const diceCount = computed(() => props.element.groups.reduce((sum, g) => sum + g.count, 0))
 const shownCount = computed(() => Math.min(diceCount.value, MAX_FACES_SHOWN))
 const hiddenCount = computed(() => diceCount.value - shownCount.value)
 const hasModifiers = computed(() => props.element.modifiers.length > 0)
 const combine = computed(() => props.element.useOperation !== false)
 const shownRoll = computed(() => (roll.value && !rolling.value ? roll.value : null))
-/** The dice one by one, as text («5, 7, 3»). With modifiers on and no operation, they already include the modifier. */
+/** Los dados uno por uno, como texto («5, 7, 3»). Si hay modificadores y ninguna operación, ya los incluyen. */
 const individual = computed(() => shownRoll.value?.results.map(dieText).join(', ') ?? '')
-/** Same dice without the modifiers, only when they changed something. */
+/** Los mismos dados sin modificadores, solo cuando estos han cambiado algo. */
 const natural = computed(() => (shownRoll.value?.results.some((die) => die.modified !== undefined) ? shownRoll.value.results.map((die) => die.label).join(', ') : ''))
 
 function modifierText(value: number, label: string): string {
@@ -55,7 +55,7 @@ async function doRoll() {
   if (result.ok) playAnimation()
 }
 
-// «Roll all»: every die moves together with the rest of the table.
+// «Tirar todo»: todos los dados se mueven junto con el resto de la tabla.
 watch(
   () => store.rollAllAnimation.n,
   () => {
@@ -78,7 +78,7 @@ watch(
       <UBadge v-if="status.remaining !== null" color="neutral" variant="subtle" :label="t('play.remaining', { n: status.remaining })" />
     </div>
 
-    <!-- Modifiers are always visible, with the name the user gave them. A tap turns them on or off. -->
+    <!-- Los modificadores siempre están visibles con el nombre que les dio el usuario. Al tocarlos, se activan o desactivan. -->
     <ul v-if="hasModifiers" class="flex flex-wrap gap-2" role="group" :aria-label="t('editor.modifiers')">
       <li v-for="m in element.modifiers" :key="m.id">
         <UButton
@@ -103,8 +103,8 @@ watch(
       :actions="[{ label: t('element.reset'), icon: 'i-lucide-rotate-ccw', color: 'neutral', variant: 'outline', onClick: () => store.resetElement(element.id) }]"
     />
 
-    <!-- The dice area and the result always take the same room (with empty dice and a dash before the first
-         roll), so the card does not grow or shrink between rolls. -->
+    <!-- El área de los dados y el resultado siempre ocupan el mismo espacio (con dados vacíos y un guion antes de la primera
+         tirada), para que la tarjeta no cambie de tamaño entre tiradas. -->
     <div class="space-y-2" :role="roll ? 'status' : undefined" aria-live="polite">
       <div class="flex flex-wrap gap-2 overflow-x-clip p-2 pb-3">
         <ElementDieFace
@@ -130,7 +130,7 @@ watch(
         <span v-if="hiddenCount > 0" class="self-center text-sm text-muted">{{ t('play.more', { n: hiddenCount }) }}</span>
       </div>
 
-      <!-- The dice one by one. Always shown, so the card keeps its height. -->
+      <!-- Los dados uno por uno. Siempre visibles para que la tarjeta conserve su altura. -->
       <div>
         <p class="text-xs font-medium uppercase tracking-wide text-muted">{{ t('play.results') }}</p>
         <p
@@ -139,13 +139,13 @@ watch(
         >
           {{ shownRoll ? individual : '—' }}
         </p>
-        <!-- Only reserved when the die has modifiers, so the card stays compact otherwise. -->
+        <!-- Solo se reserva espacio si el dado tiene modificadores; de lo contrario, la tarjeta se mantiene compacta. -->
         <p v-if="!combine && hasModifiers" class="text-sm text-muted min-h-5 truncate">
           <template v-if="natural">({{ natural }})</template>
         </p>
       </div>
 
-      <!-- The operation that is being applied is always named, next to its result. -->
+      <!-- La operación aplicada siempre se nombra junto a su resultado. -->
       <div v-if="combine">
         <p class="text-xs font-medium uppercase tracking-wide text-muted">{{ t('play.operation') }}: {{ t(`ops.${element.operation}`) }}</p>
         <div class="flex items-center gap-3 min-h-11">

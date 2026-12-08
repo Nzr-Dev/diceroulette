@@ -2,13 +2,13 @@
 const { t, locale, locales } = useI18n()
 const config = useRuntimeConfig()
 
-// Tells browsers and screen readers the language of the page (the prerendered shell has no lang).
+// Indica a los navegadores y lectores de pantalla el idioma de la página (la estructura prerenderizada no tiene atributo lang).
 const current = computed(() => locales.value.find((l) => l.code === locale.value))
 const lang = computed(() => current.value?.language ?? locale.value)
-// Arabic and Persian are written right to left; the layout mirrors with the logical (start/end) classes.
+// El árabe y el persa se escriben de derecha a izquierda; el diseño se refleja mediante las clases lógicas (start/end).
 const dir = computed<'ltr' | 'rtl'>(() => (current.value?.dir === 'rtl' ? 'rtl' : 'ltr'))
 
-// Links to the same page in the other languages and the canonical address, for search engines.
+// Enlaces a la misma página en los demás idiomas y dirección canónica para los buscadores.
 const localeHead = useLocaleHead({ seo: true })
 useHead(() => ({
   htmlAttrs: { lang: lang.value, dir: dir.value },

@@ -1,13 +1,13 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-/** The app starts empty and dark. Wait for it to be interactive, and for IndexedDB to be clean. */
+/** La aplicación comienza vacía y en modo oscuro. Espera a que sea interactiva y a que IndexedDB esté limpio. */
 async function open(page: Page, path = '/') {
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  // The dev server hydrates slowly: wait until the page has stopped loading before clicking.
+  // La hidratación del servidor de desarrollo es lenta: espera a que la página termine de cargar antes de hacer clic.
   await page.waitForLoadState('networkidle')
-  // Hydration finished when buttons respond: the language menu is part of the header.
+  // La hidratación ha terminado cuando responden los botones: el menú de idioma forma parte del encabezado.
   await expect(page.getByRole('button', { name: /^Language/ }).or(page.getByRole('button', { name: /^(Idioma|Llengua)/ }))).toBeVisible()
 }
 

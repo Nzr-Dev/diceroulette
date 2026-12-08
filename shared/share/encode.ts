@@ -2,9 +2,9 @@ import { LIMITS, type GameTable } from '../schemas'
 import { cleanElement } from '../tables'
 
 /**
- * Tables travel in a link as: JSON → deflate → base64url. The data goes after the `#`,
- * which the browser never sends to any server. Reading it back is capped, so a tiny
- * malicious link cannot expand into gigabytes («zip bomb»).
+ * Las tablas se incluyen en un enlace como: JSON → deflate → base64url. Los datos van después de `#`,
+ * que el navegador nunca envía a ningún servidor. La lectura tiene un límite para que un enlace
+ * malicioso pequeño no pueda expandirse a varios gigabytes («bomba zip»).
  */
 
 function toBase64Url(bytes: Uint8Array): string {
@@ -21,7 +21,7 @@ function fromBase64Url(text: string): Uint8Array {
 
 async function pipe(bytes: Uint8Array, stream: CompressionStream | DecompressionStream, maxBytes: number): Promise<Uint8Array> {
   const writer = stream.writable.getWriter()
-  // Errors on the writing side show up when reading, so they are ignored here.
+  // Los errores de escritura aparecen al leer, así que aquí se ignoran.
   writer.write(bytes as BufferSource).catch(() => {})
   writer.close().catch(() => {})
   const reader = stream.readable.getReader()
@@ -46,14 +46,14 @@ async function pipe(bytes: Uint8Array, stream: CompressionStream | Decompression
   return out
 }
 
-/** The table, without play state, as text for a link. */
+/** La tabla, sin estado de juego, como texto para un enlace. */
 export async function encodeShare(table: GameTable): Promise<string> {
   const clean = { ...table, isQuick: false, deletedAt: null, elements: table.elements.map(cleanElement) }
   const json = new TextEncoder().encode(JSON.stringify(clean))
   return toBase64Url(await pipe(json, new CompressionStream('deflate-raw'), json.length + 1024))
 }
 
-/** The JSON text inside a shared link. Throws if the data is damaged or too big. */
+/** El texto JSON de un enlace compartido. Lanza un error si los datos están dañados o son demasiado grandes. */
 export async function decodeShare(data: string): Promise<string> {
   if (data.length > LIMITS.maxTableBytes * 2) throw new Error('The shared data is too big')
   if (!/^[A-Za-z0-9_-]+$/.test(data)) throw new Error('The shared data is not valid')
@@ -71,5 +71,5 @@ export async function decodeShare(data: string): Promise<string> {
   }
 }
 
-/** Longest link we are happy to hand out. Longer ones may be cut by chat apps; use a file instead. */
+/** Longitud máxima aceptable para un enlace. Las aplicaciones de mensajería pueden truncar los más largos; en ese caso, usa un archivo. */
 export const MAX_SHARE_LINK_LENGTH = 8000

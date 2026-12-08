@@ -3,7 +3,7 @@ import { LIMITS, jsonSizeBytes } from './limits'
 import { idSchema, isoDateSchema, nameSchema } from './common'
 import { elementSchema } from './element'
 
-/** Current version of the table format. It goes up every time the format changes. */
+/** Versión actual del formato de tabla. Aumenta cada vez que cambia el formato. */
 export const CURRENT_SCHEMA_VERSION = 1
 
 export const tableSchema = z
@@ -11,11 +11,11 @@ export const tableSchema = z
     id: idSchema,
     schemaVersion: z.literal(CURRENT_SCHEMA_VERSION),
     name: nameSchema,
-    /** True for the quick table on the home page. */
+    /** True para la tabla rápida de la página de inicio. */
     isQuick: z.boolean().default(false),
     createdAt: isoDateSchema,
     updatedAt: isoDateSchema,
-    /** Soft delete: lets the user undo and lets the deletion sync between devices. */
+    /** Eliminación lógica: permite deshacer y sincronizar la eliminación entre dispositivos. */
     deletedAt: isoDateSchema.nullable().default(null),
     elements: z.array(elementSchema).max(LIMITS.maxElementsPerTable).default([]),
   })
@@ -34,9 +34,9 @@ export type GameTable = z.infer<typeof tableSchema>
 export type ParseTableResult = { success: true; data: GameTable } | { success: false; error: string }
 
 /**
- * Validates an unknown value (for example a parsed JSON file) as a table.
- * Also rejects tables that are bigger than the limit.
- * Unknown fields are dropped.
+ * Valida como tabla un valor desconocido (por ejemplo, un archivo JSON analizado).
+ * También rechaza las tablas que superan el límite de tamaño.
+ * Los campos desconocidos se descartan.
  */
 export function parseTable(input: unknown): ParseTableResult {
   const result = tableSchema.safeParse(input)

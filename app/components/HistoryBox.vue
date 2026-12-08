@@ -5,7 +5,7 @@ import type { HistoryRow } from '../db'
 
 const { t, locale } = useI18n()
 const store = useTableStore()
-/** Roll-all lines that are open (ids). */
+/** Identificadores de las líneas de «tirar todo» que están abiertas. */
 const open = ref(new Set<number>())
 
 function time(iso: string): string {

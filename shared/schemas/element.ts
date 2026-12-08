@@ -7,11 +7,11 @@ import { timerFields, checkTimer } from './timer'
 
 export const ELEMENT_TYPES = ['dice', 'wheel', 'counter', 'timer'] as const
 
-/** Fields every element has, whatever its type. */
+/** Campos comunes a todos los elementos, sea cual sea su tipo. */
 const baseFields = {
   id: idSchema,
   name: nameSchema,
-  /** A disabled element is skipped by «Roll all» and does not work until enabled again. */
+  /** «Tirar todo» omite un elemento desactivado; no funciona hasta que se vuelve a activar. */
   enabled: z.boolean().default(true),
   color: colorSchema.optional(),
   icon: iconSchema.optional(),
@@ -27,7 +27,7 @@ export const timerElementSchema = z
   .object({ ...baseFields, type: z.literal('timer'), ...timerFields })
   .superRefine(checkTimer)
 
-/** Any element of a table. The `type` field decides which schema applies. */
+/** Cualquier elemento de una tabla. El campo `type` determina qué esquema se aplica. */
 export const elementSchema = z.discriminatedUnion('type', [
   diceElementSchema,
   wheelElementSchema,

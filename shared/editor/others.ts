@@ -8,7 +8,7 @@ import { sanitizeDice } from './dice'
 type NewId = () => string
 const defaultNewId: NewId = () => globalThis.crypto.randomUUID()
 
-/** One sector per non-empty line. Extra lines past the limit are ignored. */
+/** Un sector por línea no vacía. Se ignoran las líneas que superan el límite. */
 export function sectorsFromLines(text: string, max: number = LIMITS.maxSectorsPerWheel, newId: NewId = defaultNewId): Sector[] {
   return text
     .split(/\r?\n/)
@@ -18,13 +18,13 @@ export function sectorsFromLines(text: string, max: number = LIMITS.maxSectorsPe
     .map((label) => ({ id: newId(), label, weight: 1 }))
 }
 
-/** Appends sectors without going past the wheel limit. */
+/** Añade sectores sin superar el límite de la ruleta. */
 export function addSectors(wheel: WheelElement, sectors: Sector[]): WheelElement {
   const room = LIMITS.maxSectorsPerWheel - wheel.sectors.length
   return { ...wheel, sectors: [...wheel.sectors, ...sectors.slice(0, Math.max(room, 0))] }
 }
 
-/** Splits seconds into minutes and seconds for the two input boxes, and back. */
+/** Convierte los segundos en minutos y segundos para los dos campos de entrada, y viceversa. */
 export function splitDuration(totalSeconds: number): { minutes: number; seconds: number } {
   const total = Math.max(0, Math.floor(totalSeconds))
   return { minutes: Math.floor(total / 60), seconds: total % 60 }
@@ -40,18 +40,18 @@ function sanitizeWheel(wheel: WheelElement): WheelElement {
   return { ...wheel, usedSectorIds: wheel.usedSectorIds.filter((id) => existing.has(id)) }
 }
 
-/** After changing the limits, the current and the initial value are brought inside them. */
+/** Tras cambiar los límites, los valores actual e inicial se ajustan para respetarlos. */
 function sanitizeCounter(counter: CounterElement): CounterElement {
   const initial = setCounterValue({ ...counter, value: counter.initial }, counter.initial).value
   let next = setCounterValue({ ...counter, initial }, counter.value)
-  // The other counters follow the same limits; the list is cut or filled to match `count`.
+  // Los demás contadores siguen los mismos límites; la lista se recorta o completa para coincidir con `count`.
   const extra = Array.from({ length: Math.max(counter.count - 1, 0) }, (_, i) => counterValueAt(next, i + 1))
   next = { ...next, extra }
   for (let i = 1; i < counter.count; i++) next = setCounterValue(next, counterValueAt(next, i), i)
   return { ...next, extra: next.extra.slice(0, Math.max(counter.count - 1, 0)) }
 }
 
-/** Changing the mode or the time restarts the timer: an old run makes no sense with a new duration. */
+/** Cambiar el modo o el tiempo reinicia el temporizador: una ejecución anterior no tiene sentido con una duración nueva. */
 function sanitizeTimer(timer: TimerElement, original?: Element): TimerElement {
   if (original?.type === 'timer' && (original.mode !== timer.mode || original.durationSeconds !== timer.durationSeconds)) {
     return resetTimer(timer)
@@ -59,7 +59,7 @@ function sanitizeTimer(timer: TimerElement, original?: Element): TimerElement {
   return timer
 }
 
-/** Cleans an edited element of any type before it is validated and saved. */
+/** Limpia un elemento editado, sea del tipo que sea, antes de validarlo y guardarlo. */
 export function sanitizeElement(draft: Element, original?: Element): Element {
   switch (draft.type) {
     case 'dice': return sanitizeDice(draft)

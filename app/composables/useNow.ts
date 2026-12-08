@@ -1,9 +1,9 @@
-// One shared clock for every timer on screen (instead of one interval per card).
+// Un reloj compartido por todos los temporizadores en pantalla (en vez de un intervalo por tarjeta).
 const now = ref(Date.now())
 let users = 0
 let handle: ReturnType<typeof setInterval> | undefined
 
-/** Current time in ms, refreshed 4 times a second while at least one component uses it. */
+/** Hora actual en ms, actualizada 4 veces por segundo mientras la use al menos un componente. */
 export function useNow() {
   onMounted(() => {
     users++

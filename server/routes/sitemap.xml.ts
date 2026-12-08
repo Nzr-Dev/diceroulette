@@ -1,6 +1,6 @@
 import { LOCALES } from '#shared/schemas'
 
-/** Pages that are the same for everybody (the library and the tables are personal and are not listed). */
+/** Páginas iguales para todo el mundo (la biblioteca y las tablas son personales y no se incluyen). */
 const PAGES = ['', '/help', '/privacy', '/terms']
 const DEFAULT_LOCALE = 'en'
 

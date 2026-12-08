@@ -16,7 +16,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Placeholder address: the tests do not connect to any database.
+      # Dirección de relleno: las pruebas no se conectan a ninguna base de datos.
       - run: pnpm prisma generate
         env:
           DATABASE_URL_UNPOOLED: postgresql://user:pass@localhost:5432/db
@@ -35,7 +35,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
-      # Placeholder address: the app only reaches the database when someone signs in.
+      # Dirección de relleno: la aplicación solo accede a la base de datos cuando alguien inicia sesión.
       - run: pnpm test:e2e
         env:
           DATABASE_URL: postgresql://user:pass@localhost:5432/db

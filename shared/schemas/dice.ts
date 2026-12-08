@@ -11,30 +11,30 @@ import {
   numberFormatSchema,
 } from './common'
 
-/** One face of a die: a label to show and an optional number to operate with. */
+/** Una cara de un dado: una etiqueta que mostrar y un número opcional para operar. */
 export const faceSchema = z.object({
   id: idSchema,
   label: labelSchema,
-  /** Without a value, the face is only shown and does not take part in operations. */
+  /** Sin valor, la cara solo se muestra y no participa en las operaciones. */
   value: z.number().optional(),
   icon: iconSchema.optional(),
   emoji: emojiSchema.optional(),
   color: colorSchema.optional(),
 })
 
-/** A group of identical dice, for example 2d6 = count 2 with six faces. */
+/** Grupo de dados idénticos; por ejemplo, 2d6 = cantidad 2 con seis caras. */
 export const diceGroupSchema = z.object({
   id: idSchema,
   count: z.int().min(1).max(LIMITS.maxDicePerGroup),
   faces: z.array(faceSchema).min(1).max(LIMITS.maxFacesPerDie),
 })
 
-/** Fixed modifier. The user turns it on and off by hand, also while playing. */
+/** Modificador fijo. El usuario lo activa y desactiva manualmente, incluso mientras juega. */
 export const modifierSchema = z.object({
   id: idSchema,
   label: labelSchema.default(''),
   value: z.number(),
-  /** A modifier that is off is shown but not added to the next rolls. */
+  /** Un modificador desactivado se muestra, pero no se suma en las siguientes tiradas. */
   enabled: z.boolean().default(true),
 })
 
@@ -46,7 +46,7 @@ export const WINNER_MODES = ['highest', 'lowest', 'success'] as const
 
 const toggleWithValueSchema = z.object({
   enabled: z.boolean().default(false),
-  /** Without a value, the highest face (critical) or the lowest face (fumble) is used. */
+  /** Si no se indica un valor, se usa la cara más alta (crítico) o la más baja (pifia). */
   value: z.number().optional(),
 })
 
@@ -57,22 +57,22 @@ export const highlightsSchema = z.object({
       mode: z.enum(WINNER_MODES).default('highest'),
     })
     .prefault({}),
-  /** Target number for the «success» mode and for comparing against a difficulty. */
+  /** Número objetivo para el modo «éxito» y para compararlo con una dificultad. */
   difficulty: z.number().optional(),
-  /** Success when the result is equal or higher (default) or equal or lower than the difficulty. */
+  /** Hay éxito si el resultado es igual o superior (predeterminado) o igual o inferior a la dificultad. */
   difficultyMode: z.enum(DIFFICULTY_MODES).default('atLeast'),
   critical: toggleWithValueSchema.prefault({}),
   fumble: toggleWithValueSchema.prefault({}),
 })
 
-/** Exclusion: an option that already came out cannot come out again until the user resets it. */
+/** Exclusión: una opción que ya salió no puede volver a salir hasta que el usuario la restablezca. */
 export const exclusionSchema = z.object({
   enabled: z.boolean().default(false),
-  /** Faces already drawn, shared by all the groups of the element (like drawing from a bag). */
+  /** Caras ya extraídas, compartidas por todos los grupos del elemento (como al sacar de una bolsa). */
   usedFaceIds: z.array(idSchema).max(MAX_EXCLUDED_IDS).default([]),
 })
 
-/** One die of a roll, kept as text so editing the die later does not change it. */
+/** Un dado de una tirada, guardado como texto para que editarlo después no lo cambie. */
 export const rolledDieSchema = z.object({
   groupId: idSchema,
   faceId: idSchema,
@@ -80,35 +80,35 @@ export const rolledDieSchema = z.object({
   value: z.number().optional(),
   isCritical: z.boolean().default(false),
   isFumble: z.boolean().default(false),
-  /** Several dice can be winners at the same time (ties). */
+  /** Varios dados pueden ser ganadores a la vez (empates). */
   isWinner: z.boolean().default(false),
-  /** Value with the modifiers added to this die. Only when the operation is off and a modifier is on. */
+  /** Valor de este dado con los modificadores aplicados. Solo cuando la operación está desactivada y hay un modificador activo. */
   modified: z.number().optional(),
 })
 
-/** Last result of the element. */
+/** Último resultado del elemento. */
 export const lastRollSchema = z.object({
   at: isoDateSchema,
   results: z.array(rolledDieSchema).max(LIMITS.maxGroupsPerElement * LIMITS.maxDicePerGroup),
-  /** Result of the operation, before the modifiers. Null if there is no numeric value. */
+  /** Resultado de la operación antes de los modificadores. Null si no hay un valor numérico. */
   raw: z.number().nullable().default(null),
-  /** Final result after operation, modifiers and rounding. Null if there is no numeric value. */
+  /** Resultado final tras aplicar la operación, los modificadores y el redondeo. Null si no hay un valor numérico. */
   total: z.number().nullable(),
-  /** Operation that was applied in this roll. Null when the dice were shown one by one. */
+  /** Operación aplicada en esta tirada. Null si los dados se mostraron uno por uno. */
   operation: z.enum(OPERATIONS).nullable().default(null),
-  /** True or false when a difficulty is set and there is a total; null otherwise. */
+  /** True o false si hay una dificultad definida y un total; en caso contrario, null. */
   difficultyMet: z.boolean().nullable().default(null),
   error: z.enum(['divisionByZero']).optional(),
 })
 
-/** Fields specific to the dice type (the common ones are in element.ts). */
+/** Campos específicos del tipo dados (los comunes están en element.ts). */
 export const diceFields = {
   groups: z.array(diceGroupSchema).min(1).max(LIMITS.maxGroupsPerElement),
   modifiers: z.array(modifierSchema).max(LIMITS.maxModifiersPerElement).default([]),
   /**
-   * On: the dice are combined with `operation` and the modifiers are added once to that result.
-   * Off: every die is shown on its own and the modifiers are added to each die.
-   * It defaults to on so that elements saved before this option keep behaving the same; new dice start off.
+   * Activada: los dados se combinan con `operation` y los modificadores se suman una vez al resultado.
+   * Desactivada: cada dado se muestra por separado y los modificadores se suman a cada dado.
+   * Está activada de forma predeterminada para que los elementos guardados antes de esta opción sigan funcionando igual; los dados nuevos empiezan desactivados.
    */
   useOperation: z.boolean().default(true),
   operation: z.enum(OPERATIONS).default('sum'),

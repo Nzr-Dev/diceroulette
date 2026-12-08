@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Small button that opens the emoji picker and gives back the chosen emoji. The picker loads on first use. */
+/** Botón pequeño que abre el selector de emojis y devuelve el emoji elegido. El selector se carga la primera vez que se usa. */
 const props = withDefaults(defineProps<{ label?: string }>(), { label: undefined })
 const emit = defineEmits<{ select: [emoji: string] }>()
 const { t } = useI18n()

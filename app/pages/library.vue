@@ -22,7 +22,7 @@ function fail(message: string) {
   toast.add({ title: message, color: 'error', icon: 'i-lucide-circle-alert' })
 }
 
-// ----- create / rename -----
+// ----- crear / cambiar nombre -----
 const nameDialog = reactive({ open: false, id: null as string | null, name: '' })
 function askNew() {
   Object.assign(nameDialog, { open: true, id: null, name: t('library.newName') })
@@ -37,7 +37,7 @@ async function confirmName() {
   if (!nameDialog.id) await navigateTo(localePath(`/table/${result.table.id}`))
 }
 
-// ----- duplicate / delete with confirmation and undo -----
+// ----- duplicar / eliminar con confirmación y deshacer -----
 async function duplicate(table: GameTable) {
   const result = await library.duplicate(table.id, t('library.copyName', { name: table.name }))
   if (!result.ok) fail(result.error)
@@ -55,7 +55,7 @@ async function confirmDelete() {
   })
 }
 
-// ----- export / import / share -----
+// ----- exportar / importar / compartir -----
 async function exportFile(table: GameTable) {
   const json = await library.exportJson(table.id)
   if (!json) return
@@ -82,7 +82,7 @@ async function onFile(event: Event) {
   const file = input.files?.[0]
   input.value = ''
   if (!file) return
-  // The size is checked BEFORE reading the file.
+  // El tamaño se comprueba ANTES de leer el archivo.
   if (file.size > LIMITS.maxTableBytes) return fail(t('library.importError', { error: t('library.tooBig') }))
   const result = await library.importFromText(await file.text())
   if (result.ok) toast.add({ title: t('library.imported'), description: result.table.name, color: 'success', icon: 'i-lucide-circle-check' })
@@ -92,7 +92,7 @@ async function onFile(event: Event) {
 const date = (iso: string) => new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }).format(new Date(iso))
 const trashOpen = ref(false)
 
-/** Per-table sync icon. Only with an account: without one, the section title already says «this device». */
+/** Icono de sincronización de cada tabla. Solo con una cuenta: sin ella, el título de la sección ya indica «este dispositivo». */
 function syncInfo(id: string): { icon: string; label: string } | null {
   if (!user.value) return null
   const m = library.meta[id]

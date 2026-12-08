@@ -7,7 +7,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
 const shown = computed(() => legalDocument(props.kind, locale.value))
-// Plain text replacement: the texts are printed as text, never as HTML.
+// Sustitución de texto simple: los textos se muestran como texto, nunca como HTML.
 const fill = (text: string) => text.replaceAll('{email}', LEGAL.contactEmail).replaceAll('{site}', LEGAL.siteName)
 const date = computed(() => new Intl.DateTimeFormat(locale.value, { dateStyle: 'long' }).format(new Date(LEGAL.updated)))
 

@@ -2,14 +2,14 @@ import type { DiceElement } from '../schemas'
 
 type Highlights = DiceElement['highlights']
 
-/** What the highlights need to know about one die of the roll. */
+/** Datos que necesitan los resaltados sobre un dado de la tirada. */
 export interface DieInfo {
-  /** Numeric value of the face that came out. Undefined for text-only faces. */
+  /** Valor numérico de la cara obtenida. Undefined para caras que solo contienen texto. */
   value: number | undefined
-  /** Lowest and highest numeric value among the faces of its group (null if there is none). */
+  /** Valores numéricos mínimo y máximo entre las caras de su grupo (null si no hay ninguno). */
   groupMin: number | null
   groupMax: number | null
-  /** Value with the modifiers of that die added; used to reach the difficulty. Defaults to `value`. */
+  /** Valor de ese dado con los modificadores aplicados; se usa para alcanzar la dificultad. De forma predeterminada, es `value`. */
   compare?: number
 }
 
@@ -20,12 +20,12 @@ export interface DieFlags {
 }
 
 /**
- * Decides which dice are critical, fumble or winner.
- * - Critical: value >= the configured value (by default, the highest face of its group).
- * - Fumble: value <= the configured value (by default, the lowest face of its group).
- * - Winner: the highest, the lowest, or all the dice that reach the difficulty.
- *   Ties: every tied die is a winner, and the user decides what to do.
- * Dice without a numeric value are never highlighted.
+ * Determina qué dados son críticos, pifias o ganadores.
+ * - Crítico: value >= el valor configurado (de forma predeterminada, la cara más alta de su grupo).
+ * - Pifia: value <= el valor configurado (de forma predeterminada, la cara más baja de su grupo).
+ * - Ganador: el dado más alto, el más bajo o todos los dados que alcanzan la dificultad.
+ *   Empates: todos los dados empatados son ganadores y el usuario decide qué hacer.
+ * Los dados sin valor numérico nunca se resaltan.
  */
 export function computeHighlights(dice: readonly DieInfo[], highlights: Highlights): DieFlags[] {
   const numeric = dice.flatMap((die) => (die.value === undefined ? [] : [die.value]))

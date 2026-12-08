@@ -7,7 +7,7 @@ const { t } = useI18n()
 const store = useTableStore()
 const now = useNow()
 
-// While the clock runs it is redrawn on every screen frame, so the centiseconds move smoothly.
+// Mientras el reloj está en marcha, se vuelve a dibujar en cada fotograma para que las centésimas avancen con fluidez.
 const fast = ref(Date.now())
 let frame = 0
 function loop() {
