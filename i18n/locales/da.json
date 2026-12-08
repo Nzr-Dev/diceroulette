@@ -65,6 +65,8 @@
     "remaining": "{n} tilbage",
     "keepAwake": "Hold skærmen tændt",
     "finalResult": "Slutresultat",
+    "results": "Resultater",
+    "operation": "Operation",
     "rotateShort": "Drej 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Tilføj side",
     "showMore": "Vis {n} flere",
     "operation": "Regneart for resultaterne",
+    "useOperation": "Kombinér resultaterne med en operation",
     "format": "Resultatformat",
     "integer": "Heltal",
     "decimal": "Decimaltal",
@@ -389,6 +392,7 @@
     "timerMode": "Nedtælling går fra en tid ned til nul. Stopur tæller op fra nul.",
     "duration": "Hvor længe nedtællingen varer.",
     "operation": "Hvordan terningerne i dette element kombineres til ét resultat (for eksempel lægge dem sammen eller tage den højeste). Det påvirker kun terningerne i dette element, ikke andre elementer på bordet.",
+    "useOperation": "Fra: hver terning vises for sig, og modifikatorerne lægges til hver terning. Til: ud over de enkelte resultater vises resultatet af den valgte operation (sum, højeste…), og modifikatorerne lægges til én gang.",
     "alerts": "En advarsel vises, mens tælleren har præcis denne værdi, for eksempel 0.",
     "counterCount": "Hvor mange tællere dette element rummer. De vises i et gitter og deler alle navn, startværdi, grænser, trin og farver. Hver tæller har sin egen værdi og sin egen nulstil-knap, plus en knap »Nulstil alle«. Skal tællerne have forskellige regler, så opret separate elementer."
   }

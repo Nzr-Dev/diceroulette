@@ -65,6 +65,8 @@
     "remaining": "Quedan {n}",
     "keepAwake": "Manter a pantalla acesa",
     "finalResult": "Resultado final",
+    "results": "Resultados",
+    "operation": "Operación",
     "rotateShort": "Xirar 180º"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Engadir cara",
     "showMore": "Mostrar {n} máis",
     "operation": "Operación cos resultados",
+    "useOperation": "Combinar os resultados cunha operación",
     "format": "Formato do resultado",
     "integer": "Enteiro",
     "decimal": "Decimal",
@@ -389,6 +392,7 @@
     "timerMode": "A conta atrás baixa desde un tempo ata cero. O cronómetro conta cara arriba desde cero.",
     "duration": "Canto dura a conta atrás.",
     "operation": "Como se combinan os dados deste elemento nun só resultado (por exemplo, sumalos ou quedar co máis alto). Só afecta aos dados deste elemento, non aos demais elementos da mesa.",
+    "useOperation": "Desactivado: cada dado móstrase por separado e os modificadores súmanse a cada dado. Activado: ademais dos resultados individuais, móstrase o resultado da operación escollida (suma, o máis alto…) e os modificadores súmanse unha soa vez a ese resultado.",
     "alerts": "Un aviso aparece mentres o contador ten exactamente ese valor, por exemplo 0.",
     "counterCount": "Cantos contadores ten este elemento. Móstranse en grella e todos comparten nome, valor inicial, límites, paso e cores. Cada un ten o seu propio valor e o seu botón de reiniciar, ademais dun botón «Reiniciar todos». Se precisas contadores con regras distintas, crea elementos separados."
   }

@@ -65,6 +65,8 @@
     "remaining": "{n} jäänud",
     "keepAwake": "Hoia ekraan sees",
     "finalResult": "Lõpptulemus",
+    "results": "Tulemused",
+    "operation": "Tehe",
     "rotateShort": "Pööra 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Lisa tahk",
     "showMore": "Näita veel {n}",
     "operation": "Tehe tulemustega",
+    "useOperation": "Ühenda tulemused tehtega",
     "format": "Tulemuse vorming",
     "integer": "Täisarv",
     "decimal": "Kümnendarv",
@@ -389,6 +392,7 @@
     "timerMode": "Tagasiloendus läheb ajast nulli. Stopper loeb nullist üles.",
     "duration": "Kui kaua tagasiloendus kestab.",
     "operation": "Kuidas selle elemendi täringud ühendatakse üheks tulemuseks (näiteks liidetakse kokku või võetakse kõrgeim). See mõjutab ainult selle elemendi täringuid, mitte laua teisi elemente.",
+    "useOperation": "Väljas: iga täring kuvatakse eraldi ja modifikaatorid lisatakse igale täringule. Sees: lisaks üksikutele tulemustele kuvatakse valitud tehte tulemus (summa, suurim…) ja modifikaatorid lisatakse sellele üks kord.",
     "alerts": "Teavitus ilmub, kui loenduri väärtus on täpselt see, näiteks 0.",
     "counterCount": "Mitu loendurit see element sisaldab. Neid näidatakse ruudustikus ja kõigil on ühine nimi, algväärtus, piirangud, samm ja värvid. Igaühel on oma väärtus ja oma lähtestusnupp ning lisaks nupp «Lähtesta kõik». Erinevate reeglitega loendurite jaoks loo eraldi elemendid."
   }

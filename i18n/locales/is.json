@@ -65,6 +65,8 @@
     "remaining": "Eftir: {n}",
     "keepAwake": "Halda skjánum kveiktum",
     "finalResult": "Lokaniðurstaða",
+    "results": "Niðurstöður",
+    "operation": "Aðgerð",
     "rotateShort": "Snúa um 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Bæta við hlið",
     "showMore": "Sýna fleiri ({n})",
     "operation": "Aðgerð á niðurstöðurnar",
+    "useOperation": "Sameina niðurstöður með aðgerð",
     "format": "Snið niðurstöðu",
     "integer": "Heiltala",
     "decimal": "Tugabrot",
@@ -389,6 +392,7 @@
     "timerMode": "Niðurtalning fer úr ákveðnum tíma niður í núll. Skeiðklukka telur upp frá núlli.",
     "duration": "Hversu lengi niðurtalningin varir.",
     "operation": "Hvernig teningar þessa þáttar eru sameinaðir í eina niðurstöðu (til dæmis lagðir saman eða sá hæsti tekinn). Hefur aðeins áhrif á teninga þessa þáttar, ekki aðra þætti borðsins.",
+    "useOperation": "Slökkt: hver teningur birtist sér og breytar bætast við hvern tening. Kveikt: auk einstakra niðurstaðna birtist niðurstaða valinnar aðgerðar (summa, hæsta…) og breytum er bætt einu sinni við hana.",
     "alerts": "Viðvörun birtist á meðan teljarinn hefur nákvæmlega þetta gildi, til dæmis 0.",
     "counterCount": "Hve marga teljara þessi þáttur geymir. Þeir birtast í reitaskipan og deila allir sama nafni, upphafsgildi, mörkum, skrefi og litum. Hver hefur sitt eigið gildi og sinn eigin endurstillingarhnapp, auk hnappsins „Endurstilla allt“. Fyrir teljara með ólíkar reglur skaltu búa til aðskilda þætti."
   }

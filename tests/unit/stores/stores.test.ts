@@ -147,7 +147,7 @@ describe('table store: play', () => {
     const res = await store.roll(die.id, { player: ' Ana ' })
     expect(res).toEqual({ ok: true })
     const el = store.table!.elements[0]!
-    expect(el.type === 'dice' && el.lastRoll?.total).toBeGreaterThanOrEqual(1)
+    expect(el.type === 'dice' && el.lastRoll?.results[0]?.value).toBeGreaterThanOrEqual(1)
     expect(store.history).toHaveLength(1)
     expect(store.history[0]).toMatchObject({ elementName: 'd20', player: 'Ana', kind: 'dice' })
     await store.flush()
@@ -225,7 +225,7 @@ describe('table store: play', () => {
   })
   it('a modifier turned off is not added, and toggling is remembered', async () => {
     const { store } = await openNew()
-    const die = { ...createStandardDie(1), modifiers: [{ id: crypto.randomUUID(), label: 'Bless', value: 5, enabled: true }] }
+    const die = { ...createStandardDie(1), useOperation: true, modifiers: [{ id: crypto.randomUUID(), label: 'Bless', value: 5, enabled: true }] }
     store.addElement(die)
     const m = die.modifiers[0]!
     await store.roll(die.id)

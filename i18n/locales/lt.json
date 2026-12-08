@@ -65,6 +65,8 @@
     "remaining": "liko {n}",
     "keepAwake": "Laikyti ekraną įjungtą",
     "finalResult": "Galutinis rezultatas",
+    "results": "Rezultatai",
+    "operation": "Veiksmas",
     "rotateShort": "Pasukti 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Pridėti sienelę",
     "showMore": "Rodyti dar {n}",
     "operation": "Veiksmas su rezultatais",
+    "useOperation": "Sujungti rezultatus veiksmu",
     "format": "Rezultato formatas",
     "integer": "Sveikasis skaičius",
     "decimal": "Dešimtainis",
@@ -389,6 +392,7 @@
     "timerMode": "Atgalinis skaičiavimas eina nuo nustatyto laiko iki nulio. Chronometras skaičiuoja aukštyn nuo nulio.",
     "duration": "Kiek trunka atgalinis skaičiavimas.",
     "operation": "Kaip šio elemento kauliukai sujungiami į vieną rezultatą (pavyzdžiui, sudedami arba imamas didžiausias). Tai veikia tik šio elemento kauliukus, o ne kitus stalo elementus.",
+    "useOperation": "Išjungta: kiekvienas kauliukas rodomas atskirai, o modifikatoriai pridedami prie kiekvieno kauliuko. Įjungta: be atskirų rezultatų rodomas pasirinkto veiksmo rezultatas (suma, didžiausias…), o modifikatoriai prie jo pridedami vieną kartą.",
     "alerts": "Pranešimas rodomas, kol skaitiklio reikšmė lygiai tokia, pavyzdžiui, 0.",
     "counterCount": "Kiek skaitiklių yra šiame elemente. Jie rodomi tinkleliu ir visi turi tą patį pavadinimą, pradinę reikšmę, ribas, žingsnį ir spalvas. Kiekvienas turi savo reikšmę ir savo atstatymo mygtuką, be to, mygtuką «Atstatyti visus». Skaitikliams su skirtingomis taisyklėmis sukurk atskirus elementus."
   }

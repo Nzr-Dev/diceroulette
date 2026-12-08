@@ -11,6 +11,8 @@ function buildDie(name: string, faces: { label: string; value: number }[], newId
     id: newId(),
     type: 'dice',
     name,
+    // New dice start showing every die on its own; the user turns the operation on if they want it.
+    useOperation: false,
     groups: [{ id: newId(), count: 1, faces: faces.map((face) => ({ id: newId(), ...face })) }],
     ...extra,
   })

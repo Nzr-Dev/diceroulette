@@ -9,6 +9,8 @@ export interface DieInfo {
   /** Lowest and highest numeric value among the faces of its group (null if there is none). */
   groupMin: number | null
   groupMax: number | null
+  /** Value with the modifiers of that die added; used to reach the difficulty. Defaults to `value`. */
+  compare?: number
 }
 
 export interface DieFlags {
@@ -50,7 +52,7 @@ export function computeHighlights(dice: readonly DieInfo[], highlights: Highligh
     return {
       isCritical: highlights.critical.enabled && criticalAt !== null && die.value >= criticalAt,
       isFumble: highlights.fumble.enabled && fumbleAt !== null && die.value <= fumbleAt,
-      isWinner: winnerTest(die.value),
+      isWinner: winnerTest(highlights.winner.mode === 'success' ? (die.compare ?? die.value) : die.value),
     }
   })
 }

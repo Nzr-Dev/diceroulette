@@ -65,6 +65,8 @@
     "remaining": "{n} të mbetura",
     "keepAwake": "Mbaj ekranin ndezur",
     "finalResult": "Rezultati përfundimtar",
+    "results": "Rezultatet",
+    "operation": "Veprimi",
     "rotateShort": "Rrotullo 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Shto faqe",
     "showMore": "Shfaq edhe {n}",
     "operation": "Veprimi me rezultatet",
+    "useOperation": "Kombino rezultatet me një veprim",
     "format": "Formati i rezultatit",
     "integer": "I plotë",
     "decimal": "Dhjetor",
@@ -389,6 +392,7 @@
     "timerMode": "Numërimi mbrapsht zbret nga një kohë deri në zero. Kronometri numëron nga zero lart.",
     "duration": "Sa zgjat numërimi mbrapsht.",
     "operation": "Si kombinohen zaret e këtij elementi në një rezultat të vetëm (për shembull, i mbledh ose merr më të lartin). Ndikon vetëm te zaret e këtij elementi, jo te elementet e tjera të tavolinës.",
+    "useOperation": "Joaktiv: çdo zar shfaqet më vete dhe modifikuesit i shtohen çdo zari. Aktiv: përveç rezultateve individuale shfaqet rezultati i veprimit të zgjedhur (shuma, më i larti…) dhe modifikuesit i shtohen një herë atij rezultati.",
     "alerts": "Njoftimi shfaqet sa kohë numëruesi ka saktësisht atë vlerë, për shembull 0.",
     "counterCount": "Sa numërues përmban ky element. Shfaqen në një rrjetë dhe të gjithë ndajnë të njëjtin emër, vlerë fillestare, kufij, hap dhe ngjyra. Secili ka vlerën e vet dhe butonin e vet të rivendosjes, plus një buton «Rivendosi të gjitha». Për numërues me rregulla të ndryshme, krijo elemente të veçantë."
   }

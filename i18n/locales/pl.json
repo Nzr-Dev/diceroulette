@@ -65,6 +65,8 @@
     "remaining": "Zostało {n}",
     "keepAwake": "Nie wygaszaj ekranu",
     "finalResult": "Wynik końcowy",
+    "results": "Wyniki",
+    "operation": "Działanie",
     "rotateShort": "Obróć o 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Dodaj ściankę",
     "showMore": "Pokaż jeszcze {n}",
     "operation": "Działanie na wynikach",
+    "useOperation": "Połącz wyniki za pomocą działania",
     "format": "Format wyniku",
     "integer": "Liczba całkowita",
     "decimal": "Dziesiętny",
@@ -389,6 +392,7 @@
     "timerMode": "Odliczanie schodzi od zadanego czasu do zera. Stoper liczy w górę od zera.",
     "duration": "Jak długo trwa odliczanie.",
     "operation": "Jak kości tego elementu łączą się w jeden wynik (na przykład sumowanie albo wybór najwyższej). Dotyczy tylko kości tego elementu, nie innych elementów stołu.",
+    "useOperation": "Wyłączone: każda kość jest pokazana osobno, a modyfikatory dodawane są do każdej kości. Włączone: oprócz pojedynczych wyników pokazywany jest wynik wybranego działania (suma, najwyższy…), a modyfikatory dodawane są do niego jeden raz.",
     "alerts": "Alert pojawia się, dopóki licznik ma dokładnie tę wartość, na przykład 0.",
     "counterCount": "Ile liczników zawiera ten element. Są wyświetlane w siatce i wszystkie mają tę samą nazwę, wartość początkową, limity, krok i kolory. Każdy ma własną wartość i własny przycisk resetowania, a także przycisk «Resetuj wszystkie». Dla liczników o różnych regułach utwórz osobne elementy."
   }

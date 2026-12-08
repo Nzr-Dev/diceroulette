@@ -65,6 +65,8 @@
     "remaining": "còn {n}",
     "keepAwake": "Giữ màn hình luôn sáng",
     "finalResult": "Kết quả cuối cùng",
+    "results": "Kết quả",
+    "operation": "Phép toán",
     "rotateShort": "Xoay 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Thêm mặt",
     "showMore": "Hiện thêm {n}",
     "operation": "Phép tính với các kết quả",
+    "useOperation": "Kết hợp kết quả bằng một phép toán",
     "format": "Định dạng kết quả",
     "integer": "Số nguyên",
     "decimal": "Số thập phân",
@@ -389,6 +392,7 @@
     "timerMode": "Đếm ngược chạy từ một khoảng thời gian về không. Bấm giờ đếm lên từ không.",
     "duration": "Thời gian đếm ngược kéo dài bao lâu.",
     "operation": "Cách các viên xúc xắc của thành phần này được gộp thành một kết quả (ví dụ cộng lại hoặc lấy số cao nhất). Chỉ ảnh hưởng đến xúc xắc của thành phần này, không ảnh hưởng đến các thành phần khác trên bàn.",
+    "useOperation": "Tắt: mỗi xúc xắc hiển thị riêng và các điều chỉnh được cộng vào từng xúc xắc. Bật: ngoài các kết quả riêng lẻ, hiển thị kết quả của phép toán đã chọn (tổng, cao nhất…) và các điều chỉnh chỉ được cộng một lần vào kết quả đó.",
     "alerts": "Cảnh báo hiện ra khi bộ đếm có đúng giá trị đó, ví dụ 0.",
     "counterCount": "Số bộ đếm trong thành phần này. Chúng hiển thị dạng lưới và dùng chung tên, giá trị ban đầu, giới hạn, bước nhảy và màu sắc. Mỗi bộ đếm có giá trị riêng và nút đặt lại riêng, cùng một nút «Đặt lại tất cả». Muốn các bộ đếm có quy tắc khác nhau, hãy tạo các thành phần riêng."
   }

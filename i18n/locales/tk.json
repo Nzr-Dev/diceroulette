@@ -65,6 +65,8 @@
     "remaining": "{n} galdy",
     "keepAwake": "Ekrany açyk sakla",
     "finalResult": "Jemleýji netije",
+    "results": "Netijeler",
+    "operation": "Amal",
     "rotateShort": "180° aýlat"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Tarap goş",
     "showMore": "Ýene {n} sanysyny görkez",
     "operation": "Netijeler bilen amal",
+    "useOperation": "Netijeleri amal bilen birleşdir",
     "format": "Netijäniň formaty",
     "integer": "Bitin san",
     "decimal": "Onluk drob",
@@ -389,6 +392,7 @@
     "timerMode": "Yzyna sanamak belli bir wagtdan nola çenli gidýär. Sekundomer noldan ýokary sanaýar.",
     "duration": "Yzyna sanamagyň näçe wagt dowam edýändigi.",
     "operation": "Bu elementiň kublarynyň bir netijä nädip birleşdirilýändigi (meselem, goşmak ýa-da iň ýokarysyny almak). Diňe bu elementiň kublaryna täsir edýär, stoldaky beýleki elementlere täsir etmeýär.",
+    "useOperation": "Öçük: her kub aýratyn görkezilýär we üýtgedijiler her kuba goşulýar. Açyk: aýry-aýry netijelerden başga saýlanan amalyň netijesi (jemi, iň ýokary…) görkezilýär we üýtgedijiler oňa bir gezek goşulýar.",
     "alerts": "Sanaýjy takyk şol bahada bolan wagty duýduryş görkezilýär, meselem 0.",
     "counterCount": "Bu elementde näçe sanaýjynyň bardygy. Olar tor görnüşinde görkezilýär we hemmesi birmeňzeş ady, başlangyç bahany, çäkleri, ädimi we reňkleri paýlaşýar. Her birinde öz bahasy we öz başlangyç ýagdaýa getirmek düwmesi bar, şeýle hem «Hemmesini başlangyç ýagdaýa getir» düwmesi bar. Dürli kadaly sanaýjylar üçin aýry elementler dörediň."
   }

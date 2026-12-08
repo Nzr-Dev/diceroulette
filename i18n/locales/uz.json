@@ -65,6 +65,8 @@
     "remaining": "{n} ta qoldi",
     "keepAwake": "Ekranni yoniq saqlash",
     "finalResult": "Yakuniy natija",
+    "results": "Natijalar",
+    "operation": "Amal",
     "rotateShort": "180° burish"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Yoq qo‘shish",
     "showMore": "Yana {n} tasini ko‘rsatish",
     "operation": "Natijalar ustida amal",
+    "useOperation": "Natijalarni amal bilan birlashtirish",
     "format": "Natija formati",
     "integer": "Butun son",
     "decimal": "O‘nli kasr",
@@ -389,6 +392,7 @@
     "timerMode": "Teskari sanash ma’lum vaqtdan nolgacha boradi. Sekundomer noldan yuqoriga sanaydi.",
     "duration": "Teskari sanash qancha davom etadi.",
     "operation": "Ushbu elementning zarlari bitta natijaga qanday birlashtiriladi (masalan, qo‘shish yoki eng yuqorisini olish). Faqat shu elementning zarlariga ta’sir qiladi, stoldagi boshqa elementlarga ta’sir qilmaydi.",
+    "useOperation": "Oʻchiq: har bir zar alohida koʻrsatiladi va tuzatishlar har bir zarga qoʻshiladi. Yoqilgan: alohida natijalardan tashqari tanlangan amal natijasi (yigʻindi, eng kattasi…) koʻrsatiladi va tuzatishlar unga bir marta qoʻshiladi.",
     "alerts": "Hisoblagich aynan shu qiymatda turgan paytda ogohlantirish ko‘rsatiladi, masalan 0.",
     "counterCount": "Ushbu elementda nechta hisoblagich bor. Ular jadval ko‘rinishida ko‘rsatiladi va hammasi bir xil nom, boshlang‘ich qiymat, chegaralar, qadam va ranglarni bo‘lishadi. Har birining o‘z qiymati va o‘z asliga qaytarish tugmasi bor, shuningdek «Hammasini asliga qaytarish» tugmasi ham mavjud. Turli qoidali hisoblagichlar uchun alohida elementlar yarating."
   }

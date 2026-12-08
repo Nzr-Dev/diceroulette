@@ -82,6 +82,8 @@ export const rolledDieSchema = z.object({
   isFumble: z.boolean().default(false),
   /** Several dice can be winners at the same time (ties). */
   isWinner: z.boolean().default(false),
+  /** Value with the modifiers added to this die. Only when the operation is off and a modifier is on. */
+  modified: z.number().optional(),
 })
 
 /** Last result of the element. */
@@ -92,6 +94,8 @@ export const lastRollSchema = z.object({
   raw: z.number().nullable().default(null),
   /** Final result after operation, modifiers and rounding. Null if there is no numeric value. */
   total: z.number().nullable(),
+  /** Operation that was applied in this roll. Null when the dice were shown one by one. */
+  operation: z.enum(OPERATIONS).nullable().default(null),
   /** True or false when a difficulty is set and there is a total; null otherwise. */
   difficultyMet: z.boolean().nullable().default(null),
   error: z.enum(['divisionByZero']).optional(),
@@ -101,6 +105,12 @@ export const lastRollSchema = z.object({
 export const diceFields = {
   groups: z.array(diceGroupSchema).min(1).max(LIMITS.maxGroupsPerElement),
   modifiers: z.array(modifierSchema).max(LIMITS.maxModifiersPerElement).default([]),
+  /**
+   * On: the dice are combined with `operation` and the modifiers are added once to that result.
+   * Off: every die is shown on its own and the modifiers are added to each die.
+   * It defaults to on so that elements saved before this option keep behaving the same; new dice start off.
+   */
+  useOperation: z.boolean().default(true),
   operation: z.enum(OPERATIONS).default('sum'),
   numberFormat: numberFormatSchema.prefault({}),
   highlights: highlightsSchema.prefault({}),

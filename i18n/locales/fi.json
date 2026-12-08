@@ -65,6 +65,8 @@
     "remaining": "{n} jäljellä",
     "keepAwake": "Pidä näyttö päällä",
     "finalResult": "Lopputulos",
+    "results": "Tulokset",
+    "operation": "Laskutoimitus",
     "rotateShort": "Käännä 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Lisää sivu",
     "showMore": "Näytä {n} lisää",
     "operation": "Tulosten laskutoimitus",
+    "useOperation": "Yhdistä tulokset laskutoimituksella",
     "format": "Tuloksen muoto",
     "integer": "Kokonaisluku",
     "decimal": "Desimaaliluku",
@@ -389,6 +392,7 @@
     "timerMode": "Alaslasku kulkee ajasta nollaan. Sekuntikello laskee ylös nollasta.",
     "duration": "Kuinka kauan alaslasku kestää.",
     "operation": "Miten tämän elementin nopat yhdistetään yhdeksi tulokseksi (esimerkiksi laskemalla yhteen tai ottamalla suurin). Vaikuttaa vain tämän elementin noppiin, ei pöydän muihin elementteihin.",
+    "useOperation": "Pois: jokainen noppa näytetään erikseen ja muokkaukset lisätään jokaiseen noppaan. Päällä: yksittäisten tulosten lisäksi näytetään valitun laskutoimituksen tulos (summa, suurin…) ja muokkaukset lisätään siihen kerran.",
     "alerts": "Hälytys näkyy, kun laskurin arvo on täsmälleen se, esimerkiksi 0.",
     "counterCount": "Kuinka monta laskuria tässä elementissä on. Ne näytetään ruudukossa, ja kaikilla on sama nimi, alkuarvo, rajat, askel ja värit. Jokaisella on oma arvonsa ja oma nollauspainikkeensa sekä «Nollaa kaikki» -painike. Jos laskureilla on oltava eri säännöt, luo erilliset elementit."
   }

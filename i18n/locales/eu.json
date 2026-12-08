@@ -65,6 +65,8 @@
     "remaining": "{n} geratzen dira",
     "keepAwake": "Mantendu pantaila piztuta",
     "finalResult": "Azken emaitza",
+    "results": "Emaitzak",
+    "operation": "Eragiketa",
     "rotateShort": "Biratu 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Gehitu aurpegia",
     "showMore": "Erakutsi {n} gehiago",
     "operation": "Emaitzekin egiteko eragiketa",
+    "useOperation": "Emaitzak eragiketa batekin konbinatu",
     "format": "Emaitzaren formatua",
     "integer": "Osoa",
     "decimal": "Hamartarra",
@@ -389,6 +392,7 @@
     "timerMode": "Atzeranzko kontaketak denbora batetik zerora egiten du. Kronometroak zerotik gora kontatzen du.",
     "duration": "Atzeranzko kontaketak zenbat irauten duen.",
     "operation": "Elementu honetako dadoak nola konbinatzen diren emaitza bakarrean (adibidez, batu edo handiena hartu). Elementu honetako dadoei bakarrik eragiten die, ez mahaiko beste elementuei.",
+    "useOperation": "Desaktibatuta: dado bakoitza bere aldetik erakusten da eta aldatzaileak dado bakoitzari gehitzen zaizkio. Aktibatuta: emaitza indibidualez gain, aukeratutako eragiketaren emaitza erakusten da (batura, altuena…) eta aldatzaileak behin bakarrik gehitzen zaizkio emaitza horri.",
     "alerts": "Alerta bat agertzen da kontagailuak balio hori zehazki duen bitartean, adibidez 0.",
     "counterCount": "Elementu honek zenbat kontagailu dituen. Sareta batean erakusten dira eta guztiek izen bera, hasierako balio bera, muga berak, urrats bera eta koloreak partekatzen dituzte. Bakoitzak bere balioa eta bere berrezarpen-botoia ditu, eta «Berrezarri guztiak» botoia ere badago. Arau desberdinak dituzten kontagailuetarako, sortu elementu bereiziak."
   }

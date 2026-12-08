@@ -82,7 +82,8 @@ const optional = (v: number | null | undefined) => v ?? undefined
       <UButton color="neutral" variant="outline" icon="i-lucide-plus" :label="t('editor.addModifier')" :disabled="draft.modifiers.length >= LIMITS.maxModifiersPerElement" @click="addModifier" />
 
       <EditorHeading :title="t('editor.operation')" help-id="operation" class="pt-2" />
-      <USelect v-model="draft.operation" :items="operationItems" value-key="value" class="w-full" :aria-label="t('editor.operation')" />
+      <EditorSwitch v-model="draft.useOperation" :label="t('editor.useOperation')" help-id="useOperation" />
+      <USelect v-if="draft.useOperation" v-model="draft.operation" :items="operationItems" value-key="value" class="w-full" :aria-label="t('editor.operation')" />
 
       <div class="grid grid-cols-2 gap-3">
         <EditorField :label="t('editor.format')" :help-id="'format'">

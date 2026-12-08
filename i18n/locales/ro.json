@@ -65,6 +65,8 @@
     "remaining": "{n} rămase",
     "keepAwake": "Păstrează ecranul aprins",
     "finalResult": "Rezultat final",
+    "results": "Rezultate",
+    "operation": "Operație",
     "rotateShort": "Rotește 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Adaugă față",
     "showMore": "Arată încă {n}",
     "operation": "Operația cu rezultatele",
+    "useOperation": "Combină rezultatele cu o operație",
     "format": "Formatul rezultatului",
     "integer": "Întreg",
     "decimal": "Zecimal",
@@ -389,6 +392,7 @@
     "timerMode": "Numărătoarea inversă coboară de la un timp până la zero. Cronometrul numără în sus de la zero.",
     "duration": "Cât durează numărătoarea inversă.",
     "operation": "Cum sunt combinate zarurile acestui element într-un singur rezultat (de exemplu, le aduni sau iei cel mai mare). Afectează doar zarurile acestui element, nu și celelalte elemente ale mesei.",
+    "useOperation": "Dezactivat: fiecare zar este afișat separat, iar modificatorii se adaugă la fiecare zar. Activat: pe lângă rezultatele individuale, se afișează rezultatul operației alese (suma, cel mai mare…), iar modificatorii se adaugă o singură dată la acesta.",
     "alerts": "O alertă apare cât timp contorul are exact acea valoare, de exemplu 0.",
     "counterCount": "Câte contoare conține acest element. Sunt afișate într-o grilă și toate au în comun numele, valoarea inițială, limitele, pasul și culorile. Fiecare are propria valoare și propriul buton de resetare, plus un buton „Resetează tot”. Pentru contoare cu reguli diferite, creează elemente separate."
   }

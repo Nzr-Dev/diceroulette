@@ -21,6 +21,26 @@ test.describe('home', () => {
     await expect(page.getByText('No rolls yet')).toBeHidden()
   })
 
+  test('shows each die on its own, and names the operation only when it is on', async ({ page }) => {
+    await open(page)
+    await page.getByRole('button', { name: 'Edit' }).first().click()
+    await page.getByRole('button', { name: '+ d6' }).click()
+    await page.getByRole('button', { name: 'Edit', exact: true }).last().click()
+    const operation = page.getByRole('switch', { name: 'Combine the results with an operation' })
+    await expect(operation).not.toBeChecked()
+    await page.getByRole('button', { name: 'Save' }).click()
+    await page.getByRole('button', { name: 'Play' }).click()
+    await page.getByRole('button', { name: 'Roll', exact: true }).click()
+    await expect(page.getByText('Results', { exact: true })).toBeVisible()
+    await expect(page.getByText(/^Operation:/)).toBeHidden()
+
+    await page.getByRole('button', { name: 'Edit' }).first().click()
+    await page.getByRole('button', { name: 'Edit', exact: true }).last().click()
+    await operation.click()
+    await page.getByRole('button', { name: 'Save' }).click()
+    await expect(page.getByText('Operation: Sum')).toBeVisible()
+  })
+
   test('counts up and down', async ({ page }) => {
     await open(page)
     await page.getByRole('button', { name: 'Edit' }).first().click()

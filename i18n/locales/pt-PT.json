@@ -65,6 +65,8 @@
     "remaining": "Restam {n}",
     "keepAwake": "Manter o ecrã ligado",
     "finalResult": "Resultado final",
+    "results": "Resultados",
+    "operation": "Operação",
     "rotateShort": "Rodar 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Adicionar face",
     "showMore": "Mostrar mais {n}",
     "operation": "Operação com os resultados",
+    "useOperation": "Combinar os resultados com uma operação",
     "format": "Formato do resultado",
     "integer": "Inteiro",
     "decimal": "Decimal",
@@ -389,6 +392,7 @@
     "timerMode": "A contagem decrescente vai de um tempo até zero. O cronómetro conta a partir de zero.",
     "duration": "Quanto tempo dura a contagem decrescente.",
     "operation": "Como os dados deste elemento se combinam num só resultado (por exemplo, somá-los ou ficar com o mais alto). Só afeta os dados deste elemento, não os outros elementos da mesa.",
+    "useOperation": "Desativado: cada dado é mostrado em separado e os modificadores são somados a cada dado. Ativado: além dos resultados individuais, é mostrado o resultado da operação escolhida (soma, o mais alto…) e os modificadores são somados uma única vez a esse resultado.",
     "alerts": "Um alerta aparece enquanto o contador tiver exatamente esse valor, por exemplo 0.",
     "counterCount": "Quantos contadores tem este elemento. São apresentados numa grelha e todos partilham o mesmo nome, valor inicial, limites, passo e cores. Cada um tem o seu próprio valor e o seu próprio botão de reiniciar, mais um botão «Reiniciar todos». Para contadores com regras diferentes, cria elementos separados."
   }

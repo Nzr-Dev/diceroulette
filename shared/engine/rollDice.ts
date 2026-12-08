@@ -36,6 +36,8 @@ export function rollDice(element: DiceElement, options: RollOptions = {}): RollO
   const useExclusion = element.exclusion.enabled
   if (useExclusion && exclusionStatus(element).exhausted) return { ok: false, reason: 'exhausted' }
 
+  const modifiersTotal = element.modifiers.reduce((sum, modifier) => sum + (modifier.enabled !== false ? modifier.value : 0), 0)
+  const combine = element.useOperation !== false
   const used = new Set(element.exclusion.usedFaceIds)
   const results: RolledDie[] = []
   const infos: DieInfo[] = []
@@ -56,16 +58,19 @@ export function rollDice(element: DiceElement, options: RollOptions = {}): RollO
         used.add(face.id)
         pool.splice(index, 1)
       }
+      // Without an operation, the modifiers go to every die on its own.
+      const modified = !combine && face.value !== undefined && modifiersTotal !== 0 ? roundResult(face.value + modifiersTotal, element.numberFormat) : undefined
       results.push({
         groupId: group.id,
         faceId: face.id,
         label: face.label,
         ...(face.value !== undefined && { value: face.value }),
+        ...(modified !== undefined && { modified }),
         isCritical: false,
         isFumble: false,
         isWinner: false,
       })
-      infos.push({ value: face.value, groupMin, groupMax })
+      infos.push({ value: face.value, groupMin, groupMax, ...(modified !== undefined && { compare: modified }) })
     }
   }
 
@@ -73,16 +78,15 @@ export function rollDice(element: DiceElement, options: RollOptions = {}): RollO
   const flagged = results.map((die, i) => ({ ...die, ...flags[i] }))
 
   const values = flagged.flatMap((die) => (die.value === undefined ? [] : [die.value]))
-  const operated = applyOperation(element.operation, values)
+  const operated = combine ? applyOperation(element.operation, values) : null
 
   let raw: number | null = null
   let total: number | null = null
   let error: LastRoll['error']
-  if (operated.ok) {
-    const modifiersTotal = element.modifiers.reduce((sum, modifier) => sum + (modifier.enabled !== false ? modifier.value : 0), 0)
+  if (operated?.ok) {
     raw = roundResult(operated.value, element.numberFormat)
     total = roundResult(operated.value + modifiersTotal, element.numberFormat)
-  } else if (operated.error === 'divisionByZero') {
+  } else if (operated && !operated.ok && operated.error === 'divisionByZero') {
     error = 'divisionByZero'
   }
 
@@ -92,6 +96,7 @@ export function rollDice(element: DiceElement, options: RollOptions = {}): RollO
     results: flagged,
     raw,
     total,
+    operation: combine ? element.operation : null,
     difficultyMet:
       difficulty !== undefined && total !== null ? (element.highlights.difficultyMode === 'atMost' ? total <= difficulty : total >= difficulty) : null,
     ...(error && { error }),

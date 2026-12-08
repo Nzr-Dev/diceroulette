@@ -65,6 +65,8 @@
     "remaining": "{n} kaldı",
     "keepAwake": "Ekranı açık tut",
     "finalResult": "Nihai sonuç",
+    "results": "Sonuçlar",
+    "operation": "İşlem",
     "rotateShort": "180° çevir"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Yüz ekle",
     "showMore": "{n} tane daha göster",
     "operation": "Sonuçlarla işlem",
+    "useOperation": "Sonuçları bir işlemle birleştir",
     "format": "Sonuç biçimi",
     "integer": "Tam sayı",
     "decimal": "Ondalık",
@@ -389,6 +392,7 @@
     "timerMode": "Geri sayım bir süreden sıfıra iner. Kronometre sıfırdan yukarı sayar.",
     "duration": "Geri sayımın ne kadar süreceği.",
     "operation": "Bu öğenin zarlarının tek bir sonuçta nasıl birleştirileceği (örneğin toplamak veya en yükseği almak). Yalnızca bu öğenin zarlarını etkiler, masadaki diğer öğeleri etkilemez.",
+    "useOperation": "Kapalı: her zar ayrı gösterilir ve değiştiriciler her zara eklenir. Açık: tek tek sonuçlara ek olarak seçilen işlemin sonucu (toplam, en yüksek…) gösterilir ve değiştiriciler bu sonuca bir kez eklenir.",
     "alerts": "Uyarı, sayaç tam olarak bu değerdeyken görünür, örneğin 0.",
     "counterCount": "Bu öğenin kaç sayaç içerdiğini belirler. Izgara olarak gösterilirler ve hepsi aynı adı, başlangıç değerini, sınırları, adımı ve renkleri paylaşır. Her birinin kendi değeri ve kendi sıfırla düğmesi vardır; ayrıca bir «Tümünü sıfırla» düğmesi bulunur. Kuralları farklı sayaçlar için ayrı öğeler oluştur."
   }

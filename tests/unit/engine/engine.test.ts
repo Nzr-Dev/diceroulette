@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  applyOperation, computeHighlights, counterColor, createFudgeDie, createStandardDie, cryptoRng, exclusionStatus,
+  applyOperation, computeHighlights, dieText, resultsText, counterColor, createFudgeDie, createStandardDie, cryptoRng, exclusionStatus,
   pauseTimer, reachedAlerts, resetCounter, resetExclusion, resetTimer, resetWheel, rollAll, rollDice,
   counterValueAt, resetCounterAt, roundResult, setCounterValue, spinWheel, startTimer, stepCounter, tickTimer, timerDisplayMs, wheelStatus,
 } from '../../../shared/engine'
@@ -187,13 +187,58 @@ describe('rollDice', () => {
   })
   it('results are always within the faces over many rolls', () => {
     const rng = seededRng(42)
-    const el = createStandardDie(6)
+    const el = { ...createStandardDie(6), useOperation: true }
     for (let i = 0; i < 500; i++) {
       const out = rollDice(el, { rng })
       if (!out.ok) throw new Error()
       expect(out.roll.total).toBeGreaterThanOrEqual(1)
       expect(out.roll.total).toBeLessThanOrEqual(6)
     }
+  })
+})
+
+describe('rollDice without operation', () => {
+  const mod = (value: number, enabled = true) => ({ id: crypto.randomUUID(), label: '', value, enabled })
+
+  it('shows each die on its own and gives no total', () => {
+    const out = rollDice(dice({ useOperation: false, groups: [makeGroup(6, 3)] }), { rng: fixedRng([3, 0, 5]), now: NOW })
+    if (!out.ok) throw new Error('expected ok')
+    expect(out.roll.results.map((r) => r.value)).toEqual([4, 1, 6])
+    expect(out.roll.total).toBeNull()
+    expect(out.roll.raw).toBeNull()
+    expect(out.roll.operation).toBeNull()
+    expect(out.roll.difficultyMet).toBeNull()
+    expect(out.roll.results.every((r) => r.modified === undefined)).toBe(true)
+  })
+
+  it('adds the active modifiers to every die', () => {
+    const out = rollDice(dice({ useOperation: false, groups: [makeGroup(6, 3)], modifiers: [mod(1), mod(2), mod(10, false)] }), { rng: fixedRng([3, 0, 5]) })
+    if (!out.ok) throw new Error('expected ok')
+    expect(out.roll.results.map((r) => r.modified)).toEqual([7, 4, 9])
+    expect(out.roll.results.map((r) => r.value)).toEqual([4, 1, 6])
+    expect(resultsText(out.roll.results)).toBe('7, 4, 9')
+  })
+
+  it('reaches the difficulty with the modifier of each die', () => {
+    const out = rollDice(
+      dice({ useOperation: false, groups: [makeGroup(6, 2)], modifiers: [mod(1)], highlights: { difficulty: 5, winner: { enabled: true, mode: 'success' } } }),
+      { rng: fixedRng([3, 1]) },
+    )
+    if (!out.ok) throw new Error('expected ok')
+    // 4 + 1 = 5 reaches it; 2 + 1 = 3 does not.
+    expect(out.roll.results.map((r) => r.isWinner)).toEqual([true, false])
+  })
+
+  it('text faces are shown with their label', () => {
+    expect(dieText({ label: 'Hit' })).toBe('Hit')
+    expect(dieText({ label: '4', modified: 5 })).toBe('5')
+  })
+
+  it('records the operation when it is on', () => {
+    const out = rollDice(dice({ operation: 'max', groups: [makeGroup(6, 2)] }), { rng: fixedRng([1, 4]) })
+    if (!out.ok) throw new Error('expected ok')
+    expect(out.roll.operation).toBe('max')
+    expect(out.roll.total).toBe(5)
   })
 })
 
@@ -374,10 +419,15 @@ describe('standard dice factories', () => {
     }
     expect(createFudgeDie().groups[0]?.faces).toHaveLength(6)
   })
+  it('new dice start with the operation off, while old saved dice keep it on', () => {
+    expect(createStandardDie(6).useOperation).toBe(false)
+    expect(createFudgeDie().useOperation).toBe(false)
+    expect(dice().useOperation).toBe(true)
+  })
   it('fudge die total is between -1 and 1', () => {
     const rng = seededRng(11)
     for (let i = 0; i < 100; i++) {
-      const o = rollDice(createFudgeDie(), { rng })
+      const o = rollDice({ ...createFudgeDie(), useOperation: true }, { rng })
       if (!o.ok) throw new Error()
       expect([-1, 0, 1]).toContain(o.roll.total)
     }

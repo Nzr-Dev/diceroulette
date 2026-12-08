@@ -65,6 +65,8 @@
     "remaining": "{n} left",
     "keepAwake": "Keep screen on",
     "finalResult": "Final result",
+    "results": "Results",
+    "operation": "Operation",
     "rotateShort": "Turn 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Add face",
     "showMore": "Show {n} more",
     "operation": "Operation with the results",
+    "useOperation": "Combine the results with an operation",
     "format": "Result format",
     "integer": "Integer",
     "decimal": "Decimal",
@@ -389,6 +392,7 @@
     "timerMode": "Countdown goes from a time down to zero. Stopwatch counts up from zero.",
     "duration": "How long the countdown lasts.",
     "operation": "How the dice of this element are combined into one result (for example, add them up or take the highest). It only affects the dice of this element, not the other elements of the table.",
+    "useOperation": "Off: each die is shown on its own and the modifiers are added to every die. On: besides the individual results you get the result of the chosen operation (sum, highest…), and the modifiers are added once to it.",
     "alerts": "An alert shows up while the counter has exactly that value, for example 0.",
     "counterCount": "How many counters this element holds. They are shown in a grid and all share the same name, initial value, limits, step and colors. Each one has its own value and its own reset button, plus a «Reset all» button. For counters with different rules, create separate elements."
   }

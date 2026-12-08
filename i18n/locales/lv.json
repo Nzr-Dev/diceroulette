@@ -65,6 +65,8 @@
     "remaining": "Atlikuši {n}",
     "keepAwake": "Turēt ekrānu ieslēgtu",
     "finalResult": "Galīgais rezultāts",
+    "results": "Rezultāti",
+    "operation": "Darbība",
     "rotateShort": "Pagriezt par 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Pievienot skaldni",
     "showMore": "Rādīt vēl {n}",
     "operation": "Darbība ar rezultātiem",
+    "useOperation": "Apvienot rezultātus ar darbību",
     "format": "Rezultāta formāts",
     "integer": "Vesels skaitlis",
     "decimal": "Decimāldaļskaitlis",
@@ -389,6 +392,7 @@
     "timerMode": "Atpakaļskaitīšana iet no laika līdz nullei. Hronometrs skaita uz augšu no nulles.",
     "duration": "Cik ilgi ilgst atpakaļskaitīšana.",
     "operation": "Kā šī elementa kauliņi tiek apvienoti vienā rezultātā (piemēram, saskaitīti vai ņemts augstākais). Tas ietekmē tikai šī elementa kauliņus, nevis citus galda elementus.",
+    "useOperation": "Izslēgts: katrs kauliņš tiek rādīts atsevišķi, un modifikatori tiek pieskaitīti katram kauliņam. Ieslēgts: papildus atsevišķajiem rezultātiem tiek rādīts izvēlētās darbības rezultāts (summa, lielākais…), un modifikatori tam tiek pieskaitīti vienu reizi.",
     "alerts": "Brīdinājums parādās, kamēr skaitītāja vērtība ir tieši tāda, piemēram, 0.",
     "counterCount": "Cik skaitītāju satur šis elements. Tie tiek rādīti režģī un visiem ir kopīgs nosaukums, sākotnējā vērtība, ierobežojumi, solis un krāsas. Katram ir sava vērtība un sava atiestatīšanas poga, kā arī poga „Atiestatīt visu“. Skaitītājiem ar atšķirīgiem noteikumiem izveido atsevišķus elementus."
   }

@@ -65,6 +65,8 @@
     "remaining": "{n} restant(s)",
     "keepAwake": "Garder l'écran allumé",
     "finalResult": "Résultat final",
+    "results": "Résultats",
+    "operation": "Opération",
     "rotateShort": "Tourner de 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Ajouter une face",
     "showMore": "Afficher {n} de plus",
     "operation": "Opération sur les résultats",
+    "useOperation": "Combiner les résultats avec une opération",
     "format": "Format du résultat",
     "integer": "Entier",
     "decimal": "Décimal",
@@ -389,6 +392,7 @@
     "timerMode": "Le compte à rebours descend d'une durée jusqu'à zéro. Le chronomètre compte à partir de zéro.",
     "duration": "Durée du compte à rebours.",
     "operation": "Comment les dés de cet élément sont combinés en un seul résultat (par exemple, les additionner ou garder le plus haut). Cela n'affecte que les dés de cet élément, pas les autres éléments de la table.",
+    "useOperation": "Désactivé : chaque dé est affiché séparément et les modificateurs sont ajoutés à chaque dé. Activé : en plus des résultats individuels, le résultat de l'opération choisie (somme, le plus haut…) est affiché et les modificateurs y sont ajoutés une seule fois.",
     "alerts": "Une alerte s'affiche tant que le compteur vaut exactement cette valeur, par exemple 0.",
     "counterCount": "Combien de compteurs contient cet élément. Ils sont affichés en grille et partagent tous le même nom, la même valeur initiale, les mêmes limites, le même pas et les mêmes couleurs. Chacun a sa propre valeur et son propre bouton de réinitialisation, plus un bouton «Tout réinitialiser». Pour des compteurs aux règles différentes, créez des éléments séparés."
   }

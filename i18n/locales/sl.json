@@ -65,6 +65,8 @@
     "remaining": "Še {n}",
     "keepAwake": "Ohrani zaslon prižgan",
     "finalResult": "Končni rezultat",
+    "results": "Rezultati",
+    "operation": "Operacija",
     "rotateShort": "Obrni za 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Dodaj ploskev",
     "showMore": "Pokaži še {n}",
     "operation": "Operacija z rezultati",
+    "useOperation": "Združi rezultate z operacijo",
     "format": "Oblika rezultata",
     "integer": "Celo število",
     "decimal": "Decimalno število",
@@ -389,6 +392,7 @@
     "timerMode": "Odštevanje gre od časa navzdol do nič. Štoparica šteje navzgor od nič.",
     "duration": "Kako dolgo traja odštevanje.",
     "operation": "Kako se kocke tega elementa združijo v en rezultat (na primer seštejejo ali vzame najvišja). Vpliva samo na kocke tega elementa, ne na druge elemente mize.",
+    "useOperation": "Izključeno: vsaka kocka je prikazana posebej, modifikatorji pa se prištejejo vsaki kocki. Vključeno: poleg posameznih rezultatov se prikaže rezultat izbrane operacije (vsota, najvišji …), modifikatorji pa se mu prištejejo enkrat.",
     "alerts": "Opozorilo se prikaže, dokler ima števec natanko to vrednost, na primer 0.",
     "counterCount": "Koliko števcev vsebuje ta element. Prikazani so v mreži in vsi imajo isto ime, začetno vrednost, omejitve, korak in barve. Vsak ima svojo vrednost in svoj gumb za ponastavitev, poleg gumba „Ponastavi vse“. Za števce z različnimi pravili ustvari ločene elemente."
   }

@@ -39,12 +39,15 @@ const SYMBOLS = { sum: ' + ', subtract: ' − ', multiply: ' × ', divide: ' ÷ 
 export function formulaOf(element: DiceElement): string {
   const parts = element.groups.map((g) => `${g.count}d${g.faces.length}`)
   const op = element.operation
+  const bonus = element.modifiers.reduce((sum, m) => sum + (m.enabled !== false ? m.value : 0), 0)
+  const sign = `${bonus > 0 ? '+' : '−'}${Math.abs(bonus)}`
+  // Without an operation, the dice are listed one by one and the modifier goes to each of them («/d»).
+  if (element.useOperation === false) return `${parts.join(', ')}${bonus !== 0 ? ` ${sign}/d` : ''}`
   let text: string
   if (op === 'max' || op === 'min') text = `${op}(${parts.join(', ')})`
   else if (op === 'average') text = `avg(${parts.join(', ')})`
   else text = parts.join(SYMBOLS[op])
-  const bonus = element.modifiers.reduce((sum, m) => sum + (m.enabled !== false ? m.value : 0), 0)
-  if (bonus !== 0) text += ` ${bonus > 0 ? '+' : '−'}${Math.abs(bonus)}`
+  if (bonus !== 0) text += ` ${sign}`
   return text
 }
 

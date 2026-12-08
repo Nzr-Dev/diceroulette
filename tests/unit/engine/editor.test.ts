@@ -6,9 +6,18 @@ import { LIMITS } from '../../../shared/schemas'
 
 
 
+describe('formulaOf without operation', () => {
+  it('lists the dice and puts the modifier on each of them', () => {
+    let d = addGroup(createStandardDie(20), 6, 2)
+    expect(formulaOf(d)).toBe('1d20, 2d6')
+    d = { ...d, modifiers: [{ id: crypto.randomUUID(), label: '', value: 1, enabled: true }] }
+    expect(formulaOf(d)).toBe('1d20, 2d6 +1/d')
+  })
+})
+
 describe('formulaOf', () => {
   it('shows groups and modifiers', () => {
-    let d = createStandardDie(20)
+    let d = { ...createStandardDie(20), useOperation: true }
     expect(formulaOf(d)).toBe('1d20')
     d = addGroup(d, 6, 2)
     expect(formulaOf(d)).toBe('1d20 + 2d6')

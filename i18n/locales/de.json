@@ -65,6 +65,8 @@
     "remaining": "{n} übrig",
     "keepAwake": "Bildschirm anlassen",
     "finalResult": "Endergebnis",
+    "results": "Ergebnisse",
+    "operation": "Operation",
     "rotateShort": "Um 180° drehen"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Seite hinzufügen",
     "showMore": "{n} weitere anzeigen",
     "operation": "Rechenart für die Ergebnisse",
+    "useOperation": "Ergebnisse mit einer Rechenoperation verknüpfen",
     "format": "Ergebnisformat",
     "integer": "Ganzzahl",
     "decimal": "Dezimal",
@@ -389,6 +392,7 @@
     "timerMode": "Der Countdown läuft von einer Zeit bis null herunter. Die Stoppuhr zählt ab null aufwärts.",
     "duration": "Wie lange der Countdown dauert.",
     "operation": "Wie die Würfel dieses Elements zu einem Ergebnis verbunden werden (zum Beispiel addieren oder den höchsten nehmen). Das gilt nur für die Würfel dieses Elements, nicht für andere Elemente des Tisches.",
+    "useOperation": "Aus: Jeder Würfel wird einzeln angezeigt und die Modifikatoren werden auf jeden Würfel addiert. An: Zusätzlich zu den Einzelergebnissen wird das Ergebnis der gewählten Operation (Summe, Höchstwert…) angezeigt, und die Modifikatoren werden einmal darauf addiert.",
     "alerts": "Eine Warnung erscheint, solange der Zähler genau diesen Wert hat, zum Beispiel 0.",
     "counterCount": "Wie viele Zähler dieses Element enthält. Sie werden in einem Raster angezeigt und teilen sich alle Name, Startwert, Grenzen, Schrittweite und Farben. Jeder hat seinen eigenen Wert und eine eigene Zurücksetzen-Schaltfläche, dazu eine Schaltfläche «Alle zurücksetzen». Für Zähler mit unterschiedlichen Regeln erstellst du separate Elemente."
   }

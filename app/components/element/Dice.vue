@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { exclusionStatus } from '#shared/engine'
+import { dieText, exclusionStatus } from '#shared/engine'
 import type { DiceElement } from '#shared/schemas'
 
 const props = defineProps<{ element: DiceElement }>()
@@ -30,6 +30,12 @@ const diceCount = computed(() => props.element.groups.reduce((sum, g) => sum + g
 const shownCount = computed(() => Math.min(diceCount.value, MAX_FACES_SHOWN))
 const hiddenCount = computed(() => diceCount.value - shownCount.value)
 const hasModifiers = computed(() => props.element.modifiers.length > 0)
+const combine = computed(() => props.element.useOperation !== false)
+const shownRoll = computed(() => (roll.value && !rolling.value ? roll.value : null))
+/** The dice one by one, as text («5, 7, 3»). With modifiers on and no operation, they already include the modifier. */
+const individual = computed(() => shownRoll.value?.results.map(dieText).join(', ') ?? '')
+/** Same dice without the modifiers, only when they changed something. */
+const natural = computed(() => (shownRoll.value?.results.some((die) => die.modified !== undefined) ? shownRoll.value.results.map((die) => die.label).join(', ') : ''))
 
 function modifierText(value: number, label: string): string {
   const number = `${value >= 0 ? '+' : '−'}${Math.abs(value)}`
@@ -124,29 +130,43 @@ watch(
         <span v-if="hiddenCount > 0" class="self-center text-sm text-muted">{{ t('play.more', { n: hiddenCount }) }}</span>
       </div>
 
+      <!-- The dice one by one. Always shown, so the card keeps its height. -->
       <div>
-        <p class="text-xs font-medium uppercase tracking-wide text-muted">{{ t('play.finalResult') }}</p>
+        <p class="text-xs font-medium uppercase tracking-wide text-muted">{{ t('play.results') }}</p>
+        <p
+          class="font-semibold tabular-nums leading-tight break-words min-h-11 flex items-center"
+          :class="[combine ? 'text-xl' : 'text-3xl', { 'text-muted': !shownRoll }]"
+        >
+          {{ shownRoll ? individual : '—' }}
+        </p>
+        <!-- Only reserved when the die has modifiers, so the card stays compact otherwise. -->
+        <p v-if="!combine && hasModifiers" class="text-sm text-muted min-h-5 truncate">
+          <template v-if="natural">({{ natural }})</template>
+        </p>
+      </div>
+
+      <!-- The operation that is being applied is always named, next to its result. -->
+      <div v-if="combine">
+        <p class="text-xs font-medium uppercase tracking-wide text-muted">{{ t('play.operation') }}: {{ t(`ops.${element.operation}`) }}</p>
         <div class="flex items-center gap-3 min-h-11">
-          <span class="text-4xl font-bold tabular-nums leading-none" :class="{ 'text-muted': !roll || rolling || roll.total === null }">
-            {{ roll && !rolling && roll.total !== null ? roll.total : '—' }}
+          <span class="text-4xl font-bold tabular-nums leading-none" :class="{ 'text-muted': !shownRoll || shownRoll.total === null }">
+            {{ shownRoll && shownRoll.total !== null ? shownRoll.total : '—' }}
           </span>
-          <template v-if="roll && !rolling">
-            <span v-if="roll.error === 'divisionByZero'" class="inline-flex items-center gap-1 text-error">
+          <template v-if="shownRoll">
+            <span v-if="shownRoll.error === 'divisionByZero'" class="inline-flex items-center gap-1 text-error">
               <UIcon name="i-lucide-octagon-alert" class="size-5" />{{ t('play.divisionByZero') }}
             </span>
-            <span v-else-if="roll.difficultyMet === true" class="inline-flex items-center gap-1 text-success font-medium">
+            <span v-else-if="shownRoll.difficultyMet === true" class="inline-flex items-center gap-1 text-success font-medium">
               <UIcon name="i-lucide-circle-check" class="size-5" />{{ t('play.success') }}
             </span>
-            <span v-else-if="roll.difficultyMet === false" class="inline-flex items-center gap-1 text-error font-medium">
+            <span v-else-if="shownRoll.difficultyMet === false" class="inline-flex items-center gap-1 text-error font-medium">
               <UIcon name="i-lucide-circle-x" class="size-5" />{{ t('play.failed') }}
             </span>
           </template>
         </div>
-        <!-- Always one line, empty when there is nothing to say, so the height never changes. -->
-        <!-- Only reserved when the die has modifiers (then this line can show up), so the card stays compact otherwise. -->
         <p v-if="hasModifiers" class="text-sm text-muted min-h-5 truncate">
-          <template v-if="roll && !rolling && roll.raw !== null && roll.raw !== roll.total">
-            {{ t('play.rawResult') }}: {{ roll.raw }}
+          <template v-if="shownRoll && shownRoll.raw !== null && shownRoll.raw !== shownRoll.total">
+            {{ t('play.rawResult') }}: {{ shownRoll.raw }}
           </template>
         </p>
       </div>

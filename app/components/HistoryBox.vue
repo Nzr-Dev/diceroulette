@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resultsText } from '#shared/engine'
 import type { RolledItem } from '#shared/schemas'
 import type { HistoryRow } from '../db'
 
@@ -13,7 +14,7 @@ function time(iso: string): string {
 
 function itemSummary(item: RolledItem): string {
   if (item.kind === 'wheel') return item.result.label
-  return item.roll.total !== null ? String(item.roll.total) : item.roll.results.map((r) => r.label).join(' ')
+  return item.roll.total !== null ? String(item.roll.total) : resultsText(item.roll.results)
 }
 
 function summary(row: HistoryRow): string {

@@ -65,6 +65,8 @@
     "remaining": "sisa {n}",
     "keepAwake": "Biarkan layar menyala",
     "finalResult": "Hasil akhir",
+    "results": "Hasil",
+    "operation": "Operasi",
     "rotateShort": "Putar 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Tambah sisi",
     "showMore": "Tampilkan {n} lagi",
     "operation": "Operasi dengan hasil",
+    "useOperation": "Gabungkan hasil dengan operasi",
     "format": "Format hasil",
     "integer": "Bilangan bulat",
     "decimal": "Desimal",
@@ -389,6 +392,7 @@
     "timerMode": "Hitung mundur berjalan dari waktu tertentu hingga nol. Stopwatch menghitung naik dari nol.",
     "duration": "Berapa lama hitung mundur berlangsung.",
     "operation": "Cara dadu elemen ini digabung menjadi satu hasil (misalnya dijumlahkan atau diambil yang tertinggi). Hanya memengaruhi dadu elemen ini, bukan elemen lain di meja.",
+    "useOperation": "Nonaktif: setiap dadu ditampilkan sendiri dan pengubah ditambahkan ke setiap dadu. Aktif: selain hasil individual, ditampilkan hasil operasi yang dipilih (jumlah, tertinggi…) dan pengubah ditambahkan sekali ke hasil itu.",
     "alerts": "Peringatan muncul selama penghitung bernilai tepat itu, misalnya 0.",
     "counterCount": "Berapa banyak penghitung dalam elemen ini. Ditampilkan dalam kisi dan semuanya memakai nama, nilai awal, batas, langkah, dan warna yang sama. Masing-masing punya nilai dan tombol atur ulang sendiri, ditambah tombol «Atur ulang semua». Untuk penghitung dengan aturan berbeda, buat elemen terpisah."
   }

@@ -65,6 +65,8 @@
     "remaining": "Preostalo: {n}",
     "keepAwake": "Ne gasi ekran",
     "finalResult": "Konačni rezultat",
+    "results": "Rezultati",
+    "operation": "Operacija",
     "rotateShort": "Okreni za 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Dodaj stranu",
     "showMore": "Prikaži još {n}",
     "operation": "Operacija s rezultatima",
+    "useOperation": "Kombiniraj rezultate operacijom",
     "format": "Format rezultata",
     "integer": "Cijeli broj",
     "decimal": "Decimalni broj",
@@ -389,6 +392,7 @@
     "timerMode": "Odbrojavanje ide od zadanog vremena do nule. Štoperica broji naviše od nule.",
     "duration": "Koliko traje odbrojavanje.",
     "operation": "Kako se kockice ovog elementa spajaju u jedan rezultat (na primjer, zbroj ili najveća vrijednost). Utiče samo na kockice ovog elementa, a ne na ostale elemente stola.",
+    "useOperation": "Isključeno: svaka kocka se prikazuje zasebno, a modifikatori se dodaju svakoj kocki. Uključeno: pored pojedinačnih rezultata prikazuje se rezultat odabrane operacije (zbir, najviši…), a modifikatori se dodaju jednom na taj rezultat.",
     "alerts": "Upozorenje se prikazuje dok brojač ima tačno tu vrijednost, na primjer 0.",
     "counterCount": "Koliko brojača ovaj element sadrži. Prikazani su u mreži i svi dijele isto ime, početnu vrijednost, ograničenja, korak i boje. Svaki ima svoju vrijednost i svoje dugme za resetiranje, plus dugme „Resetiraj sve“. Za brojače s različitim pravilima napravi zasebne elemente."
   }

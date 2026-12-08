@@ -65,6 +65,8 @@
     "remaining": "{n} kvar",
     "keepAwake": "Håll skärmen på",
     "finalResult": "Slutresultat",
+    "results": "Resultat",
+    "operation": "Operation",
     "rotateShort": "Vrid 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Lägg till sida",
     "showMore": "Visa {n} till",
     "operation": "Räknesätt för resultaten",
+    "useOperation": "Kombinera resultaten med en operation",
     "format": "Resultatformat",
     "integer": "Heltal",
     "decimal": "Decimaltal",
@@ -389,6 +392,7 @@
     "timerMode": "Nedräkning går från en tid ner till noll. Stoppur räknar uppåt från noll.",
     "duration": "Hur länge nedräkningen varar.",
     "operation": "Hur tärningarna i det här elementet kombineras till ett resultat (till exempel summera dem eller ta den högsta). Det påverkar bara tärningarna i det här elementet, inte andra element på bordet.",
+    "useOperation": "Av: varje tärning visas för sig och modifierarna läggs till på varje tärning. På: förutom de enskilda resultaten visas resultatet av den valda operationen (summa, högsta…) och modifierarna läggs till en gång på det resultatet.",
     "alerts": "En avisering visas medan räknaren har exakt det värdet, till exempel 0.",
     "counterCount": "Hur många räknare det här elementet innehåller. De visas i ett rutnät och alla delar samma namn, startvärde, gränser, steg och färger. Var och en har sitt eget värde och sin egen återställningsknapp, plus en knapp ”Återställ alla”. För räknare med olika regler, skapa separata element."
   }

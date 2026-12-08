@@ -65,6 +65,8 @@
     "remaining": "En queden {n}",
     "keepAwake": "Mantenir la pantalla encesa",
     "finalResult": "Resultat final",
+    "results": "Resultats",
+    "operation": "Operació",
     "rotateShort": "Girar 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Afegir cara",
     "showMore": "Mostrar {n} més",
     "operation": "Operació amb els resultats",
+    "useOperation": "Combinar els resultats amb una operació",
     "format": "Format del resultat",
     "integer": "Enter",
     "decimal": "Decimal",
@@ -389,6 +392,7 @@
     "timerMode": "El compte enrere va d'un temps fins a zero. El cronòmetre compta cap amunt des de zero.",
     "duration": "Quant dura el compte enrere.",
     "operation": "Com es combinen els daus d'aquest element en un sol resultat (per exemple, sumar-los o quedar-se amb el més alt). Només afecta els daus d'aquest element, no els altres elements de la taula.",
+    "useOperation": "Desactivat: cada dau es mostra per separat i els modificadors se sumen a cada dau. Activat: a més dels resultats individuals, es mostra el resultat de l'operació triada (suma, el més alt…) i els modificadors se sumen una sola vegada a aquest resultat.",
     "alerts": "Un avís apareix mentre el comptador té exactament aquest valor, per exemple 0.",
     "counterCount": "Quants comptadors té aquest element. Es mostren en quadrícula i tots comparteixen nom, valor inicial, límits, pas i colors. Cadascun té el seu propi valor i el seu propi botó de reiniciar, més un botó «Reiniciar tots». Si necessites comptadors amb regles diferents, crea elements separats."
   }

@@ -65,6 +65,8 @@
     "remaining": "{n} lagi",
     "keepAwake": "Kekalkan skrin menyala",
     "finalResult": "Keputusan akhir",
+    "results": "Keputusan",
+    "operation": "Operasi",
     "rotateShort": "Putar 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Tambah sisi",
     "showMore": "Papar {n} lagi",
     "operation": "Operasi dengan keputusan",
+    "useOperation": "Gabungkan keputusan dengan operasi",
     "format": "Format keputusan",
     "integer": "Integer",
     "decimal": "Perpuluhan",
@@ -389,6 +392,7 @@
     "timerMode": "Kiraan detik bermula dari satu masa hingga sifar. Randik mengira naik dari sifar.",
     "duration": "Berapa lama kiraan detik berlangsung.",
     "operation": "Cara dadu elemen ini digabungkan menjadi satu keputusan (contohnya dijumlahkan atau diambil yang tertinggi). Ia hanya menjejaskan dadu elemen ini, bukan elemen lain di atas meja.",
+    "useOperation": "Mati: setiap dadu dipaparkan secara berasingan dan pengubah ditambah pada setiap dadu. Hidup: selain keputusan individu, keputusan operasi yang dipilih (jumlah, tertinggi…) dipaparkan dan pengubah ditambah sekali pada keputusan itu.",
     "alerts": "Makluman muncul selagi pembilang bernilai tepat itu, contohnya 0.",
     "counterCount": "Berapa banyak pembilang yang ada dalam elemen ini. Ia dipaparkan dalam grid dan semuanya berkongsi nama, nilai awal, had, langkah dan warna yang sama. Setiap satu mempunyai nilai sendiri dan butang tetap semula sendiri, serta butang «Tetap semula semua». Untuk pembilang dengan peraturan berbeza, cipta elemen berasingan."
   }

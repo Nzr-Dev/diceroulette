@@ -65,6 +65,8 @@
     "remaining": "{n} igjen",
     "keepAwake": "Hold skjermen på",
     "finalResult": "Sluttresultat",
+    "results": "Resultater",
+    "operation": "Operasjon",
     "rotateShort": "Snu 180°"
   },
   "add": {
@@ -96,6 +98,7 @@
     "addFace": "Legg til side",
     "showMore": "Vis {n} til",
     "operation": "Regneoperasjon for resultatene",
+    "useOperation": "Kombiner resultatene med en operasjon",
     "format": "Resultatformat",
     "integer": "Heltall",
     "decimal": "Desimaltall",
@@ -389,6 +392,7 @@
     "timerMode": "Nedtelling går fra en tid ned til null. Stoppeklokke teller opp fra null.",
     "duration": "Hvor lenge nedtellingen varer.",
     "operation": "Hvordan terningene i dette elementet kombineres til ett resultat (for eksempel summere dem eller ta den høyeste). Det påvirker bare terningene i dette elementet, ikke andre elementer på bordet.",
+    "useOperation": "Av: hver terning vises for seg, og modifikatorene legges til på hver terning. På: i tillegg til de enkelte resultatene vises resultatet av den valgte operasjonen (sum, høyeste…), og modifikatorene legges til én gang.",
     "alerts": "Et varsel vises mens telleren har akkurat den verdien, for eksempel 0.",
     "counterCount": "Hvor mange tellere dette elementet har. De vises i et rutenett og deler alle samme navn, startverdi, grenser, steg og farger. Hver teller har sin egen verdi og sin egen nullstillknapp, pluss en «Nullstill alle»-knapp. For tellere med ulike regler oppretter du separate elementer."
   }
